@@ -293,7 +293,7 @@ Silence with zero emotion solves to all zeros, so the resting brow/squint/lip va
   zeroed at silence, scaled so the 99th percentile hits TARGET; -> tongueTipUp/Down, tongueUp/Down, tongueOut/In.
   Fit in `proto/tongue_map.json`.
 - `bake/` = tails + tongue (jaw-first solve). Earlier bakes: `bake-v3-notail/`, `bake-v2-joint/`.
-- Packs: en 27.9 MB, fr-FR 19.9 MB; all lines with tongue; upper-lip raise at 0.5 (pack.py CHANNEL_GAIN).
+- Packs: en 27.9 MB, fr-FR 19.9 MB; all lines with tongue. Upper-lip curves at pack.py UPPER_LIP_GAIN: 0.25, then 0.40 (v2.2), 1.0 since v2.3 (2026-12-07).
 
 ### Gaze beats (2026-12-06)
 

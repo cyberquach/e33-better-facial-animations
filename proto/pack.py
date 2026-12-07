@@ -62,11 +62,11 @@ TOLERANCE = 0.012  # largest error (ARKit weight, 0-1) thinning may add; about t
 STILL = 0.02  # a channel that never exceeds this is left out of the line
 BEAT_TICKS = 100  # beat times are stored in these parts of a second
 MAX_BEATS = 255
-# The upper lip read as exaggerated (user, 2026-12-06): every curve that moves it drives the game's face at
+# The upper lip read as exaggerated (user, 2026-12-06), then too stiff once damped (2026-12-07): every curve that moves it drives the game's face at
 # UPPER_LIP_GAIN, the rest of the face at 1.0. That covers its raise and roll (most of it on the male face), purse,
 # funnel, press and the like, and jawChinRaiseU*, which mouthShrugUpper drives and which pushed the upper lip up as
 # the lower lip rose. The lips-together curves are left whole so the lips still meet on m/b/p.
-UPPER_LIP_GAIN = 0.40  # user, 2026-12-06 (was 0.25)
+UPPER_LIP_GAIN = 1.0  # user, 2026-12-07: full movement (was 0.40, before that 0.25)
 
 
 def curve_gain(curve):
