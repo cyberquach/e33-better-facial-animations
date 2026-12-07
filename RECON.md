@@ -321,3 +321,22 @@ identical, worst difference 5e-05.
 - Config: `gaze`, `gaze_hold` (0-2), `gaze_calibrate` (sweeps the 8 curves, 3 s each, logs the eye's turn in degrees).
 - Tests: `proto/tests/test_gaze.py` (director and angle-to-curve, native); pack tests check beats.
 - Not yet seen in game: bone names, the 30/25 constants, whether the game moves the eyes after RigLogic.
+
+### v2.4: one eyelid half shut, self-gaze, and what emotion does to the lips (2026-12-07)
+
+- **Squint**: on Claire (all female speakers) the bake's eyeSquintLeft averages 0.30 vs eyeSquintRight 0.06 (L > R on
+  100% of lines, up to 1.0 alone; 922 en lines end, and so linger, with L - R > 0.3). Mark is even (1.04). Claire's
+  squint poses are small (norm 3 vs blink 12) and the solve's symmetry runs at 0.01 x the SDK's, so a slight left-eye
+  skin asymmetry becomes a left squint. A symmetry penalty on that pair alone (x10): L 0.19 / R 0.18, residual
+  0.3654 -> 0.3661, other poses <= 0.02 (mouth 0.001) = the mean of the two. `pack.py balanced()` takes the mean
+  for Claire. Every other L/R pair, both faces, is within +-20%.
+- **Self-gaze**: gazers were keyed by face node; a face rebuilt by the game got a second entry for the same actor,
+  which then was "the last speaker" for itself (log: Thomas looks at Thomas). One entry per actor now, and a speaker
+  never picks its own actor.
+- **The game's per-line expression**: every `S_Dialogue_AnimationParameters` literal in the cooked dialogue blueprints
+  (bytecode `2f <struct> d8000000 24 00 24 <expr> 37 <strength> 24 00`) is Neutral 0.2: 9,933 lines in 1,268
+  blueprints, none other. There is no authored emotion to feed A2F.
+- **Emotion vs articulation** (16 strong lines, mostly sadness 0.95, V3 with the baked emotion vs zero emotion):
+  movement (std) of mouthClose 0.057 -> 0.024 with emotion, mouthFunnel 0.079 -> 0.048, jawOpen 0.113 -> 0.098,
+  mouthLowerDown -25%; mean mouthRollUpper 0.09 -> 0.30 (upper lip rolled in throughout; timing corr 0.63).
+  Sadness costs m/b/p closures and oo/w rounding. Not changed yet.

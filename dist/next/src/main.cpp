@@ -641,7 +641,12 @@ namespace
         void add_gazer(AActor* actor, const FoundFace& face)
         {
             Gazer* known = gazer_of(face.node);
-            if (known && known->mesh.Get() == face.mesh) return;
+            if (!known) // One entry per character: when the game rebuilds a face, its new node replaces the old one.
+            {           // Two entries for one character made it the "last speaker" for itself, and look at itself.
+                auto same = std::find_if(gazers.begin(), gazers.end(), [&](Gazer& each) { return each.actor.Get() == actor; });
+                if (same != gazers.end()) known = &*same;
+            }
+            if (known && known->node == face.node && known->mesh.Get() == face.mesh) return;
             for (int bone = 0; bone < 3; ++bone)
             {
                 struct
@@ -692,7 +697,7 @@ namespace
             Gazer* players{}; // the player's character
             for (auto& other : gazers)
             {
-                if (&other == speaking) continue;
+                if (&other == speaking || other.actor.Get() == speaker) continue;
                 bool recent = time - other.spoke_until < CONVERSATION;
                 if (other.actor.Get() == pawn) players = &other;
                 if (recent && (!partner || other.spoke_until > partner->spoke_until)) partner = &other;
@@ -732,7 +737,7 @@ namespace
         void aim(Gazer& gazer, double time, float step)
         {
             Gazer* target = gazer_of(gazer.target);
-            bool on = time < gazer.engaged_until && gazer.seen && target && target->seen;
+            bool on = time < gazer.engaged_until && gazer.seen && target && target->seen && target->actor.Get() != gazer.actor.Get();
             if (on)
             {
                 if (gazer.up_axis < 0) gazer.up_axis = bfa::axis_along(gazer.head.turn, {0, 0, 1});
@@ -866,7 +871,7 @@ namespace
         BetterFacialAnimations()
         {
             ModName = STR("BetterFacialAnimations");
-            ModVersion = STR("2.3");
+            ModVersion = STR("2.4");
             ModDescription = STR("Pre-baked Audio2Face animation on the faces of speaking characters");
             ModAuthors = STR("cyberquach");
         }

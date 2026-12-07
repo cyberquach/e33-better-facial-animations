@@ -110,14 +110,14 @@ def expected_tongue(npz_path):
 
 def expected_curves(npz_path, curves):
     """Curve values straight from the bake: ARKit weights through the game's pose asset, with pack.py's gains."""
-    from pack import capped, curve_gain
+    from pack import balanced, curve_gain
     asset = json.loads(MAPPING.read_text())
     arkit = [name.decode() for name in np.load(ARKIT_NAMES)["poseNames"]][1:]
     rows = {pose.lower(): np.asarray(row) for pose, row in zip(asset["poses"], asset["values"])}
     columns = [asset["curves"].index(curve) for curve in curves]
     gains = np.array([curve_gain(curve) for curve in curves])
     with np.load(npz_path) as baked:
-        weights = capped(baked["arkit"].astype(np.float64))
+        weights = balanced(baked["arkit"].astype(np.float64), json.loads(str(baked["meta"]))["face"])
         tongue = tongue_map.values(baked, TONGUE_MAPPING)
     values = np.zeros((len(weights), len(curves)))
     for i, curve in enumerate(tongue_map.CURVES if tongue is not None else []):

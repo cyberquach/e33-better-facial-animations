@@ -133,14 +133,22 @@ def capped(weights):
     return out
 
 
+def balanced(weights, face):
+    """capped() weights, with Claire's eye squint made even (see SQUINT_COLUMNS)."""
+    out = capped(weights)
+    if face == "Claire":
+        out[:, SQUINT_COLUMNS] = out[:, SQUINT_COLUMNS].mean(axis=1, keepdims=True)
+    return out
+
+
 def load_line(npz_path):
     """A line's values [frames x channel_names()], 8-bit steps, and its frames of speech.
 
     ARKit weights with mouthClose limited to jawOpen, then the tongue curves (zero when the line has none).
     """
     with np.load(npz_path) as baked:
-        weights = capped(baked["arkit"].astype(np.float32))
         meta = json.loads(str(baked["meta"]))
+        weights = balanced(baked["arkit"].astype(np.float32), meta["face"])
         tongue = tongue_map.values(baked, TONGUE_MAPPING)
     weights[:, MOUTH_CLOSE_COLUMN] = np.minimum(weights[:, MOUTH_CLOSE_COLUMN], weights[:, JAW_OPEN_COLUMN])
     if tongue is None:
@@ -259,6 +267,12 @@ TONGUE_MAPPING = None  # set by main()
 MOUTH_CLOSE_COLUMN = arkit_names().index("mouthClose")  # at import, so worker processes have them too
 JAW_OPEN_COLUMN = arkit_names().index("jawOpen")
 CAPPED_COLUMNS = [i for i, name in enumerate(arkit_names()) if name.startswith(("jaw", "mouth"))]
+# One eyelid stuck half shut (user, 2026-12-07): on the Claire face (every female speaker) the bake's eyeSquintLeft
+# averages 0.30 against eyeSquintRight 0.06, and reaches 1.0 alone on strong lines; Mark's are even. Claire's squint
+# poses are small, so a slight asymmetry of her skin round the left eye is solved as a large left squint. Re-solving
+# with a symmetry penalty on that pair alone gives L 0.19 / R 0.18 with the same residual and no other pose moving
+# more than 0.02 (mouth 0.001), i.e. the mean of the two: that is what Claire's lines get.
+SQUINT_COLUMNS = [arkit_names().index("eyeSquintLeft"), arkit_names().index("eyeSquintRight")]
 
 if __name__ == "__main__":
     main()
