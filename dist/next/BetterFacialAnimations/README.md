@@ -22,15 +22,22 @@ played on the speaker's MetaHuman face when the line starts. Nothing is computed
 ## Requirements
 
 - Clair Obscur: Expedition 33 (made for build `ProjectW-release-CL-68322`).
-- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS/releases) **4.0.0**. The mod is a C++ mod built against that
-  version; other UE4SS versions will most likely refuse to load it.
+- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) **4.0.0**, by the RE-UE4SS team (MIT licence). The mod is a C++
+  mod built against that version; other UE4SS versions will most likely refuse to load it. The all-in-one download
+  includes it.
 
 ## Install
 
-1. Install UE4SS if you do not have it: extract its zip into `Expedition 33/Sandfall/Binaries/Win64/`, so that
-   `dwmapi.dll` and the `ue4ss` folder sit next to `SandFall-Win64-Shipping.exe`.
-2. Extract this mod's zip into the game folder, `Expedition 33` (the one with the `Sandfall` folder in it). Mod
-   managers such as Vortex do this for you.
+There are two downloads with the same mod in them; pick one.
+
+- **All-in-one (`..._with_UE4SS.zip`)**, if you have no UE4SS yet: it includes UE4SS 4.0.0, unmodified. Extract it
+  into the game folder, `Expedition 33` (the one with the `Sandfall` folder in it). Mod managers such as Vortex do
+  this for you. If you already run UE4SS for other mods, use the other download: this one would reset UE4SS's
+  settings and its `Mods/mods.txt`.
+- **Mod only**, if you already have UE4SS 4.0.0 (or want to install it yourself from its
+  [releases page](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0): extract its zip into
+  `Expedition 33/Sandfall/Binaries/Win64/`, so that `dwmapi.dll` and the `ue4ss` folder sit next to
+  `SandFall-Win64-Shipping.exe`). Extract the mod's zip into the game folder, `Expedition 33`.
 
 You should end up with `Expedition 33/Sandfall/Binaries/Win64/ue4ss/Mods/BetterFacialAnimations/dlls/main.dll`.
 No other file needs editing.
@@ -58,6 +65,8 @@ No other file needs editing.
 ## Uninstall
 
 Delete the `BetterFacialAnimations` folder from `ue4ss/Mods/`. The mod changes no game files and no saves.
+To remove UE4SS as well (all-in-one download, no other UE4SS mods), also delete `dwmapi.dll` and the `ue4ss`
+folder from `Sandfall/Binaries/Win64/`.
 
 ## Known limits
 
@@ -86,4 +95,8 @@ later (`LICENSE.txt`); see `NOTICE.txt` for the parts that come from others.
 
 ## Credits
 
-See `NOTICE.txt`.
+- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) by the RE-UE4SS team, which loads this mod into the game and is
+  included in the all-in-one download under its MIT licence.
+- NVIDIA Audio2Face-3D and Audio2Emotion, which made the animation data.
+
+Licences and the full list are in `NOTICE.txt`.

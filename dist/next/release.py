@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the Nexus release zip of Better Facial Animations - Expedition 33.
+"""Make the Nexus release zips of Better Facial Animations - Expedition 33.
 
 Laid out like ClairObscurFix's releases: the zip extracts into the game folder (the one with `Sandfall` in it), with
 an empty EXTRACT_TO_GAME_FOLDER marker at the top, so a manual install and Vortex both put the mod where UE4SS finds it:
@@ -10,13 +10,18 @@ an empty EXTRACT_TO_GAME_FOLDER marker at the top, so a manual install and Vorte
       dlls/main.dll
       data/en.bfa  data/fr-FR.bfa
 
-UE4SS itself is not included (it is a requirement on the mod page, as for every UE4SS mod).
+Two zips, the same mod in both:
+  - mod only, for players who already have UE4SS 4.0.0 (it would not touch their UE4SS settings or mods.txt)
+  - all-in-one, with UE4SS 4.0.0 as released (MIT licence, its LICENSE included) under Sandfall/Binaries/Win64/:
+    dwmapi.dll and the ue4ss folder, unmodified. The UE4SS release zip is read from downloads/ue4ss/ and checked
+    against the sha256 GitHub publishes for it.
 
-  python3 dist/next/release.py [--out release] [--allow-stale]
+  python3 dist/next/release.py [--out release] [--allow-stale] [--ue4ss downloads/ue4ss/UE4SS_v4.0.0.zip]
 
 Builds nothing: run build.sh and proto/pack.py first. Refuses to package a DLL older than its sources, a config with
 the tuning switches on, packs of another format or a missing file. The zip is reproducible: same inputs, same bytes.
--> release/BetterFacialAnimations_v<ModVersion>.zip and its .sha256
+-> release/BetterFacialAnimations_v<ModVersion>.zip, release/BetterFacialAnimations_v<ModVersion>_with_UE4SS.zip,
+   each with its .sha256
 """
 import argparse
 import hashlib
@@ -38,6 +43,11 @@ FILES = ["enabled.txt", "config.ini", "README.md", "NOTICE.txt", "LICENSE.txt",
 # What a player gets out of the box: the switches only meant for tuning stay off.
 RELEASE_CONFIG = {"enabled": "true", "strength": "1.0", "gaze": "true", "gaze_calibrate": "false", "debug": "false"}
 PACK_MAGIC = b"BFA4"
+# UE4SS as included in the all-in-one zip: the release the mod is built against, as published on GitHub
+# (https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0, asset UE4SS_v4.0.0.zip).
+UE4SS_ZIP = ROOT / "downloads/ue4ss/UE4SS_v4.0.0.zip"
+UE4SS_SHA256 = "251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45"
+UE4SS_PATH = "Sandfall/Binaries/Win64"  # where its dwmapi.dll and ue4ss folder go: next to the game's exe
 
 
 def fail(message):
@@ -84,10 +94,60 @@ def check_packs():
                 fail(f"data/{lang}.bfa is not a {PACK_MAGIC.decode()} pack: run proto/pack.py")
 
 
+def ue4ss_files(path):
+    """[(path in the game folder, bytes)] of the UE4SS release zip, unchanged, after checking it is that release."""
+    if not path.is_file():
+        fail(f"no {path}: download UE4SS_v4.0.0.zip from https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != UE4SS_SHA256:
+        fail(f"{path} is not the UE4SS 4.0.0 release (sha256 {digest}, expected {UE4SS_SHA256})")
+    with zipfile.ZipFile(path) as z:
+        files = [(f"{UE4SS_PATH}/{i.filename}", z.read(i)) for i in z.infolist() if not i.is_dir()]
+    names = {name for name, _ in files}
+    for needed in ("dwmapi.dll", "ue4ss/UE4SS.dll", "ue4ss/LICENSE"):
+        if f"{UE4SS_PATH}/{needed}" not in names:
+            fail(f"{path} has no {needed}")
+    return files
+
+
+def write_zip(zip_path, files, stamp):
+    """A zip of [(name, bytes)] that extracts into the game folder: the marker, every folder, then the files in the
+    order given. Every entry gets the time `stamp`, so the same files always give the same zip."""
+    date = time.gmtime(stamp)[:6]
+
+    def entry(name, directory=False):
+        info = zipfile.ZipInfo(name + ("/" if directory else ""), date)
+        info.create_system = 0  # FAT, like Windows-made zips: no Unix permissions for extractors to apply
+        info.external_attr = 0x10 if directory else 0x20
+        info.compress_type = zipfile.ZIP_STORED if directory else zipfile.ZIP_DEFLATED
+        return info
+
+    names = [name for name, _ in files]
+    if len(set(names)) != len(names):
+        fail(f"{zip_path.name}: a file is in it twice")
+    dirs = sorted({"/".join(name.split("/")[:i]) for name in names for i in range(1, name.count("/") + 1)})
+    tmp = zip_path.with_suffix(".zip.tmp")
+    with zipfile.ZipFile(tmp, "w", compresslevel=9) as z:
+        z.writestr(entry(MARKER), b"")
+        for d in dirs:
+            z.writestr(entry(d, directory=True), b"")
+        for name, data in files:
+            z.writestr(entry(name), data)
+    tmp.replace(zip_path)
+
+    digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    (zip_path.parent / (zip_path.name + ".sha256")).write_text(f"{digest}  {zip_path.name}\n")
+    with zipfile.ZipFile(zip_path) as z:
+        if z.testzip() is not None:
+            fail(f"{zip_path} failed its own CRC check")
+    print(f"{zip_path}  {zip_path.stat().st_size / 1e6:.1f} MB, {len(files)} files\nsha256 {digest}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=pathlib.Path, default=ROOT / "release")
     ap.add_argument("--allow-stale", action="store_true", help="package a DLL older than its sources")
+    ap.add_argument("--ue4ss", type=pathlib.Path, default=UE4SS_ZIP, help="the UE4SS 4.0.0 release zip")
     a = ap.parse_args()
 
     missing = [f for f in FILES if not (MOD / f).is_file()]
@@ -99,39 +159,14 @@ def main():
 
     ver = version()
     a.out.mkdir(parents=True, exist_ok=True)
-    zip_path = a.out / f"{NAME}_v{ver}.zip"
-    # Every entry gets the newest input's time, so the same files always give the same zip.
+    mod = [(f"{GAME_PATH}/{f}", (MOD / f).read_bytes()) for f in FILES]
     stamp = max((MOD / f).stat().st_mtime for f in FILES)
-    date = time.gmtime(stamp)[:6]
-
-    def entry(name, directory=False):
-        info = zipfile.ZipInfo(name + ("/" if directory else ""), date)
-        info.create_system = 0  # FAT, like Windows-made zips: no Unix permissions for extractors to apply
-        info.external_attr = 0x10 if directory else 0x20
-        info.compress_type = zipfile.ZIP_STORED if directory else zipfile.ZIP_DEFLATED
-        return info
-
-    tmp = zip_path.with_suffix(".zip.tmp")
-    with zipfile.ZipFile(tmp, "w", compresslevel=9) as z:
-        z.writestr(entry(MARKER), b"")
-        parts = GAME_PATH.split("/")
-        dirs = ["/".join(parts[:i]) for i in range(1, len(parts) + 1)]
-        dirs += sorted({f"{GAME_PATH}/{f.rsplit('/', 1)[0]}" for f in FILES if "/" in f})
-        for d in dirs:
-            z.writestr(entry(d, directory=True), b"")
-        for f in FILES:
-            z.writestr(entry(f"{GAME_PATH}/{f}"), (MOD / f).read_bytes())
-    tmp.replace(zip_path)
-
-    digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
-    (a.out / (zip_path.name + ".sha256")).write_text(f"{digest}  {zip_path.name}\n")
-    with zipfile.ZipFile(zip_path) as z:
-        if z.testzip() is not None:
-            fail(f"{zip_path} failed its own CRC check")
-        for info in z.infolist():
-            if not info.is_dir():
-                print(f"  {info.file_size:>10,}  {info.filename}")
-    print(f"{zip_path}  {zip_path.stat().st_size / 1e6:.1f} MB\nsha256 {digest}")
+    for name, data in mod:
+        print(f"  {len(data):>10,}  {name}")
+    write_zip(a.out / f"{NAME}_v{ver}.zip", mod, stamp)
+    ue4ss = ue4ss_files(a.ue4ss)
+    print(f"  + UE4SS 4.0.0: {len(ue4ss)} files under {UE4SS_PATH}/, as released")
+    write_zip(a.out / f"{NAME}_v{ver}_with_UE4SS.zip", ue4ss + mod, stamp)
 
 
 if __name__ == "__main__":

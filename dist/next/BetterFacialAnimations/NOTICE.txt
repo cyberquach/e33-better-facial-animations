@@ -17,6 +17,12 @@ game asset is included.
     Audio2Face Project.
 NVIDIA claims no ownership of model outputs.
 
+UE4SS (RE-UE4SS) is what loads this mod into the game. Thanks to its authors and contributors:
+  UE4SS 4.0.0, https://github.com/UE4SS-RE/RE-UE4SS, MIT licence, Copyright (c) 2022 Narknon
+The all-in-one download ("with UE4SS") includes that release unmodified, as published on GitHub: dwmapi.dll and
+the ue4ss folder (UE4SS.dll, its settings, its own example mods), with its licence in ue4ss/LICENSE. UE4SS is not
+part of this mod and is not covered by this mod's licence.
+
 dlls/main.dll is built against, and contains inline code from:
   - UE4SS 4.0.0, https://github.com/UE4SS-RE/RE-UE4SS, MIT licence, Copyright (c) 2022 Narknon
   - {fmt} 11.2.0, https://github.com/fmtlib/fmt, MIT licence, Copyright (c) 2012 - present, Victor Zverovich and
