@@ -434,3 +434,37 @@ identical, worst difference 5e-05.
   the opening is read at the middle of the mouth. Closures Audio2Face stops short stay short (about 1 in 7 of
   Claire's m/b/p ends 0.5-1 mm apart).
 
+### The game's own look for a line goes before eye contact (2026-12-07)
+
+- **Where a look is authored**: each dialogue line's `AnimationParameters` (`S_Dialogue_AnimationParameters`) has
+  `EyesLookAtDirection` (`E_Facial_LookAt`), beside `HeadDirection`, `EnableLookAt`, `FacialExpression(+Strength)` and
+  `AnimationFacialOverride`. It is the third argument of `BP_NPCAnimationComponent_C:SetFacialExpression` (`EyesLook`;
+  0 on every prologue line of run 2), kept there and on `BP_FacialAnimationComponent_C`, and copied into the face
+  ABP's own `EyesLook` (a ByteProperty on `Face_AnimBP_HumanNPC` and `Face_AnimBP_DifferentBody_GAME`; none on
+  `_Companion`, `_HumanNPC_Simple` or the template `Face_AnimBP`), which picks the upper-face `EyesLookAt` pose.
+- **`E_Facial_LookAt`** (values from the cooked enum's name table, display names from its map): 0 Invalid (none),
+  1 Up, 2 Down, 3 Right, 4 Left, 5 UpRight, 6 UpLeft, 7 BottomRight, 8 BottomLeft, 9 EyesLookAround.
+- **Player**: once a frame, per gazer, `mesh.AnimScriptInstance` -> `EyesLook` (both found by reflection, cached).
+  Non-zero: that face's eye-contact weight goes to 0 in `GAZE_YIELD` (0.2 s) and stays there; back in `GAZE_IN` once
+  the game resets it (`SetFacialExpression(0, 0.75, 0)` after the line). Others still look at that face. With
+  `debug`, the log names each face's ABP class and each look ("looks down, as the game has it for this line").
+- Not used: `ABP_Facial_Cine_Main` has no `EyesLook` but `EyesLookAt_Horizontal/_Vertical/_Alpha` and, with both
+  post-process ABPs, `EyesUp_Dev`/`EyesDown_Dev`/`EyeLeft_Dev`/`EyeRight_Dev` (floats). Their defaults are not
+  readable from the cooked class (unversioned properties) and no face seen speaking a baked line runs that ABP; the
+  debug line with the ABP class will show if one does. `AnimationFacialOverride` (a whole authored face animation
+  for a line) is not looked at either.
+- Not yet seen in game: a line with `EyesLook` other than 0.
+
+### Eyes off the camera (2026-12-07)
+
+- `gaze_director.hpp` now has the Skyrim director's camera part, numbers unchanged: a look away keeps 20 degrees
+  clear of the camera's direction and goes to the target's other side (a zone with no clear place: the side zone;
+  none there either: no look away); a camera cut onto a resting look sends the eyes back to the target; with the
+  camera within 8 degrees of the target's head the eyes rest on the head's other side, 8 degrees from the lens
+  (camera at the head itself: 8 below). A camera behind the looker (90 degrees or more to a side) is ignored.
+- Camera position, once a frame on the main thread: `GameplayStatics.GetPlayerCameraManager(any gazer's actor, 0)`
+  -> `PlayerCameraManager:GetCameraLocation` (the view shown, whichever camera actor it comes from). Return
+  properties checked (pointer at 0x10; 24 bytes at 0); if not as expected, one log line and gaze as before.
+- With `debug`: the camera's position once, and a line whenever a face's eyes move beside / come back onto the
+  head they look at because of the camera.
+- Not yet seen in game. Not covered: a look the game itself authors (`EyesLook`) may still face the camera.

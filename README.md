@@ -13,7 +13,8 @@ played on the speaker's MetaHuman face when the line starts. Nothing is computed
 - After a line the mouth goes back to neutral, and the eyes and brows keep the emotion heard in the voice for a
   moment.
 - Eye contact: the speaker and the player's character look at each other, and a speaker's eyes leave the listener
-  now and then, as people's do.
+  now and then, as people's do. A look the game's writers gave a line (down, to a side) is kept, and nobody
+  looks into the camera.
 - Blinking, head and body movement stay the game's own. Cutscenes are untouched.
 - A line the mod has no data for, or a face it does not recognise, plays exactly as in the unmodded game.
 

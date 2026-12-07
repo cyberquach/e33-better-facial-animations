@@ -2,6 +2,7 @@
 //   gaze_test
 #include <cmath>
 #include <cstdio>
+#include <string>
 #include <vector>
 
 #include "gaze.hpp"
@@ -35,10 +36,12 @@ struct Run
     float furthest = 0;
 };
 
-Run run(uint32_t seed, float hold)
+// camera: where it is, in degrees to the looker's right of the target and below it; null: not known.
+Run run(uint32_t seed, float hold, const GazeAim* camera = nullptr)
 {
     const std::vector<GazeBeat> beats = {{0.1f, {1, 0, 0, 0, 0, 0, 0}, kGazeStart, 0.1f, 4.0f}, {4.0f, SAD, kGazePause, 4.6f, 8.5f}};
     GazeView view{{0, 0, 170}, {150, 20, 165}};
+    if (camera) view.camera_known = GazePosition(view, *camera, view.camera);
     GazeSettings settings;
     settings.away = GazeAwayFromHold(hold);
     GazeDirector director(seed);
@@ -191,9 +194,107 @@ int curves()
     return 0;
 }
 
+// Nobody looks into the camera.
+int camera()
+{
+    auto apart = [](const GazeAim& aim, const GazeAim& from) { return std::hypot(aim.right - from.right, aim.down - from.down); };
+    int away = 0, runs = 200;
+    for (int seed = 1; seed <= runs; ++seed)
+    {
+        // A camera over the listener's shoulder, 14 degrees to the looker's right of the listener and a little
+        // above: every look away goes to the listener's other side and stays 20 degrees clear of the lens, and
+        // on the way there and back the eyes are never nearer the lens than the listener is.
+        const GazeAim shoulder{14, -3};
+        Run r = run(seed * 7919, 0, &shoulder);
+        size_t since = 0;
+        for (size_t i = 0; i < r.aims.size(); ++i)
+        {
+            const GazeAim& aim = r.aims[i];
+            CHECK(aim.right < 0.01f && !aim.past_camera);
+            CHECK(apart(aim, shoulder) >= apart({}, shoulder) - 0.01f);
+            if (aim.on_target) since = i + 1;
+            if (i - std::min(i, since) > 12) CHECK(apart(aim, shoulder) >= 20 - 0.01f); // the saccade is over
+            away += !aim.on_target;
+        }
+        // The same conversation with the camera behind the looker goes as with no camera at all.
+        const GazeAim behind{170, 0};
+        Run plain = run(seed * 7919, 0), unseen = run(seed * 7919, 0, &behind);
+        for (size_t i = 0; i < plain.aims.size(); ++i)
+            CHECK(plain.aims[i].right == unseen.aims[i].right && plain.aims[i].down == unseen.aims[i].down);
+    }
+    CHECK(away > runs * 60); // and the eyes do still leave the listener
+
+    // The camera right beside the listener's head, 3 degrees to the right: the eyes rest 5 to the left, on the
+    // listener still, so that the eyeline passes the lens 8 degrees off; whatever else, never nearer than that.
+    for (int seed = 1; seed <= 50; ++seed)
+    {
+        const GazeAim beside{3, 0};
+        Run r = run(seed * 104729, 1, &beside);
+        CHECK(r.aims[0].on_target && r.aims[0].past_camera && near(r.aims[0].right, -5) && near(r.aims[0].down, 0));
+        for (const GazeAim& aim : r.aims) CHECK(apart(aim, beside) >= 8 - 0.01f);
+    }
+    // The camera where the listener's head is (seen through their eyes): just below the lens.
+    const GazeAim head{0, 0};
+    Run through = run(77, 2, &head);
+    for (const GazeAim& aim : through.aims) CHECK(aim.on_target && aim.past_camera && near(aim.right, 0) && near(aim.down, 8));
+
+    // The camera cuts to where the eyes are resting: they go back to the listener at once.
+    const std::vector<GazeBeat> beats = {{0.1f, SAD, kGazeStart, 0.1f, 4.0f}, {4.0f, SAD, kGazePause, 4.6f, 8.5f}};
+    GazeView view{{0, 0, 170}, {150, 20, 165}};
+    GazeSettings settings;
+    settings.away = 2;
+    int cuts = 0;
+    for (uint32_t seed = 1; seed <= 100; ++seed)
+    {
+        GazeDirector director(seed * 31337);
+        view.camera_known = false;
+        for (int step = 0; step < 12 * 60; ++step)
+        {
+            GazeLine line{9, float(step * STEP), 12, &beats};
+            GazeAim aim = director.Update(100 + step * STEP, &line, view, settings);
+            if (aim.on_target || std::hypot(aim.right, aim.down) < 4) continue;
+            CHECK(view.camera_known = GazePosition(view, aim, view.camera));
+            CHECK(director.Update(100 + (step + 1) * STEP, &line, view, settings).on_target);
+            ++cuts;
+            break;
+        }
+    }
+    CHECK(cuts > 50);
+    return 0;
+}
+
+// A look the game itself gives a line goes before eye contact.
+int authored()
+{
+    // The game's numbers: 0 is "the line has none"; every other is a look, known by name or not.
+    CHECK(!authored_look(0));
+    CHECK(std::wstring(authored_look(2)) == L"down" && std::wstring(authored_look(9)) == L"around");
+    for (int look = 1; look < 256; ++look) CHECK(authored_look(uint8_t(look)));
+
+    // A face in full eye contact whose line looks down: the eyes are the game's within GAZE_YIELD, sooner than when
+    // a conversation just ends, and stay so however long the look lasts. Once it is over, eye contact comes back.
+    float weight = 1, ended = 1;
+    int frames = 0;
+    for (; weight > 0; ++frames)
+    {
+        float before = weight;
+        weight = gaze_weight(weight, true, true, float(STEP));
+        ended = gaze_weight(ended, false, false, float(STEP));
+        CHECK(weight < before && weight < ended);
+    }
+    CHECK(near(float(frames * STEP), GAZE_YIELD, 0.02f));
+    for (int frame = 0; frame < 600; ++frame) CHECK((weight = gaze_weight(weight, true, true, float(STEP))) == 0);
+    for (frames = 0; weight < 1; ++frames) weight = gaze_weight(weight, true, false, float(STEP));
+    CHECK(near(float(frames * STEP), GAZE_IN, 0.02f));
+    // The look holds off eye contact that is about to start, too; and a face outside any conversation stays out.
+    CHECK(gaze_weight(0, true, true, 0.1f) == 0 && gaze_weight(0, false, true, 0.1f) == 0 && gaze_weight(0, false, false, 0.1f) == 0);
+    CHECK(near(gaze_weight(0.5f, false, false, 0.1f), 0.5f - 0.1f / GAZE_OUT, 0.001f));
+    return 0;
+}
+
 int main()
 {
-    if (director() || curves()) return 1;
+    if (director() || curves() || camera() || authored()) return 1;
     std::puts("eye curves: ok");
     return 0;
 }

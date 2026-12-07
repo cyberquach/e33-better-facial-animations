@@ -15,6 +15,10 @@ played on the speaker's MetaHuman face when the line starts. Nothing is computed
   spoken. A speaker's eyes leave the listener now and then, as people's do: at a pause, when the emotion in the
   voice changes, more often on sad or fearful lines, and to where that emotion would send them. Some seconds after
   the last line the game's own eye direction comes back.
+- Nobody looks into the camera: a look away goes to the far side of the listener from it, and when the camera sits
+  right beside the listener's head the eyes rest just past it.
+- Where the game's writers gave a line a look of its own (down, to a side, around), that look is kept: eye contact
+  steps aside for it and comes back when the game lets go of it.
 - Blinking stays the game's own. So do head and body movement.
 - Cutscenes are untouched: they already have motion-captured faces.
 - A line the mod has no data for, or a face it does not recognise, plays exactly as in the unmodded game.

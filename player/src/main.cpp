@@ -28,6 +28,10 @@
 //   and changes of emotion (gaze_director.hpp decides when and where to). Once a frame, on the game's main thread,
 //   the mod reads where everyone's eyes are and works out the eye curves (gaze.hpp); the rewrite above then blends
 //   them in over the game's own eye direction. A while after the last line, the game's eyes come back.
+//   Nobody looks into the camera: a look away goes to the other side of the listener from it, and with the camera
+//   right beside the listener's head the eyes rest a little to the head's other side.
+//   Where the game's dialogue gives a line a direction for the eyes of its own (look down, to a side, around: the
+//   face's EyesLook), that goes first: eye contact is blended out for as long as the game holds it.
 //
 // Safety
 //   The node is engine code without a public interface, so the mod works on its memory directly. Everything it
@@ -200,6 +204,10 @@ namespace
         FWeakObjectPtr mesh;  // the face's mesh: its bones say where the eyes are
         FWeakObjectPtr actor;
         void* target{};       // the node of the face it looks at
+        FWeakObjectPtr animation;   // the face's own animation instance (not the post-process one), and ...
+        FByteProperty* eyes_look{}; // ... its EyesLook, if it has one: the direction the game gives the eyes
+        uint8_t authored{};         // that direction now (bfa::authored_look); 0: none, the eyes are the mod's
+        bool past_camera{};         // its eyes rest beside the one it looks at, whose head the camera is next to
         double spoke_until = -1e9;   // when its last line's speech ends
         double engaged_until = -1e9; // it is in a conversation until then
         bfa::GazeDirector director{};
@@ -221,7 +229,6 @@ namespace
 
     constexpr double CONVERSATION = 20; // seconds after speaking that someone is still looked at, and looks
     constexpr double GAZE_STAYS = 10;   // seconds after a line that eye contact is kept up
-    constexpr float GAZE_IN = 0.3f, GAZE_OUT = 0.5f; // seconds to blend eye contact in, and back to the game's eyes
     constexpr const wchar_t* BONES[3] = {L"FACIAL_L_Eye", L"FACIAL_R_Eye", L"head"};
 
     class Player
@@ -290,6 +297,7 @@ namespace
             std::erase_if(gazers, [&](Gazer& gazer) { return !gazer.mesh.Get() || time > gazer.engaged_until + CONVERSATION; });
             for (auto& gazer : gazers)
                 gazer.seen = read_bone(gazer, 0, gazer.eyes[0]) && read_bone(gazer, 1, gazer.eyes[1]) && read_bone(gazer, 2, gazer.head);
+            camera_seen = read_camera(camera);
             for (auto& gazer : gazers) aim(gazer, time, step);
             if (config.gaze_calibrate) calibrate(time);
 
@@ -355,6 +363,13 @@ namespace
         std::vector<Gazer> gazers;
         bool gaze_off{};       // eye contact could not be set up
         bool gaze_checked{}, gaze_described{}, bones_reported{};
+        FObjectProperty* face_animation{}; // a mesh's AnimScriptInstance; null if this game has none such
+        UFunction* get_camera_manager{}; // null: the camera cannot be found here, and the eyes go as if there were none
+        UFunction* camera_location{};
+        bfa::Vec camera;      // where the game's camera is this frame ...
+        bool camera_seen{};   // ... if that could be read
+        bool camera_reported{};
+        bool face_animation_checked{};
         double ticked_at{};
         uint64_t lines_started{};
         FName bone_names[3];
@@ -496,6 +511,14 @@ namespace
             gaze_off = !returns(socket_transform, 0x10, sizeof(Transform)) || !returns(socket_exists, 0x8, 1) ||
                        !returns(get_player_pawn, 0x10, sizeof(void*)) || !statics;
             if (gaze_off) return log(L"no eye contact: the game's functions for it are not as this mod expects; faces still animate"), false;
+            // The camera is only for keeping the eyes off it: without it there is eye contact all the same.
+            get_camera_manager = function(STR("/Script/Engine.GameplayStatics:GetPlayerCameraManager"));
+            camera_location = function(STR("/Script/Engine.PlayerCameraManager:GetCameraLocation"));
+            if (!returns(get_camera_manager, 0x10, sizeof(void*)) || !returns(camera_location, 0, sizeof(double[3])))
+            {
+                get_camera_manager = nullptr;
+                log(L"eye contact: the game's camera cannot be found here, so eyes may at times look into it");
+            }
             for (int i = 0; i < 3; ++i) bone_names[i] = FName(BONES[i], FNAME_Add);
             for (int i = 0; i < 8; ++i) eye_names[i] = bits(FName(wide(bfa::EYE_CURVES[i / 4][i % 4]).c_str(), FNAME_Add));
             return true;
@@ -516,6 +539,31 @@ namespace
             const double* turn = call.result.rotation;
             out = {{float(at[0]), float(at[1]), float(at[2])}, {float(turn[0]), float(turn[1]), float(turn[2]), float(turn[3])}};
             return out.at.finite() && out.turn.finite();
+        }
+
+        // Where the game's camera is now: the view the player sees, whichever camera the game shows it through.
+        bool read_camera(bfa::Vec& out)
+        {
+            if (!get_camera_manager) return false;
+            UObject* someone{};
+            for (auto& gazer : gazers)
+                if ((someone = gazer.actor.Get())) break;
+            if (!someone) return false;
+            struct
+            {
+                UObject* world_of;
+                int32_t player{};
+                UObject* manager{};
+            } find{someone};
+            statics->ProcessEvent(get_camera_manager, &find);
+            if (!find.manager) return false;
+            double at[3]{};
+            find.manager->ProcessEvent(camera_location, at);
+            out = {float(at[0]), float(at[1]), float(at[2])};
+            if (!out.finite()) return false;
+            if (!camera_reported) debug(L"eye contact: the camera is at {:.0f} {:.0f} {:.0f}; nobody looks into it", out.x, out.y, out.z);
+            camera_reported = true;
+            return true;
         }
 
         Gazer* gazer_of(void* node)
@@ -620,11 +668,46 @@ namespace
                 }
         }
 
+        // The direction the game itself gives this face's eyes now (E_Facial_LookAt; 0: none). The dialogue sets it
+        // for a line and takes it back after; the face's animation blueprint keeps it in a variable, EyesLook.
+        uint8_t read_authored(Gazer& gazer)
+        {
+            UObject* mesh = gazer.mesh.Get();
+            if (!mesh) return 0;
+            if (!face_animation_checked)
+            {
+                face_animation_checked = true;
+                face_animation = CastField<FObjectProperty>(mesh->GetPropertyByNameInChain(STR("AnimScriptInstance")));
+                if (!face_animation) log(L"eye contact: a face's animation cannot be read here, so a look the game gives a line is not known");
+            }
+            UObject* animation = face_animation ? *face_animation->ContainerPtrToValuePtr<UObject*>(mesh) : nullptr;
+            if (!animation) return 0;
+            if (gazer.animation.Get() != animation)
+            {
+                gazer.animation = animation;
+                gazer.eyes_look = CastField<FByteProperty>(animation->GetPropertyByNameInChain(STR("EyesLook")));
+                debug(L"eye contact: the face of {} is run by {}, which {}", name_of(gazer), animation->GetClassPrivate()->GetName(),
+                      gazer.eyes_look ? L"has EyesLook: a look the game gives a line goes before eye contact" : L"has no EyesLook: the game gives its eyes no direction");
+            }
+            return gazer.eyes_look ? *gazer.eyes_look->ContainerPtrToValuePtr<uint8_t>(animation) : uint8_t{};
+        }
+
         // Where this one's eyes go now, and how much of that shows.
         void aim(Gazer& gazer, double time, float step)
         {
             Gazer* target = gazer_of(gazer.target);
             bool on = time < gazer.engaged_until && gazer.seen && target && target->seen && target->actor.Get() != gazer.actor.Get();
+            // A look the game gives the line goes first: the eyes are the game's until it takes the look back.
+            const uint8_t authored = read_authored(gazer);
+            if (authored != gazer.authored && time < gazer.engaged_until)
+            {
+                if (authored)
+                    debug(L"eye contact: {} looks {}, as the game has it for this line (EyesLook {})", name_of(gazer), bfa::authored_look(authored), authored);
+                else
+                    debug(L"eye contact: the game's look for {} is over", name_of(gazer));
+            }
+            gazer.authored = authored;
+            on = on && !authored;
             if (on)
             {
                 if (gazer.up_axis < 0) gazer.up_axis = bfa::axis_along(gazer.head.turn, {0, 0, 1});
@@ -633,13 +716,18 @@ namespace
                 if (frame.ok) describe(gazer, frame);
                 gazer.reaches = frame.ok && bfa::within_reach(bfa::angles_of(frame, theirs - eyes), gazer.reaches);
 
-                bfa::GazeView view{{eyes.x, eyes.y, eyes.z}, {theirs.x, theirs.y, theirs.z}};
+                bfa::GazeView view{{eyes.x, eyes.y, eyes.z}, {theirs.x, theirs.y, theirs.z}, {camera.x, camera.y, camera.z}, camera_seen};
                 bfa::GazeSettings settings;
                 settings.away = bfa::GazeAwayFromHold(config.gaze_hold);
                 bool speaking = gazer.line.id && time - gazer.line.started < gazer.line.seconds;
                 bfa::GazeLine line{gazer.line.id, float(time - gazer.line.started), gazer.line.seconds, &gazer.line.beats};
                 float point[3];
-                on = gazer.reaches && bfa::GazePosition(view, gazer.director.Update(time, speaking ? &line : nullptr, view, settings), point);
+                const bfa::GazeAim to = gazer.director.Update(time, speaking ? &line : nullptr, view, settings);
+                on = gazer.reaches && bfa::GazePosition(view, to, point);
+                if (on && to.past_camera && !gazer.past_camera)
+                    debug(L"eye contact: the camera is beside the head {} looks at: its eyes rest a little to the other side", name_of(gazer));
+                if (on && !to.past_camera && gazer.past_camera) debug(L"eye contact: the camera is clear of where {} looks", name_of(gazer));
+                if (on) gazer.past_camera = to.past_camera;
                 for (int eye = 0; on && eye < 2; ++eye)
                 {
                     bfa::EyeCurves curves = bfa::look_at(frame, gazer.eyes[eye].at, {point[0], point[1], point[2]}, eye);
@@ -647,11 +735,12 @@ namespace
                 }
             }
             // While the eyes go back to the game's they keep their last direction; the next conversation starts afresh.
-            gazer.weight = std::clamp(gazer.weight + (on ? step / GAZE_IN : -step / GAZE_OUT), 0.0f, 1.0f);
+            gazer.weight = bfa::gaze_weight(gazer.weight, on, authored != 0, step);
             if (!on && gazer.weight <= 0)
             {
                 gazer.director.Reset();
                 gazer.reaches = true;
+                gazer.past_camera = false;
             }
         }
 

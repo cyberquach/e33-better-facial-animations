@@ -11,6 +11,8 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
+#include <iterator>
 
 namespace bfa
 {
@@ -139,6 +141,30 @@ namespace bfa
     inline EyeCurves look_at(const HeadFrame& frame, Vec position, Vec point, int eye)
     {
         return eye_curves(angles_of(frame, point - position), eye);
+    }
+
+    // The game's own direction for a face's eyes. Whoever wrote a line of dialogue may have given it one (the line's
+    // EyesLookAtDirection: down, to a side, around), and the game's face then holds it while the line is spoken.
+    // The number is the game's E_Facial_LookAt; 0 means the line has none. Null for 0, else words for the log.
+    constexpr const wchar_t* AUTHORED_LOOKS[] = {nullptr,          L"up",          L"down",           L"to the right",  L"to the left",
+                                                 L"up and right",  L"up and left", L"down and right", L"down and left", L"around"};
+    constexpr const wchar_t* authored_look(uint8_t eyes_look)
+    {
+        return eyes_look < std::size(AUTHORED_LOOKS) ? AUTHORED_LOOKS[eyes_look] : L"somewhere this mod has no word for";
+    }
+
+    // Seconds to blend eye contact in, to blend it out to the game's eyes when the conversation is over, and to
+    // blend it out when the game has a direction of its own for the eyes (quicker: that look belongs to the line
+    // from its first words).
+    constexpr float GAZE_IN = 0.3f, GAZE_OUT = 0.5f, GAZE_YIELD = 0.2f;
+
+    // How much of the mod's eye direction shows on a face, 0 (the game's eyes) to 1, `step` seconds on.
+    // contact: the face is in a conversation and can see whom it looks at. authored: the game has a direction of
+    // its own for these eyes now (authored_look); that goes first, so eye contact is out for as long as it lasts.
+    inline float gaze_weight(float weight, bool contact, bool authored, float step)
+    {
+        const float change = authored ? -step / GAZE_YIELD : contact ? step / GAZE_IN : -step / GAZE_OUT;
+        return std::clamp(weight + change, 0.0f, 1.0f);
     }
 
     // For calibration. How far an eye bone has turned the eye since it was at rest, as the head sees it. The bone's

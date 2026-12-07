@@ -5,8 +5,7 @@
 //
 // Ported from Better Facial Animations for Skyrim (include/a2f/animation/gaze_director.h and
 // src/animation/gaze_director.cc), with its numbers as they are there. Left out: turning the head, looking at
-// objects in the world, keeping the eyes off the camera (the mod does not know where it is), and finding a line's
-// beats (done when the lines are baked; see pipeline/beats.py).
+// objects in the world, and finding a line's beats (done when the lines are baked; see pipeline/beats.py).
 // No engine code here. Positions are Unreal's: centimetres, Z up, and facing +X the right is +Y.
 #pragma once
 
@@ -72,11 +71,15 @@ namespace bfa
         float glance_seconds = 16;
     };
 
-    // The looker's eyes and the target's, world positions.
+    // The looker's eyes and the target's, world positions; and the camera's, when it is known. Nobody looks into
+    // the camera: looks away keep clear of its direction and go to the target's other side, and with the camera
+    // beside the target's head the eyes rest a little to the head's other side.
     struct GazeView
     {
         float eye[3];
         float target[3];
+        float camera[3] = {};
+        bool camera_known = false;
     };
 
     // The line being spoken: any value that differs between lines, seconds into it, its length, and its beats (may
@@ -93,6 +96,7 @@ namespace bfa
     {
         float right = 0, down = 0;
         bool on_target = true;
+        bool past_camera = false; // on the target, but moved to its side: the camera is right beside it
     };
 
     constexpr float kMaxGazeRight = 30, kMaxGazeDown = 24, kMaxGazeUp = 14;
@@ -131,6 +135,9 @@ namespace bfa
         // glance that is back as the words resume.
         constexpr GazeMoods kThought = {0.5f, 0.25f, 0.4f, 0.75f, 0.25f, 0.3f, 0.5f};
 
+        // Looks away keep this far, in degrees, from the direction of the camera; the eyes on the target, the second.
+        constexpr float kCameraDegrees = 20, kCameraTargetDegrees = 8;
+        constexpr int kCameraTries = 8;
         constexpr float kLineEndSeconds = 0.45f; // the gaze comes back to the listener
         constexpr float kMoodMemorySeconds = 2;  // after the line
         // A beat met this long after its moment gives its moods and no shift of gaze: a face may join a line late.
@@ -148,7 +155,19 @@ namespace bfa
             bool ok = false;
             float forward[2], side[2]; // side: the looker's right
             float target_down, distance;
+            // The camera's angles from the target's direction, when it is in front of the looker.
+            bool camera = false;
+            float camera_right = 0, camera_down = 0;
+            bool NearCamera(float right, float down, float degrees) const
+            {
+                return camera && std::hypot(right - camera_right, down - camera_down) < degrees;
+            }
         };
+
+        inline bool Finite(const float* position)
+        {
+            return std::isfinite(position[0]) && std::isfinite(position[1]) && std::isfinite(position[2]);
+        }
 
         // The position's angles from the target's direction, and its distance.
         inline float Angles(const Frame& frame, const float* eye, const float* position, float& right, float& down)
@@ -176,6 +195,11 @@ namespace bfa
             frame.side[1] = frame.forward[0];
             frame.target_down = -std::atan2(d[2], flat) * kDegrees;
             frame.distance = std::hypot(flat, d[2]);
+            if (view.camera_known && Finite(view.camera))
+            {
+                const float distance = Angles(frame, view.eye, view.camera, frame.camera_right, frame.camera_down);
+                frame.camera = distance >= 1 && std::abs(frame.camera_right) < 90;
+            }
             return frame;
         }
 
@@ -187,11 +211,6 @@ namespace bfa
             for (int axis = 0; axis < 2; ++axis)
                 position[axis] = eye[axis] + flat * (frame.forward[axis] * std::cos(yaw) + frame.side[axis] * std::sin(yaw));
             position[2] = eye[2] - std::sin(pitch) * distance;
-        }
-
-        inline bool Finite(const float* position)
-        {
-            return std::isfinite(position[0]) && std::isfinite(position[1]) && std::isfinite(position[2]);
         }
     }
 
@@ -269,7 +288,7 @@ namespace bfa
                 // the listener.
                 if (!on_target_) LookAtTarget(now, settings);
                 if (Leaves(now, 0.5f * (1 - odds), settings))
-                    LookAway(now, std::clamp(Uniform(0.25f, 0.5f) * positive(beat->phrase_end - beat->time), 0.6f, 3.f), false, view);
+                    LookAway(now, std::clamp(Uniform(0.25f, 0.5f) * positive(beat->phrase_end - beat->time), 0.6f, 3.f), false, view, settings);
             }
             else if (beat && beat->kind == kGazePause)
             {
@@ -282,16 +301,16 @@ namespace bfa
                     const float silence = positive(beat->resume - line->time);
                     if (Uniform() < thought)
                         LookAway(now, std::clamp(silence + Uniform(0.35f, 0.65f) * positive(beat->phrase_end - beat->resume), 0.8f, 5.f),
-                                 false, view);
+                                 false, view, settings);
                     else
-                        LookAway(now, std::clamp(silence + Uniform(0.05f, 0.25f), 0.6f, 1.5f), false, view);
+                        LookAway(now, std::clamp(silence + Uniform(0.05f, 0.25f), 0.6f, 1.5f), false, view, settings);
                 }
             }
             else if (beat)
             {
                 // A turn of emotion pulls the eyes to the listener, or briefly off them.
                 if (Leaves(now, 1 - odds, settings))
-                    LookAway(now, Uniform(0.6f, 1.2f), false, view);
+                    LookAway(now, Uniform(0.6f, 1.2f), false, view, settings);
                 else if (!on_target_ && Uniform() < odds)
                     LookAtTarget(now, settings);
             }
@@ -312,22 +331,46 @@ namespace bfa
                 else if (now - conversation_at_ < settings.settle_seconds)
                     until_ = conversation_at_ + settings.settle_seconds;
                 else
-                    LookAway(now, Uniform(0.5f, 1.2f), true, view);
+                    LookAway(now, Uniform(0.5f, 1.2f), true, view, settings);
             }
             float want[2] = {0, 0}; // on the target
+            bool past_camera = false;
             if (!on_target_)
             {
                 Angles(frame, view.eye, away_, want[0], want[1]);
-                if (std::abs(want[0]) > 1.5f * kMaxGazeRight || want[1] > 1.5f * kMaxGazeDown || want[1] < -1.5f * kMaxGazeUp)
-                {
-                    // The two have moved and the eyes no longer reach it.
+                // The camera has cut to where the eyes were resting; or the two have moved and the eyes no longer
+                // reach it.
+                if (frame.NearCamera(want[0], want[1], kCameraDegrees) || std::abs(want[0]) > 1.5f * kMaxGazeRight ||
+                    want[1] > 1.5f * kMaxGazeDown || want[1] < -1.5f * kMaxGazeUp)
                     LookAtTarget(now, settings);
-                    want[0] = want[1] = 0;
-                }
-                else
+            }
+            if (!on_target_)
+            {
+                want[0] = std::clamp(want[0], -kMaxGazeRight, kMaxGazeRight);
+                want[1] = std::clamp(want[1], -kMaxGazeUp, kMaxGazeDown);
+            }
+            else
+            {
+                want[0] = want[1] = 0;
+                past_camera = frame.NearCamera(0, 0, kCameraTargetDegrees);
+                // With the camera beside the target's head, the eyes rest on the head's other side: an eyeline past
+                // the lens, not into it.
+                if (past_camera)
                 {
-                    want[0] = std::clamp(want[0], -kMaxGazeRight, kMaxGazeRight);
-                    want[1] = std::clamp(want[1], -kMaxGazeUp, kMaxGazeDown);
+                    float away[2] = {-frame.camera_right, -frame.camera_down};
+                    const float apart = std::hypot(away[0], away[1]);
+                    if (apart < 0.5f)
+                    {
+                        away[0] = 0;
+                        away[1] = 1; // the camera is where the head is: below it
+                    }
+                    else
+                    {
+                        away[0] /= apart;
+                        away[1] /= apart;
+                    }
+                    want[0] = away[0] * (kCameraTargetDegrees - apart);
+                    want[1] = away[1] * (kCameraTargetDegrees - apart);
                 }
             }
             // A saccade: quick, and longer the further the eyes travel.
@@ -338,6 +381,7 @@ namespace bfa
             aim.right = last_[0];
             aim.down = last_[1];
             aim.on_target = on_target_;
+            aim.past_camera = past_camera;
             return aim;
         }
 
@@ -394,7 +438,7 @@ namespace bfa
 
         // seconds: how long before the eyes come back. idle: outside the beats, just past the target whatever the
         // mood.
-        void LookAway(double now, float seconds, bool idle, const GazeView& view)
+        void LookAway(double now, float seconds, bool idle, const GazeView& view, const GazeSettings& settings)
         {
             using namespace gaze_detail;
             const Frame frame = FrameOf(view);
@@ -421,13 +465,29 @@ namespace bfa
                 }
                 pick -= weights[i];
             }
-            const Zone& zone = kZones[where];
+            const Zone* zone = &kZones[where];
+            float sign = Uniform() < 0.5f ? -1.f : 1.f;
+            // Never toward the camera's side of the target.
+            const bool sided = frame.camera && std::abs(frame.camera_right) >= 0.5f;
+            if (sided) sign = frame.camera_right > 0 ? -1.f : 1.f;
+            float right = 0, down = 0;
+            bool clear = false;
+            // A zone that is all too near the camera: further aside instead.
+            for (int pass = 0; pass < 2 && !clear; ++pass)
+            {
+                if (pass) zone = &kZones[kSide];
+                for (int attempt = 0; attempt < kCameraTries && !clear; ++attempt)
+                {
+                    right = sign * Uniform(zone->side_lo, zone->side_hi);
+                    down = Uniform(zone->down_lo, zone->down_hi);
+                    clear = !frame.NearCamera(right, down, kCameraDegrees);
+                    if (!sided) sign = -sign;
+                }
+            }
+            if (!clear) return LookAtTarget(now, settings); // nowhere there that is not the camera: no look away
             Shift(now);
             on_target_ = false;
-            const float sign = Uniform() < 0.5f ? -1.f : 1.f;
-            const float right = sign * Uniform(zone.side_lo, zone.side_hi);
-            const float down = Uniform(zone.down_lo, zone.down_hi);
-            PositionAt(frame, view.eye, right, down, frame.distance * zone.depth, away_);
+            PositionAt(frame, view.eye, right, down, frame.distance * zone->depth, away_);
             until_ = now + seconds;
         }
 
