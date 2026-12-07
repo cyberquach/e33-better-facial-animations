@@ -8,8 +8,8 @@ and French dialogue line (14,059 of them) was run through NVIDIA Audio2Face-3D a
 played on the speaker's MetaHuman face when the line starts. Nothing is computed while you play.
 
 - The whole face follows the voice: jaw, lips, tongue, cheeks, brows.
-- After a line the mouth settles and the face keeps the emotion heard in the voice for a moment, instead of
-  going back to the game's silent "talking" loop.
+- After a line the mouth goes back to neutral and the eyes and brows keep the emotion heard in the voice for a
+  moment, instead of going back to the game's silent "talking" loop.
 - The tongue follows the words on lines that were baked with tongue motion; on the others it stays the game's own.
 - Eye contact: the speaker and the player's character look at each other, and so does everyone who has just
   spoken. A speaker's eyes leave the listener now and then, as people's do: at a pause, when the emotion in the
@@ -48,6 +48,8 @@ No other file needs editing.
 | `enabled`  | `true`  | `false` turns the mod off without removing it.                        |
 | `strength` | `1.0`   | How far the face moves. Lower is subtler, higher is more pronounced.  |
 | `linger`   | `1.0`   | Seconds the face keeps a line's closing expression. `0` = no hold.    |
+| `mouth_rest` | `0.3` | Seconds the mouth takes to go neutral after the speech; the eyes and brows keep the expression. |
+| `upper_lip_max` | `0.45` | Highest lift of the upper lip (0–1). Smaller lifts play as baked; big ones bend smoothly towards this, so no line bares the teeth. 0.67 = no extra limit. |
 | `gaze`     | `true`  | Eye contact in conversations. `false` leaves the eyes to the game.    |
 | `gaze_hold` | `1.0`  | 0 to 2: how firmly a speaker holds the listener's eye. `2` never looks away, `0` looks away twice as often. |
 | `gaze_calibrate` | `false` | For tuning the mod: moves the first speaker's eye controls one by one and logs how far the eyes turn. |

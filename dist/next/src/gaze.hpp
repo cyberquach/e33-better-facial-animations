@@ -47,8 +47,12 @@ namespace bfa
 
     constexpr float DEGREES = 57.29578f;
 
-    // The eyes turn this many degrees for a curve value of 1. First guesses; config.ini's gaze_calibrate measures them.
-    constexpr float DEGREES_PER_UNIT_SIDE = 30, DEGREES_PER_UNIT_UP = 25;
+    // How many degrees an eye turns for a curve value of 1, measured in game with config.ini's gaze_calibrate (both
+    // eyes of Raphael, and Cyril's left, 2026-12-07; within 0.5 degrees of each other, linear from 0 to 1). Outward is
+    // away from the nose: the left eye looking to the character's left. The first guesses, 30 sideways and 25 up or
+    // down for both eyes, turned the eyes 13-41% too far sideways (more outward than inward, so the two eyes
+    // disagreed) and 59% too far down.
+    constexpr float DEGREES_OUTWARD = 42.2f, DEGREES_INWARD = 37.4f, DEGREES_UP = 30.0f, DEGREES_DOWN = 39.7f;
     // Someone further off-centre than this is not looked at: the eyes go back to the game's. They are looked at
     // again once within the second number.
     constexpr float REACH_SIDE = 50, REACH_UP = 35, REACH_AGAIN = 0.9f;
@@ -123,17 +127,18 @@ namespace bfa
             {"CTRL_expressions_eyeLookLeftR", "CTRL_expressions_eyeLookRightR", "CTRL_expressions_eyeLookUpR", "CTRL_expressions_eyeLookDownR"},
     };
 
-    inline EyeCurves eye_curves(EyeAngles angles)
+    // eye: 0 the character's left, 1 its right.
+    inline EyeCurves eye_curves(EyeAngles angles, int eye)
     {
-        float side = std::clamp(angles.right / DEGREES_PER_UNIT_SIDE, -1.0f, 1.0f);
-        float up = std::clamp(angles.up / DEGREES_PER_UNIT_UP, -1.0f, 1.0f);
-        return {std::max(-side, 0.0f), std::max(side, 0.0f), std::max(up, 0.0f), std::max(-up, 0.0f)};
+        const float to_left = eye == 0 ? DEGREES_OUTWARD : DEGREES_INWARD, to_right = eye == 0 ? DEGREES_INWARD : DEGREES_OUTWARD;
+        return {std::clamp(-angles.right / to_left, 0.0f, 1.0f), std::clamp(angles.right / to_right, 0.0f, 1.0f),
+                std::clamp(angles.up / DEGREES_UP, 0.0f, 1.0f), std::clamp(-angles.up / DEGREES_DOWN, 0.0f, 1.0f)};
     }
 
-    // The curves that make an eye at this position look at a point.
-    inline EyeCurves look_at(const HeadFrame& frame, Vec eye, Vec point)
+    // The curves that make an eye (0 the character's left, 1 its right) at this position look at a point.
+    inline EyeCurves look_at(const HeadFrame& frame, Vec position, Vec point, int eye)
     {
-        return eye_curves(angles_of(frame, point - eye));
+        return eye_curves(angles_of(frame, point - position), eye);
     }
 
     // For calibration. How far an eye bone has turned the eye since it was at rest, as the head sees it. The bone's

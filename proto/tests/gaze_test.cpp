@@ -142,12 +142,12 @@ int curves()
         auto looking = [&](float right, float up, float distance, int eye) {
             float flat = std::cos(up / DEGREES) * distance;
             Vec point = world({flat * std::cos(right / DEGREES), flat * std::sin(right / DEGREES), std::sin(up / DEGREES) * distance});
-            return look_at(frame, world({0, eye ? 3.0f : -3.0f, 0}), point);
+            return look_at(frame, world({0, eye ? 3.0f : -3.0f, 0}), point, eye);
         };
         // Straight ahead and far away: nothing. Near: the eyes converge, each turning inward by atan(3 / 60).
         for (int eye = 0; eye < 2; ++eye)
             for (float value : looking(0, 0, 100000, eye)) CHECK(near(value, 0, 0.001f));
-        float inward = std::atan2(3.0f, 60.0f) * DEGREES / DEGREES_PER_UNIT_SIDE;
+        float inward = std::atan2(3.0f, 60.0f) * DEGREES / DEGREES_INWARD;
         CHECK(near(looking(0, 0, 60, 0)[1], inward, 0.001f) && looking(0, 0, 60, 0)[0] == 0); // left eye: to the right
         CHECK(near(looking(0, 0, 60, 1)[0], inward, 0.001f) && looking(0, 0, 60, 1)[1] == 0); // right eye: to the left
         // To the character's right, left, up and down, far away: so many degrees per unit, one curve of each pair.
@@ -155,10 +155,11 @@ int curves()
         {
             EyeCurves right = looking(15, 0, 100000, eye), left = looking(-12, 0, 100000, eye);
             EyeCurves up = looking(0, 10, 100000, eye), down = looking(0, -20, 100000, eye);
-            CHECK(near(right[1], 15 / DEGREES_PER_UNIT_SIDE, 0.002f) && right[0] == 0 && near(right[2] + right[3], 0, 0.002f));
-            CHECK(near(left[0], 12 / DEGREES_PER_UNIT_SIDE, 0.002f) && left[1] == 0);
-            CHECK(near(up[2], 10 / DEGREES_PER_UNIT_UP, 0.002f) && up[3] == 0 && near(up[0] + up[1], 0, 0.002f));
-            CHECK(near(down[3], 20 / DEGREES_PER_UNIT_UP, 0.002f) && down[2] == 0);
+            // Looking right is inward for the left eye (0) and outward for the right one; looking left the reverse.
+            CHECK(near(right[1], 15 / (eye ? DEGREES_OUTWARD : DEGREES_INWARD), 0.002f) && right[0] == 0 && near(right[2] + right[3], 0, 0.002f));
+            CHECK(near(left[0], 12 / (eye ? DEGREES_INWARD : DEGREES_OUTWARD), 0.002f) && left[1] == 0);
+            CHECK(near(up[2], 10 / DEGREES_UP, 0.002f) && up[3] == 0 && near(up[0] + up[1], 0, 0.002f));
+            CHECK(near(down[3], 20 / DEGREES_DOWN, 0.002f) && down[2] == 0);
             // Never past 1.
             CHECK(looking(80, 0, 1000, eye)[1] == 1 && looking(0, -70, 1000, eye)[3] == 1);
         }

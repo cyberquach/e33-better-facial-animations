@@ -8,10 +8,20 @@
 //   - a line the player skips eases from wherever it is to its last frame over SKIP_EASE, and lingers from there
 //   - after the linger, the game's face comes back over BLEND_OUT
 //
+// The mouth does not keep the line's ending: from the end of the speech (or a skip) the jaw, mouth and tongue curves
+// go to 0, the face's neutral mouth, over "mouth_rest" seconds, while the eyes, brows and cheeks play the tail and
+// linger in the line's emotion. Held open or pulled into a grimace, a mouth that has stopped talking looks wrong.
+//
+// The upper lip's lift (mouthUpperLipRaiseL/R) is soft-capped at "upper_lip_max": a few lines, in some mixes of
+// emotion and speech, raise it far enough to bare the teeth. Lift up to UPPER_LIP_KNEE of the cap plays as baked;
+// above that it bends smoothly (same slope at the knee) towards the cap, which it never passes.
+//
 // The tongue is a special case: not every line was baked with tongue motion, and a line without it leaves the
 // tongue to the game while the rest of the face is the mod's. "tongue" below says how much of the tongue is the
 // mod's; it follows the line that is on the face, and moves over CROSSFADE when the next line differs.
 #pragma once
+
+#include <cmath>
 
 #include "pack.hpp"
 
@@ -20,6 +30,28 @@ namespace bfa
     // Seconds.
     constexpr float BLEND_IN = 0.1f, CROSSFADE = 0.1f, SKIP_EASE = 0.25f, BLEND_OUT = 1.0f;
     constexpr float SKIP_MARGIN = 0.1f; // a sound stopped this close to the end of the speech was not skipped
+    constexpr float MOUTH_REST = 0.3f;  // seconds the mouth takes to go neutral after the speech (config: mouth_rest)
+    // Highest lift of the upper lip (config: upper_lip_max). The packs already stop at 0.67; this is a third less
+    // (user, 2026-12-07: teeth bared on some lines).
+    constexpr float UPPER_LIP_MAX = 0.45f;
+    constexpr float UPPER_LIP_KNEE = 0.65f; // fraction of the cap below which the lift is left as baked
+
+    inline bool is_upper_lip_raise(std::string_view curve) { return curve.starts_with("CTRL_expressions_mouthUpperLipRaise"); }
+
+    // A lift value with the soft cap applied: unchanged up to the knee, then towards `most` without reaching it.
+    inline float lip_capped(float value, float most)
+    {
+        const float knee = most * UPPER_LIP_KNEE, room = most - knee;
+        if (value <= knee) return value;
+        return room > 0 ? knee + room * std::tanh((value - knee) / room) : knee;
+    }
+
+    // The curves that make the mouth: they go neutral when the speech ends.
+    inline bool is_mouth(std::string_view curve)
+    {
+        return curve.starts_with("CTRL_expressions_jaw") || curve.starts_with("CTRL_expressions_mouth") ||
+               curve.starts_with("CTRL_expressions_tongue");
+    }
 
     class Timeline
     {
@@ -40,12 +72,23 @@ namespace bfa
                 weight = 0;
                 values.assign(from_pack->curves.size(), 0.0f);
             }
+            if (from_pack != pack || mouth.size() != from_pack->curves.size())
+            {
+                mouth.clear();
+                lip.clear();
+                for (auto& curve : from_pack->curves)
+                {
+                    mouth.push_back(is_mouth(curve));
+                    lip.push_back(is_upper_lip_raise(curve));
+                }
+            }
             ease(time, showing ? CROSSFADE : 0.0f);
             pack = from_pack;
             line = std::move(new_line);
             if (!showing) tongue = line->tongue;
             started = advanced = time;
             resting_from = time + line->seconds;
+            mouth_from = time + line->speech_seconds;
             skipped = false;
             target.resize(values.size());
             rest.resize(values.size());
@@ -60,11 +103,12 @@ namespace bfa
             skipped = true;
             ease(time, SKIP_EASE);
             resting_from = time + SKIP_EASE;
+            mouth_from = std::min(mouth_from, time);
             return true;
         }
 
         // Moves values and weight to this time. False once the face is the game's own again.
-        bool advance(double time, float linger)
+        bool advance(double time, float linger, float mouth_rest = MOUTH_REST, float upper_lip_max = UPPER_LIP_MAX)
         {
             if (!line) return false;
             const float step = float(time - advanced);
@@ -75,6 +119,15 @@ namespace bfa
                 target = rest;
             else
                 pack->sample(*line, float(time - started), target.data());
+            for (size_t i = 0; i < target.size(); ++i)
+                if (lip[i]) target[i] = lip_capped(target[i], upper_lip_max);
+            if (time > mouth_from) // the speech is over: the mouth on its way to neutral, or there
+            {
+                float left = mouth_rest > 0 ? std::clamp(1 - float(time - mouth_from) / mouth_rest, 0.0f, 1.0f) : 0.0f;
+                left = left * left * (3 - 2 * left);
+                for (size_t i = 0; i < target.size(); ++i)
+                    if (mouth[i]) target[i] *= left;
+            }
 
             // Where the face is: on the line, or on its way there from where it was.
             float eased = ease_seconds > 0 ? float(time - ease_started) / ease_seconds : 1.0f;
@@ -104,6 +157,9 @@ namespace bfa
         std::unique_ptr<Line> line; // null between lines
         double started{}, advanced{};
         double resting_from{};      // when the line's last frame is reached and the linger begins
+        double mouth_from{};        // when the speech ended (or was skipped): the mouth goes neutral from there
+        std::vector<bool> mouth;    // per curve of the pack: part of the mouth
+        std::vector<bool> lip;      // per curve of the pack: lifts the upper lip
         bool skipped{};
         std::vector<float> rest;    // the line's last frame
         std::vector<float> target;  // where the line itself is now

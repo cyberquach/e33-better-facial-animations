@@ -18,7 +18,8 @@
 //
 // A line over time
 //   A line is played to its end, its last frame (the face at rest in the emotion of the line) is held for the
-//   "linger" setting, and then the game's face comes back. timeline.hpp has that part.
+//   "linger" setting, and then the game's face comes back. The mouth goes neutral as soon as the speech is over
+//   ("mouth_rest"). timeline.hpp has that part.
 //
 // Eye contact
 //   Those in a conversation look at each other: the speaker at whoever spoke before (else at the player's
@@ -41,6 +42,8 @@
 #include <format>
 #include <map>
 #include <mutex>
+#include <unordered_map>
+#include <unordered_set>
 
 #include <DynamicOutput/DynamicOutput.hpp>
 #include <Mod/CppUserModBase.hpp>
@@ -153,6 +156,8 @@ namespace
         bool enabled = true;
         float strength = 1.0f; // scales the baked animation; 1.0 = as baked
         float linger = 1.0f;   // seconds a line's last frame stays on the face before the game's face returns
+        float mouth_rest = bfa::MOUTH_REST; // seconds the mouth takes to go neutral once the speech is over
+        float upper_lip_max = bfa::UPPER_LIP_MAX; // highest lift of the upper lip (soft cap)
         bool debug = false;    // log every voice line and what was done with it
         bool gaze = true;      // eye contact in conversations
         float gaze_hold = 1.0f; // 0-2: how firmly a speaker holds the listener's eye; 2 never looks away
@@ -172,6 +177,8 @@ namespace
                 if (name == "debug") debug = value == "true";
                 if (name == "strength") strength = std::clamp(float(std::atof(value.c_str())), 0.0f, 2.0f);
                 if (name == "linger") linger = std::clamp(float(std::atof(value.c_str())), 0.0f, 60.0f);
+                if (name == "mouth_rest") mouth_rest = std::clamp(float(std::atof(value.c_str())), 0.0f, 5.0f);
+                if (name == "upper_lip_max") upper_lip_max = std::clamp(float(std::atof(value.c_str())), 0.0f, 1.0f);
                 if (name == "gaze") gaze = value == "true";
                 if (name == "gaze_hold") gaze_hold = std::clamp(float(std::atof(value.c_str())), 0.0f, 2.0f);
                 if (name == "gaze_calibrate") gaze_calibrate = value == "true";
@@ -360,7 +367,7 @@ namespace
             std::scoped_lock lock(mutex);
             auto face = std::find_if(faces.begin(), faces.end(), [&](Face& face) { return face.node == node; });
             if (face == faces.end()) return;
-            bool line = face->timeline.advance(now(), config.linger);
+            bool line = face->timeline.advance(now(), config.linger, config.mouth_rest, config.upper_lip_max);
             if (!line && face->gaze_weight <= 0) return;
 
             Curves& curves = at<Curves>(node, NODE_CURVES);
@@ -755,7 +762,7 @@ namespace
                 on = gazer.reaches && bfa::GazePosition(view, gazer.director.Update(time, speaking ? &line : nullptr, view, settings), point);
                 for (int eye = 0; on && eye < 2; ++eye)
                 {
-                    bfa::EyeCurves curves = bfa::look_at(frame, gazer.eyes[eye].at, {point[0], point[1], point[2]});
+                    bfa::EyeCurves curves = bfa::look_at(frame, gazer.eyes[eye].at, {point[0], point[1], point[2]}, eye);
                     std::copy(curves.begin(), curves.end(), gazer.curves.begin() + 4 * eye);
                 }
             }
@@ -804,7 +811,7 @@ namespace
             if (curve >= 8)
             {
                 calibration.done = true;
-                return log(L"calibration: done. A curve at 1.00 should turn its eye by gaze.hpp's DEGREES_PER_UNIT_SIDE or _UP.");
+                return log(L"calibration: done. A curve at 1.00 should turn its eye by gaze.hpp's DEGREES_OUTWARD, _INWARD, _UP or _DOWN.");
             }
             const float within = since - curve * EACH, value = std::clamp((within - REST) / SWEEP, 0.0f, 1.0f);
             const Bone& eye = gazer->eyes[curve / 4];
@@ -871,13 +878,14 @@ namespace
         BetterFacialAnimations()
         {
             ModName = STR("BetterFacialAnimations");
-            ModVersion = STR("2.4");
+            ModVersion = STR("2.7");
             ModDescription = STR("Pre-baked Audio2Face animation on the faces of speaking characters");
             ModAuthors = STR("cyberquach");
         }
 
         ~BetterFacialAnimations() override
         {
+            instance = nullptr;
             for (auto& [function, id] : hooks) function->UnregisterHook(id);
             if (ticking) Hook::UnregisterCallback(tick);
             player.unhook_all();
@@ -889,7 +897,12 @@ namespace
             if (!player.config.enabled) return log(L"disabled in config.ini");
 
             // Blueprints start and stop sounds through these; a failure in ours must never reach the game.
-            hook(STR("/Script/Engine.AudioComponent:Play"), [](UObject* component) { player.on_play(component); });
+            hook(STR("/Script/Engine.AudioComponent:Play"), [](UObject* component) {
+                player.on_play(component);
+                if (player.config.debug && instance) instance->trace_dialogue();
+            });
+            instance = this;
+            if (player.config.debug) watch_dispatch();
             for (auto stop : {STR("/Script/Engine.AudioComponent:Stop"), STR("/Script/Engine.AudioComponent:FadeOut"),
                               STR("/Script/Engine.AudioComponent:StopDelayed")})
                 hook(stop, [](UObject* component) { player.on_stop(component); });
@@ -914,11 +927,110 @@ namespace
                     player.config.gaze = false;
                     log(L"no eye contact: UE4SS could not call the mod every frame ({}); faces still animate", wide(error.what()));
                 }
-            log(L"loaded (strength {:.2f}, linger {:.1f} s, eye contact {}{})", player.config.strength, player.config.linger,
+            log(L"loaded (strength {:.2f}, linger {:.1f} s, mouth at rest in {:.2f} s, upper lip up to {:.2f}, eye contact {}{})",
+                player.config.strength, player.config.linger, player.config.mouth_rest, player.config.upper_lip_max,
                 player.config.gaze ? std::format(L"on, hold {:.2f}", player.config.gaze_hold) : L"off", player.config.debug ? L", debug" : L"");
         }
 
+        // debug only: logs the game's dialogue functions that decide when a conversation moves on by itself (auto-skip,
+        // "stop talking", waiting for input), with their arguments and results, to tell why one waits. The blueprint
+        // is loaded with the first conversation, so this is tried at each voice line until it is found.
+        void trace_dialogue()
+        {
+            if (dialogue_traced) return;
+            static constexpr const wchar_t* TYPES[] = {
+                    STR("/Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C"),
+                    STR("/Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C"),
+                    STR("/Game/Gameplay/Exploration/ExplorationCapacities/BP_FacialAnimationComponent.BP_FacialAnimationComponent_C")};
+            auto dialogue = UObjectGlobals::StaticFindObject<UClass*>(nullptr, nullptr, TYPES[0]);
+            if (!dialogue) return;
+            dialogue_traced = true;
+            std::wstring traced;
+            auto functions = std::make_unique<std::unordered_set<UFunction*>>();
+            for (auto path : TYPES)
+            {
+                auto type = UObjectGlobals::StaticFindObject<UClass*>(nullptr, nullptr, path);
+                if (!type)
+                {
+                    log(L"dialogue trace: {} not loaded", path);
+                    continue;
+                }
+                for (UFunction* function : type->ForEachFunction())
+                {
+                    const std::wstring name = function->GetName();
+                    bool wanted = false;
+                    for (auto word : {L"Skip", L"Talk", L"Input", L"Next", L"Auto", L"Finish", L"Wait", L"Delay", L"Line", L"End",
+                                      L"Envelope", L"Expression"})
+                        wanted = wanted || name.find(word) != std::wstring::npos;
+                    if (!wanted || name.find(L"Tick") != std::wstring::npos || name.starts_with(L"Update")) continue;
+                    functions->insert(function);
+                    traced += (traced.empty() ? L"" : L", ") + name;
+                }
+            }
+            traced_functions.store(functions.release()); // published whole: other threads only ever read it
+            log(L"dialogue trace on: {}", traced.empty() ? L"no matching functions" : traced);
+        }
+
+        // Watches every call the engine dispatches (ProcessEvent) and logs those to the traced functions, after the call,
+        // with what went in and came out. Nothing of the game is patched: only calls go past.
+        void watch_dispatch()
+        {
+            Hook::RegisterProcessEventPostCallback(
+                    [](auto&, UObject* context, UFunction* function, void* parms) {
+                        auto traced = instance ? instance->traced_functions.load() : nullptr;
+                        if (!traced || !traced->contains(function)) return;
+                        try
+                        {
+                            {
+                                std::scoped_lock lock(instance->trace_mutex);
+                                if (++instance->trace_calls[function] > 150) return;
+                            }
+                            std::wstring result = function->GetReturnProperty() && parms
+                                    ? L" -> " + value_of(function->GetReturnProperty(),
+                                                         static_cast<uint8_t*>(parms) + function->GetReturnProperty()->GetOffset_Internal())
+                                    : L"";
+                            std::wstring outs = values_of(function, parms, true);
+                            log(L"dialogue: {}({}){}{} on {}", function->GetName(), values_of(function, parms, false), result,
+                                outs.empty() ? L"" : L" out " + outs, context ? context->GetName() : L"?");
+                        }
+                        catch (...)
+                        {
+                        }
+                    },
+                    {false, true, STR("BetterFacialAnimations"), STR("DialogueTrace")});
+        }
+
+        static std::wstring value_of(FProperty* property, void* at)
+        {
+            if (auto flag = CastField<FBoolProperty>(property)) return *static_cast<uint8_t*>(at) & flag->GetFieldMask() ? L"true" : L"false";
+            if (CastField<FDoubleProperty>(property)) return std::format(L"{:.3f}", *static_cast<double*>(at));
+            if (CastField<FFloatProperty>(property)) return std::format(L"{:.3f}", *static_cast<float*>(at));
+            if (CastField<FIntProperty>(property)) return std::format(L"{}", *static_cast<int32_t*>(at));
+            if (CastField<FByteProperty>(property)) return std::format(L"{}", *static_cast<uint8_t*>(at));
+            return L"..";
+        }
+
+        // The parameters going in (outputs false) or coming out (true) of a call, from the call's parameter memory.
+        static std::wstring values_of(UFunction* function, void* locals, bool outputs)
+        {
+            std::wstring out;
+            if (!locals) return out;
+            for (FProperty* property : function->ForEachProperty())
+            {
+                if (!property->HasAnyPropertyFlags(CPF_Parm)) continue;
+                if (property->HasAnyPropertyFlags(CPF_ReturnParm | CPF_OutParm) != outputs) continue;
+                out += std::format(L"{}{}={}", out.empty() ? L"" : L", ", property->GetName(),
+                                   value_of(property, static_cast<uint8_t*>(locals) + property->GetOffset_Internal()));
+            }
+            return out;
+        }
+
       private:
+        static inline BetterFacialAnimations* instance{};
+        bool dialogue_traced{};
+        std::atomic<const std::unordered_set<UFunction*>*> traced_functions{}; // set once; never freed while the game runs
+        std::mutex trace_mutex;
+        std::unordered_map<UFunction*, int> trace_calls;
         std::vector<std::pair<UFunction*, CallbackId>> hooks;
         Hook::GlobalCallbackId tick{};
         bool ticking{};

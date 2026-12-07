@@ -340,3 +340,24 @@ identical, worst difference 5e-05.
   movement (std) of mouthClose 0.057 -> 0.024 with emotion, mouthFunnel 0.079 -> 0.048, jawOpen 0.113 -> 0.098,
   mouthLowerDown -25%; mean mouthRollUpper 0.09 -> 0.30 (upper lip rolled in throughout; timing corr 0.63).
   Sadness costs m/b/p closures and oo/w rounding. Not changed yet.
+
+### v2.5-2.6: mouth at rest after the speech; measured eye turn (2026-12-07)
+
+- v2.5 (`timeline.hpp`): from the end of the speech (or a skip) the jaw, mouth and tongue curves go to 0 over
+  `mouth_rest` (config, 0.3 s); eyes, brows, cheeks, nose play the tail and linger. Tails held mouths open in
+  shocked or grimacing poses.
+- v2.6 (`gaze.hpp`): `gaze_calibrate` on Raphael (both eyes; Cyril's left matches within 0.5 deg, linear): a curve
+  at 1 turns the eye 42.2 deg outward, 37.4 inward, 30.0 up, 39.7 down. The guesses (30 sideways, 25 up/down, both
+  eyes) over-turned the eyes 13-41% sideways, unequally per eye, and 59% down. `eye_curves` now per eye and direction.
+  (A calibration left on in config.ini drives the first speaker's eye curves one eye at a time for 24 s: wonky eyes.)
+
+### v2.7: upper lip lift capped; dialogue trace (2026-12-07)
+
+- Teeth bared on some lines: `mouthUpperLipRaiseL/R` (driven by mouthUpperUp alone) peaks per line at 0.22 median,
+  0.34 at the 90th percentile, 0.62 at the 99th, 0.67 at most (the pack's mouth cap). The player now soft-caps it
+  (`timeline.hpp` `lip_capped`) at `upper_lip_max` (config, 0.45 = a third off): unchanged below 0.65 of the cap,
+  tanh bend above. In the player, so all variants share it and nothing is repacked.
+- Baked data seemed to stop auto-advance. The first trace (UE4SS pre/post hooks on the dialogue blueprint's
+  functions) crashed the script VM after `CurrentSpeakerStopTalking`. Replaced by a ProcessEvent post callback that
+  patches nothing (debug only). With it, baked conversations advanced normally.
+- `proto/emotion_variants.py` + `variant.sh`: the split / half emotion variants (see v2.4) and switching between them.
