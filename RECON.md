@@ -1,5 +1,11 @@
 # Expedition 33 facial animation recon (for a BFA port)
 
+> A dated notebook, kept as written. Since then the repository was rearranged: `proto/` is now `pipeline/`,
+> `proto/tests/` is `tests/` (run with `pytest tests`; the separate `test_*.py` scripts named below were merged into
+> `test_pack.py` and `test_player.py`), and `dist/next/` is `player/`. The first, Lua player
+> (`dist/BetterFacialAnimations/`, `proto/pack_v1.py` and its Lua tests) was removed; it is in the git history.
+> `README.md` describes the layout as it is now.
+
 Game build: Sandfall `ProjectW-release-CL-68322`, UE 5.4 IoStore (TOC `OnDemandMetaData`, header `NoExportInfo`), Oodle, not encrypted.
 Tools: `tools/retoc` (v0.1.5, sha256 verified), `tools/ue4ss` (v4.0.0). Asset list: `recon/paths.txt`; legacy conversions: `recon/legacy/`.
 

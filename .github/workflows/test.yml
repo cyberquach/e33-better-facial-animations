@@ -1,0 +1,16 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pytest
+      # The packer and the player's engine-free C++ (built with clang and its sanitizers), on a made-up bake:
+      # the real one derives from the game's files and is not in the repository.
+      - run: python -m pytest tests -rs

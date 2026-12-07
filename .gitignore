@@ -8,10 +8,10 @@
 !/recon/UE4SS-run*.log
 
 # Game audio and extracted assets
-/proto/wav*/
-/proto/sample/
-/proto/vo-*/
-/proto/out*/
+/pipeline/wav*/
+/pipeline/sample/
+/pipeline/vo-*/
+/pipeline/out*/
 /recon/legacy/
 /recon/assets.txt
 /recon/paths.txt
@@ -33,12 +33,14 @@
 !/tools/ue4ss/ue4ss/Mods/BFARecon/Scripts/
 /backup/
 
-# Build output and packed data (built by dist/next/build.sh and proto/pack.py)
-/dist/**/data/
-/dist/**/dlls/
-/dist/**/build/
+# Build output and packed data (built by player/build.sh and pipeline/pack.py)
+/player/BetterFacialAnimations/data/
+/player/BetterFacialAnimations/dlls/
+/player/build/
+/build/
+.pytest_cache/
 __pycache__/
 *.pyc
 *.tmp.npz
 /release/
-/dist/variants/
+/variants/

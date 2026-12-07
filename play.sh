@@ -11,21 +11,9 @@
 set -euo pipefail
 APP=1903340
 
-find_game() {
-    [ -n "${E33_GAME:-}" ] && { echo "$E33_GAME"; return; }
-    local vdf
-    for vdf in ~/.steam/steam/steamapps/libraryfolders.vdf ~/.local/share/Steam/steamapps/libraryfolders.vdf; do
-        [ -f "$vdf" ] || continue
-        sed -n 's/^\s*"path"\s*"\(.*\)"$/\1/p' "$vdf" | while read -r lib; do
-            [ -f "$lib/steamapps/common/Expedition 33/Expedition33_Steam.exe" ] && echo "$lib/steamapps/common/Expedition 33"
-        done
-    done | head -n 1
-}
-
-game=$(find_game)
-[ -n "$game" ] || { echo "Expedition 33 not found; set E33_GAME to its folder" >&2; exit 1; }
-config="$game/Sandfall/Binaries/Win64/ue4ss/Mods/BetterFacialAnimations/config.ini"
-[ -f "$config" ] || { echo "the mod is not installed: no $config" >&2; exit 1; }
+. "$(dirname "$0")/game.sh"
+installed_mod
+config="$mod/config.ini"
 
 state() { sed -n 's/^\s*enabled\s*=\s*\(\S*\).*/\1/p' "$config" | head -n 1; }
 case "${1:-}" in
