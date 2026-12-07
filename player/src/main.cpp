@@ -17,6 +17,13 @@
 //     - the tongue (CTRL_expressions_tongue*): as above if the line was baked with tongue motion; if it was
 //       not, the game's own tongue animation is left alone
 //
+// Which language
+//   A sound's path is the same whichever language the game's voices are set to: the game loads the French file in
+//   place of the English one. So the mod asks the engine which culture the game's voices are in, and takes the line
+//   from that language's pack (data/<language>.bfa), or from the English one if the line is not voiced in it. A
+//   sound loaded before the player changed the voice language is still in the old one: the sound's length tells,
+//   and its line is then taken from the pack of the language it is as long in (pack.hpp, spoken_line).
+//
 // A line over time
 //   A line is played to its end, its last frame (the face at rest in the emotion of the line) is held for the
 //   "linger" setting, and then the game's face comes back. The mouth goes neutral as soon as the speech is over
@@ -55,6 +62,7 @@
 #include <Unreal/CoreUObject/UObject/Class.hpp>
 #include <Unreal/CoreUObject/UObject/UnrealType.hpp>
 #include <Unreal/FMemory.hpp>
+#include <Unreal/FString.hpp>
 #include <Unreal/FWeakObjectPtr.hpp>
 #include <Unreal/Hooks/Hooks.hpp>
 #include <Unreal/NameTypes.hpp>
@@ -122,6 +130,13 @@ namespace
     {
         std::string out;
         for (wchar_t c : text) out += c < 128 ? char(c) : '?';
+        return out;
+    }
+
+    std::string narrow(const FString& text)
+    {
+        std::string out;
+        for (int i = 0; i < text.Len(); ++i) out += (*text)[i] < 128 ? char((*text)[i]) : '?';
         return out;
     }
 
@@ -247,15 +262,27 @@ namespace
             if (!sounded) return;
             const std::wstring path = wide(sounded->key);
 
-            Voice* voice = voice_for(sounded->language);
-            auto line = voice ? voice->pack->line(sounded->key) : nullptr;
-            if (!line) return debug(L"{}: vanilla (not baked for '{}')", path, wide(sounded->language));
+            // The language of the line: the one the sound's path names, else the one the game's voices are in.
+            const bool named = !sounded->language.empty();
+            const std::vector<std::string> languages = named ? std::vector<std::string>{sounded->language} : bfa::voice_languages(voice_culture());
+            const float sound_seconds = seconds_of(*sound);
+            auto [language, line, by_length] =
+                    bfa::spoken_line(languages, named ? std::vector<std::string>{} : installed_languages(), sounded->key, sound_seconds,
+                                     [&](const std::string& each) {
+                                         Voice* its = voice_for(each);
+                                         return its ? its->pack.get() : nullptr;
+                                     });
+            if (!line) return debug(L"{}: vanilla (not baked for '{}')", path, wide(languages.front()));
+            Voice* voice = voice_for(language);
+            if (by_length)
+                debug(L"{}: the sound is {:.2f} s long, as the line is in '{}' and not in '{}': it was loaded before the voice language changed",
+                      path, sound_seconds, wide(language), wide(languages.front()));
             std::wstring problem;
             FoundFace found;
             AActor* speaker = owner_of(component);
             if (!speaker || !find_face(speaker, found, problem)) return debug(L"{}: vanilla ({})", path, speaker ? problem : L"the sound has no owning actor");
-            debug(L"{}: playing {:.2f} s speech, {:.2f} s in all, {}, on {}", path, line->speech_seconds, line->seconds,
-                  line->tongue ? L"with tongue" : L"the game's tongue", found.mesh->GetName());
+            debug(L"{}: playing '{}', {:.2f} s speech, {:.2f} s in all, {}, on {}", path, wide(language), line->speech_seconds,
+                  line->seconds, line->tongue ? L"with tongue" : L"the game's tongue", found.mesh->GetName());
 
             const double time = now();
             if (config.gaze) join_conversation(speaker, found, *line, time);
@@ -359,6 +386,17 @@ namespace
         void** game_table{};                 // the node's own table of virtual functions
         void* hooked_table[TABLE_SIZE + 1]{}; // a copy with Evaluate replaced; [0] is the entry before the table
 
+        // The language of the game's voices; the main thread's alone.
+        bool culture_checked{};
+        UFunction* group_culture{};  // KismetInternationalizationLibrary:GetCurrentAssetGroupCulture; null: cannot be asked
+        UObject* internationalization{};
+        FName audio_group{};         // the game's asset group for voices; none: the game's language as a whole is asked for
+        int audio_group_tries = 5;   // times left to look for it
+        std::string culture;         // as last heard from the engine
+        bool culture_heard{};
+        std::vector<std::string> installed; // the languages there is a pack for
+        bool installed_listed{};
+
         // Eye contact; the main thread's alone, but for eye_names, which do not change once any face has gaze.
         std::vector<Gazer> gazers;
         bool gaze_off{};       // eye contact could not be set up
@@ -402,7 +440,77 @@ namespace
             return failure != nullptr;
         }
 
-        // The language's pack, opened the first time a line in that language plays.
+        // The culture the game's voices are in now, as the engine names it ("en", "fr-FR"); "" if it cannot be asked.
+        // The game keeps its voices in an "asset group" of their own, apart from the language of its text.
+        std::string voice_culture()
+        {
+            // The mod passes these functions their arguments as plain memory: that must be laid out as they expect.
+            auto returns = [](UFunction* function, int offset, int size) {
+                FProperty* result = function ? function->GetReturnProperty() : nullptr;
+                return result && result->GetOffset_Internal() == offset && result->GetSize() == size;
+            };
+            if (!culture_checked)
+            {
+                culture_checked = true;
+                group_culture = UObjectGlobals::StaticFindObject<UFunction*>(
+                        nullptr, nullptr, STR("/Script/Engine.KismetInternationalizationLibrary:GetCurrentAssetGroupCulture"));
+                internationalization = UObjectGlobals::StaticFindObject<UObject*>(nullptr, nullptr, STR("/Script/Engine.Default__KismetInternationalizationLibrary"));
+                if (!returns(group_culture, sizeof(FName), sizeof(FString)) || !internationalization)
+                {
+                    group_culture = nullptr;
+                    log(L"the game cannot be asked which language its voices are in: faces follow the English lines");
+                }
+            }
+            if (!group_culture) return {};
+
+            // Which asset group the voices are, the game's localization subsystem says, once the game has one.
+            if (audio_group == FName() && audio_group_tries > 0)
+            {
+                --audio_group_tries;
+                UObject* localization = UObjectGlobals::FindFirstOf(STR("SF_LocalizationGISubsystem"));
+                UFunction* group_name = localization ? localization->GetFunctionByNameInChain(STR("GetAudioAssetGroupName")) : nullptr;
+                if (returns(group_name, 0, sizeof(FName)))
+                {
+                    localization->ProcessEvent(group_name, &audio_group);
+                    debug(L"the game's voices are the asset group '{}'", audio_group.ToString());
+                }
+                else if (!audio_group_tries)
+                    log(L"the game does not say which asset group its voices are: taking the game's language for theirs");
+            }
+
+            struct
+            {
+                FName group;
+                FString culture;
+            } call{audio_group, {}};
+            internationalization->ProcessEvent(group_culture, &call);
+            std::string heard = narrow(call.culture);
+            if (heard != culture || !culture_heard) log(L"the game's voices are in '{}'", wide(heard));
+            culture_heard = true;
+            return culture = heard;
+        }
+
+        // The languages there is a pack for in the mod's data folder.
+        const std::vector<std::string>& installed_languages()
+        {
+            if (installed_listed) return installed;
+            installed_listed = true;
+            std::error_code error;
+            for (std::filesystem::directory_iterator file(mod_folder() / L"data", error), end; !error && file != end; file.increment(error))
+                if (file->path().extension() == L".bfa") installed.push_back(narrow(file->path().stem().wstring()));
+            std::sort(installed.begin(), installed.end());
+            return installed;
+        }
+
+        // The sound's length in seconds as the game has it; 0 if it does not say.
+        float seconds_of(UObject* sound)
+        {
+            auto duration = CastField<FFloatProperty>(sound->GetPropertyByNameInChain(STR("Duration")));
+            const float seconds = duration ? *duration->ContainerPtrToValuePtr<float>(sound) : 0;
+            return std::isfinite(seconds) && seconds > 0 ? seconds : 0;
+        }
+
+        // The language's pack, opened the first time a line may be in that language; null if there is none.
         Voice* voice_for(const std::string& language)
         {
             auto known = voices.find(language);
@@ -412,7 +520,8 @@ namespace
             voice->pack = bfa::Pack::open(path);
             if (!voice->pack)
             {
-                log(L"no animation data for voice language '{}' ({})", wide(language), path.wstring());
+                // Only English must be there: any other language is one more place to look for a line.
+                if (language == "en") log(L"no animation data for the English voices ({})", path.wstring());
                 return voices.emplace(language, nullptr).first->second.get();
             }
             for (auto& curve : voice->pack->curves) voice->curves.add(curve, bits(FName(wide(curve).c_str(), FNAME_Add)));
@@ -845,7 +954,7 @@ namespace
         BetterFacialAnimations()
         {
             ModName = STR("BetterFacialAnimations");
-            ModVersion = STR("3.0");
+            ModVersion = STR("3.0.1");
             ModDescription = STR("Pre-baked Audio2Face animation on the faces of speaking characters");
             ModAuthors = STR("cyberquach");
         }

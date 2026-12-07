@@ -470,3 +470,25 @@ identical, worst difference 5e-05.
   head they look at because of the camera.
 - Played in game by the user on 2026-12-07 and released as it is (v3.0). Not covered: a look the game itself
   authors (`EyesLook`) may still face the camera.
+
+### Voice language (2026-12-07)
+
+- **Bug**: with the game's voices set to French the faces kept the English lines. The player took the language
+  from the sound's path, expecting `/Game/L10N/fr-FR/Audio/...`; but the game loads the file under `L10N/fr-FR`
+  in place of the English one and the SoundWave keeps the English path, so every line was looked up in `en.bfa`
+  (the log of that game: `en.bfa` opened, `fr-FR.bfa` never).
+- **Where the language is**: the game keeps voices in an engine "asset group" of their own (`SandFall.hpp`:
+  `USF_LocalizationGISubsystem::GetAudioAssetGroupName`, `ChangeAssetGroupCultureSettings`; settings widget
+  `AudioLanguage`). The player asks `KismetInternationalizationLibrary:GetCurrentAssetGroupCulture(group)` at each
+  line (an FString at 0x8 after the FName, checked); without the group's name the engine answers with the game's
+  language. Packs are then looked in as the game looks for the file: `fr-FR`, `fr`, `en`.
+- **Changed in the middle of a game**: SoundWaves already loaded stay in the old language. The SoundWave's
+  `Duration` is the audio's length: on 409 en and 424 fr-FR cooked assets it is within 2 ms of the bake's
+  `speech_seconds` for all but 12, worst 21 ms. So a line whose length in the voices' language is more than
+  `SAME_LENGTH` (0.05 s) off the sound's, while another pack's is within it, is taken from that pack. Of the 5,050
+  lines in both packs 1,483 are within 0.05 s of each other (808 the same to the millisecond: breaths, efforts);
+  for those the culture alone decides.
+- With `debug` each `playing` line names its language, and a line taken by its length says so. Without: one line,
+  `the game's voices are in 'fr-FR'`, at the first voice line and whenever it changes.
+- Tests: `tests/language_test.cpp` on a made-up bake in two languages. Played in game by the user on 2026-12-07,
+  voices in French, and released as v3.0.1.

@@ -68,7 +68,25 @@ def run(program, *arguments):
     return done.stdout
 
 
-def write_made_up_bake(folder, mapping):
+# The made-up bake's lines: name, seconds of speech, seconds of tail (None: baked without one), face, tongue, beats.
+ENGLISH_LINES = [
+    ("Audio/WAV/VO/Journals/VO_JO_Made_Up_01", 1.6, 0.6, "Claire", True, 3),
+    ("Audio/WAV/VO/Journals/VO_JO_Made_Up_02", 1.4, 0.6, "Mark", False, 1),
+    ("Audio/WAV/VO/Camp/VO_Camp_Short_01", 0.7, 0.6, "Mark", True, 0),
+    ("Audio/WAV/VO/Camp/VO_Camp_NoTail_01", 1.2, None, "Claire", True, 2),
+    ("Audio/WAV/VO/Camp/VO_Camp_Still_01", 0.5, 0.5, "Claire", False, 0),
+]
+# The same lines in a second voice language, as the game has them: most at another length, one at the same, some not
+# voiced in it at all, and one that only it has. tests/language_test.cpp knows these lengths.
+FRENCH_LINES = [
+    ("Audio/WAV/VO/Journals/VO_JO_Made_Up_01", 2.3, 0.6, "Claire", True, 3),
+    ("Audio/WAV/VO/Journals/VO_JO_Made_Up_02", 1.4, 0.6, "Mark", False, 1),
+    ("Audio/WAV/VO/Camp/VO_Camp_NoTail_01", 1.9, 0.6, "Claire", True, 2),
+    ("Audio/WAV/VO/Camp/VO_Camp_French_Only_01", 0.9, 0.6, "Mark", False, 0),
+]
+
+
+def write_made_up_bake(folder, mapping, lines=ENGLISH_LINES):
     """A bake of a few lines as bake.py, tails.py, tongue.py, lips.py and beats.py leave one: per line an .npz with
     the ARKit weights, the tongue arrays (not on every line), the lips' arrays (not on every line) and a meta, plus
     manifest.json and beats.json. The lines differ in what the packer and the player treat differently: face,
@@ -76,13 +94,6 @@ def write_made_up_bake(folder, mapping):
     above the mouth's soft cap."""
     random = np.random.default_rng(33)
     column = packer.ARKIT.index
-    lines = [  # name, seconds of speech, seconds of tail (None: baked without one), face, tongue, beats
-        ("Audio/WAV/VO/Journals/VO_JO_Made_Up_01", 1.6, 0.6, "Claire", True, 3),
-        ("Audio/WAV/VO/Journals/VO_JO_Made_Up_02", 1.4, 0.6, "Mark", False, 1),
-        ("Audio/WAV/VO/Camp/VO_Camp_Short_01", 0.7, 0.6, "Mark", True, 0),
-        ("Audio/WAV/VO/Camp/VO_Camp_NoTail_01", 1.2, None, "Claire", True, 2),
-        ("Audio/WAV/VO/Camp/VO_Camp_Still_01", 0.5, 0.5, "Claire", False, 0),
-    ]
     manifest, beats = {}, {}
     for name, speech, tail, face, tongue, beat_count in lines:
         frames = round((speech + (tail or 0)) * packer.FPS)
@@ -133,9 +144,10 @@ def made_up(tmp_path_factory):
     folder = tmp_path_factory.mktemp("made-up")
     mapping = tongue_map.load()
     write_made_up_bake(folder / "bake/en", mapping)
+    write_made_up_bake(folder / "bake/fr-FR", mapping, FRENCH_LINES)
     subprocess.run([sys.executable, str(ROOT / "pipeline/pack.py"), "--bake", str(folder / "bake"), "--out", str(folder / "packs"),
-                    "--lang", "en", "--jobs", "1"], check=True, capture_output=True)
-    return Packed(folder / "bake", folder / "packs", ["en"], mapping, True)
+                    "--lang", "en", "fr-FR", "--jobs", "1"], check=True, capture_output=True)
+    return Packed(folder / "bake", folder / "packs", ["en", "fr-FR"], mapping, True)
 
 
 @pytest.fixture(scope="session", params=["made-up bake", "real bake"])

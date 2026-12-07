@@ -45,7 +45,7 @@ bool sound(bfa::Pack& pack, char** keys, int count, int& lines)
 int paths()
 {
     auto line = bfa::voice_line("/Game/Audio/WAV/VO/Journals/VO_JO_Verso_01.VO_JO_Verso_01");
-    CHECK(line && line->language == "en" && line->key == "audio/wav/vo/journals/vo_jo_verso_01");
+    CHECK(line && line->language.empty() && line->key == "audio/wav/vo/journals/vo_jo_verso_01"); // the path does not say
     line = bfa::voice_line("/Game/L10N/fr-FR/Audio/WAV/VO/Journals/VO_JO_Verso_01.VO_JO_Verso_01");
     CHECK(line && line->language == "fr-FR" && line->key == "audio/wav/vo/journals/vo_jo_verso_01");
     line = bfa::voice_line("/Game/Audio/VO_NoObjectName");

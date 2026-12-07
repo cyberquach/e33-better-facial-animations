@@ -132,3 +132,9 @@ def test_damaged_packs_are_refused(made_up, native):
     """Cut short or with any one byte changed, a pack is refused or read safely; and which sounds are voice lines."""
     keys = [key.lower() for key in keys_of(made_up, "en")]
     assert run(native("pack_test"), made_up.packs / "en.bfa", *keys).startswith("ok")
+
+
+def test_voice_language(made_up, native):
+    """Which language's line a sound is: the one the game's voices are in, the English one where a line is not voiced
+    in it, and the one the sound is as long as when it was loaded before the voice language changed (pack.hpp)."""
+    assert run(native("language_test"), made_up.packs).strip() == "ok"

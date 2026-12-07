@@ -26,20 +26,24 @@ namespace bfa
     constexpr std::string_view TONGUE = "CTRL_expressions_tongue"; // how the tongue's curves are named
     constexpr float BEAT_TICKS = 100;                              // beat times are stored in these parts of a second
 
-    // Which line a sound is: the voice language and the line's key in that language's pack.
+    // Which line a sound is: the line's key in a pack, and the voice language if the sound's path says it.
     struct VoiceLine
     {
-        std::string language, key;
+        std::string language; // "": the language the game's voices are set to (see voice_languages)
+        std::string key;
     };
 
-    // From the sound's path in the game: "/Game/L10N/fr-FR/Audio/.../VO_X.VO_X" -> "fr-FR", "audio/.../vo_x".
-    // English sits directly under /Game/. Nothing for a sound that is not a voice line.
+    // From the sound's path in the game: "/Game/Audio/.../VO_X.VO_X" -> "audio/.../vo_x". Nothing for a sound that
+    // is not a voice line.
+    // The path does not say which language is heard: with its voices set to French the game loads the file under
+    // L10N/fr-FR in place of the English one, and the sound keeps the English path. Only a sound that was asked for
+    // by its own path, "/Game/L10N/fr-FR/Audio/...", names its language.
     inline std::optional<VoiceLine> voice_line(std::string_view path)
     {
         if (!path.starts_with("/Game/")) return {};
         path.remove_prefix(6);
         path = path.substr(0, path.rfind('.'));
-        VoiceLine line{"en", {}};
+        VoiceLine line;
         if (path.starts_with("L10N/"))
         {
             const auto slash = path.find('/', 5);
@@ -52,6 +56,27 @@ namespace bfa
         if (name == line.key.npos || !std::string_view(line.key).substr(name).starts_with("/vo_")) return {};
         return line;
     }
+
+    // The packs a line may be in while the game's voices are in this culture, in the order the game looks for the
+    // sound: "fr-FR" -> "fr-FR", "fr", "en". The game takes the file under L10N/<culture>, else under the culture
+    // without its region, else the English one, which is every line not voiced in that language. "" (the culture
+    // is not known) -> "en".
+    inline std::vector<std::string> voice_languages(std::string_view culture)
+    {
+        std::vector<std::string> languages;
+        while (!culture.empty())
+        {
+            languages.emplace_back(culture);
+            const auto region = culture.rfind('-');
+            culture = culture.substr(0, region == culture.npos ? 0 : region);
+        }
+        if (std::find(languages.begin(), languages.end(), "en") == languages.end()) languages.emplace_back("en");
+        return languages;
+    }
+
+    // A sound and its line are this near in length, in seconds: the pack stores a length in frames, and the game's
+    // own figure for a sound is at times some hundredths off the audio.
+    constexpr float SAME_LENGTH = 0.05f;
 
     struct Channel
     {
@@ -247,4 +272,45 @@ namespace bfa
             return in.ok && frames_per_second > 0 && index.size() == line_count;
         }
     };
+
+    // A sound's line and the language it is in; line is null if no pack has it.
+    struct SpokenLine
+    {
+        std::string language;
+        std::unique_ptr<Line> line;
+        bool by_length{}; // taken for the sound's length, over the language the game's voices are in
+    };
+
+    // The line a sound is: its key's line in the first of `languages` that has one (pack_of(language) is that
+    // language's Pack, or null). The sound's own length can overrule that: a sound loaded before the player changed
+    // the voice language is still in the language it was loaded in. So when that first line is not as long as the
+    // sound, and the line of a later language or of one of `others` (the languages the game is not looking in
+    // now) is, the sound is that one. sound_seconds 0: not known, the first line it is.
+    template <typename PackOf>
+    SpokenLine spoken_line(const std::vector<std::string>& languages, const std::vector<std::string>& others, const std::string& key,
+                           float sound_seconds, PackOf&& pack_of)
+    {
+        const bool known = sound_seconds > 0;
+        auto as_long = [&](const Line& line) { return std::abs(line.speech_seconds - sound_seconds) <= SAME_LENGTH; };
+        auto line_in = [&](const std::string& language) {
+            Pack* pack = pack_of(language);
+            return pack ? pack->line(key) : nullptr;
+        };
+
+        SpokenLine first;
+        for (auto& language : languages)
+        {
+            auto line = line_in(language);
+            if (!line) continue;
+            if (!known || as_long(*line)) return {language, std::move(line), first.line != nullptr};
+            if (!first.line) first = {language, std::move(line), false};
+        }
+        for (auto& language : others)
+        {
+            if (!known || std::find(languages.begin(), languages.end(), language) != languages.end()) continue;
+            auto line = line_in(language);
+            if (line && as_long(*line)) return {language, std::move(line), true};
+        }
+        return first;
+    }
 }

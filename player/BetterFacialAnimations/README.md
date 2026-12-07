@@ -75,7 +75,8 @@ folder from `Sandfall/Binaries/Win64/`.
 
 ## Known limits
 
-- English and French voices only (the game's two voiced languages).
+- English and French voices only (the game's two voiced languages). The face follows the one the game's voice
+  language is set to, also when that is changed in the middle of a game; `UE4SS.log` says which it is.
 - Only speakers with a MetaHuman face are driven. Others keep the vanilla behaviour.
 - While a line plays and lingers, the expression the game would have put on the face is replaced by the baked one.
 - Pausing the game in the middle of a line does not pause the face.
