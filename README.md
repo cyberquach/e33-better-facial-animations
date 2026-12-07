@@ -2,8 +2,6 @@
 
 # Better Facial Animations - Expedition 33
 
-[![tests](https://github.com/cyberquach/e33-better-facial-animations/actions/workflows/test.yml/badge.svg)](https://github.com/cyberquach/e33-better-facial-animations/actions/workflows/test.yml)
-
 Facial animation for the in-world dialogue of *Clair Obscur: Expedition 33*.
 
 In conversations outside cutscenes the game opens and closes a speaker's mouth with the loudness of the voice, over
@@ -64,7 +62,7 @@ Needs `clang++` (or `g++`). From a fresh clone the tests make up a small bake, p
 check the pack and the player's engine-free C++ on it, built with the address and undefined-behaviour sanitizers:
 the pack against the bake, the reader against the bake and against damaged packs, the timeline, the curve rewrite,
 eye contact and the config reader. With a real bake in `bake/` and its packs in
-`player/BetterFacialAnimations/data/`, the same tests also run on those. CI runs the fresh-clone set on every push.
+`player/BetterFacialAnimations/data/`, the same tests also run on those.
 
 Not tested, because it only exists inside the game: finding a face and hooking its animation node, and who looks at
 whom in a conversation (`main.cpp`). That part is checked by playing.
