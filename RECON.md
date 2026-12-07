@@ -367,3 +367,70 @@ identical, worst difference 5e-05.
   functions) crashed the script VM after `CurrentSpeakerStopTalking`. Replaced by a ProcessEvent post callback that
   patches nothing (debug only). With it, baked conversations advanced normally.
 - `proto/emotion_variants.py` + `variant.sh`: the split / half emotion variants (see v2.4) and switching between them.
+
+### v2.8: lips that meet on m, b and p (2026-12-07)
+
+- In game: Lune's lips do not connect on P and M (seen on other women too).
+- Audio2Face does close them. Lip gap = opening between the lower and upper lip at the middle of the mouth, read off
+  the skin coefficients, in units of a full jawOpen. At the start of words in m/b/p (faster-whisper word times, 290
+  lines; least gap within 0.1 s): Mark -0.03 median with jawOpen 0.000; Claire 0.02 median (0.05 at the 75th
+  percentile) with jawOpen 0.08 (0.16 at the 90th). Other words: 0.16 / 0.09, f/v 0.12 / 0.07.
+- So Mark shuts the jaw and presses; Claire brings the lips together over an open jaw. The solve fits that with
+  mouthPress / mouthRollUpper / mouthShrugLower (NVIDIA's mouthClose pose moves the lips by 0.06 / -0.02 of a jawOpen:
+  useless, 0.000 in the whole bake), which on a MetaHuman close nothing: the jaw held every female speaker's lips
+  apart. Over an open jaw only `mouthLipsTogether*` closes a MetaHuman's lips (morphs `MlipsTogether_Jopen_*`: the
+  control times jawOpen), and the old `min(mouthClose, jawOpen)` would have under-driven it even with a mouthClose.
+- Audio2Face also stops closures short. In its own mesh Claire's lips still touch at a lip gap of 0.05 and are
+  1-4 mm apart (0.07-0.15) on a fifth of her m/b/p: a clear dip that turns back before the lips meet, or a mouth
+  held 2-3 mm open through a pause that the word then starts from.
+- And the solve parts lips that are shut: Mark's m/b/p get 0.18 of mouthUpperUp against 0.7 of mouthRollUpper,
+  which cancel on Audio2Face's shapes and not on a MetaHuman. Counting that, the lips were shut on 7% of Claire's
+  m/b/p and 26% of Mark's (jaw holds no gap and mouthUpperLipRaise / mouthLowerLipDepress under 0.05).
+- `pipeline/lips.py` adds `lip_gap` and `upper_lip` (how far the upper lip has come down) to every line (8 s for the
+  bake). v2.8's `pack.py` shut the lips outright (mouthClose channel -> `mouthLipsTogether*` full on, mouthUpperUp /
+  mouthLowerDown / mouthFunnel off) while Audio2Face's were within 0.6 mm of touching, and at the bottom of a dip
+  to within 2.5-3.5 mm that the upper lip came down for. On paper: shut on 99% of Claire's m/b/p and 97% of Mark's.
+- In game it showed as a snap, and was dropped (v2.9 below). The numbers say why: the lips moved up to 15 mm in a
+  frame (99.9th percentile 10 mm) where Audio2Face's move 5.5 (3.9), and they were still 1.6 mm further apart than
+  Audio2Face's on average, since nothing but the closures was touched.
+- Not changed: how wide the women open. Claire's jawOpen is 0.13-0.15 at the median against Mark's 0.07; Sciel is the
+  widest speaker (99th percentile 0.57 against 0.48-0.51 for Lune, Maelle, Verso, Gustave; 3.7% of her frames above
+  the soft cap's knee against 1.6-2.1%).
+
+### v2.9: the lips where Audio2Face has them (2026-12-07)
+
+- The question asked of v2.8: why not have the face follow the model's geometry? Because Audio2Face-3D's output is
+  the skin of NVIDIA's heads (Claire, Mark), not MetaHuman controls; the 52 ARKit weights are a fit to NVIDIA's
+  shapes, and the game's pose asset turns them into controls for a different face. Where the two faces disagree,
+  the lips end up somewhere else. To follow the geometry, the packer has to know what the controls do to the
+  game's face.
+- That is in the game: every `<name>_FaceMesh` carries its MetaHuman DNA (in the .uexp, "DNA" + version 2.1 at
+  offset 99, behaviour only: geometry is stripped, and a second, empty 2.3 file follows). 269 raw controls, 545
+  correctives (products of controls), 870 joints, 124 joint groups. `pipeline/lip_rig.py` reads it and keeps what
+  moves the two joints in the middle of the lips (11 joints with their parents, 145 controls, 424 correctives):
+  `pipeline/lip_rig.npz`, 38 kB, Lune's rig for Claire and Verso's for Mark. Checked: jawOpen 0.3 parts the lip
+  joints by 0.9 cm, and mouthLipsTogether 1.0 takes exactly that back (upper lip down 0.38, lower up 0.50); on a
+  shut jaw it does nothing. Sciel's, Gustave's and Renoir's rigs put fitted lips within 0.2 mm of Lune's / Verso's.
+- Lip opening of the game's face by that rig against Audio2Face's own (same measure, units of a full jawOpen:
+  2.99 cm on Lune, 3.35 on Verso), correlation 0.94 following the solve alone, but offset where it matters: at a
+  lip_gap of 0.02-0.05 (0.6-1.5 mm from rest) Lune's lips are 3.4 mm apart, at 0.05-0.10 4 mm.
+- `pack.py` ("Lips where Audio2Face has them", `lips_followed`): per frame, mouthClose (-> `mouthLipsTogether*`)
+  takes back as much of the jaw's parting as brings the game's lips to Audio2Face's opening (lip_gap past where the
+  head's own lips part: 0.05 on Claire, 0.01 on Mark); what is left comes from poses that part a MetaHuman's lips
+  and not NVIDIA's, and those give way by as much as it takes: mouthUpperUp, mouthLowerDown, mouthFunnel and
+  mouthShrugUpper (-> jawChinRaiseU*, which alone lifts the upper lip 2 mm off the lower: it held the lips apart
+  on a tenth of all frames after step one). Lips nearer than Audio2Face's are left alone. No thresholds, no
+  look-ahead: the opening is Audio2Face's, frame for frame.
+- Result in the pack (290 English lines, the game's lip opening by the rig against Audio2Face's): further apart by
+  0.03 mm on average on both faces (v2.7: 2.46 mm Claire, 0.84 Mark; v2.8: 1.62, 0.56), 99th percentile 0.2 / 0.4 mm.
+  Fastest lip movement in a frame 5.5 / 5.6 mm, Audio2Face's own (v2.8: 14.6 / 10.6). Near the start of words in
+  m/b/p the lips come within 0.5 mm on 85% of Claire's and 92% of Mark's (Audio2Face 86% / 92%; v2.7 12% / 49%), and
+  f/v and w are as open as Audio2Face has them (Claire f/v within 0.5 mm: 15%, Audio2Face 15%, v2.8 29%).
+- pack.py was pinning nothing and took minutes with the fit in: 24 workers each ran BLAS on 24 threads. One thread
+  per worker and the correctives as one product: 0.06 s a line, the two languages in about a minute.
+- Tests: `tests/reference.py` works out the lip joints again, a frame at a time, from the same file;
+  `test_lips_follow` checks the opening the pack's curves make against Audio2Face's on both faces.
+- Limits: joints only. The DNA's blend shape channels (782, LOD 0 only) refine the lips and are not evaluated, and
+  the opening is read at the middle of the mouth. Closures Audio2Face stops short stay short (about 1 in 7 of
+  Claire's m/b/p ends 0.5-1 mm apart).
+

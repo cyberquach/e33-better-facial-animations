@@ -756,7 +756,7 @@ namespace
         BetterFacialAnimations()
         {
             ModName = STR("BetterFacialAnimations");
-            ModVersion = STR("2.7");
+            ModVersion = STR("2.9");
             ModDescription = STR("Pre-baked Audio2Face animation on the faces of speaking characters");
             ModAuthors = STR("cyberquach");
         }

@@ -1,6 +1,7 @@
 """What a pack should hold, worked out from the bake another way than the packer and the player do: a reader written
 from the format description alone, and the curves, beats, speech length and tongue computed straight from the bake
-with the game's pose asset and the tongue mapping. Only the packer's tuning (soft cap, squint, gains) is shared.
+with the game's pose asset and the tongue mapping. Only the packer's tuning (soft cap, squint, gains, and how the lips
+are brought to Audio2Face's opening; where the rig leaves the lips is worked out here again) is shared.
 """
 import json
 import pathlib
@@ -9,7 +10,7 @@ import struct
 import numpy as np
 
 import tongue_map
-from pack import ARKIT, balanced, curve_gain
+from pack import ARKIT, EASE_STEPS, EASED, JAW_SHARE, LIP_RIG, TOUCH, balanced, curve_gain
 
 MAPPING = pathlib.Path(__file__).resolve().parents[1] / "recon/mapping/mh_arkit_mapping_pose.json"
 STILL = 0.02  # pack.py leaves out channels that never exceed this
@@ -97,6 +98,105 @@ def expected_tongue(npz_path, tongue_mapping):
     return tongue is not None and bool((np.round(np.clip(tongue, 0, 1) * 255) / 255).max() > STILL)
 
 
+def turn(x, y, z):
+    """Degrees about x, then y, then z, as a matrix."""
+    (cx, cy, cz), (sx, sy, sz) = np.cos(np.radians([x, y, z])), np.sin(np.radians([x, y, z]))
+    about_x = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    about_y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    about_z = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return about_z @ about_y @ about_x
+
+
+class Rig:
+    """The game face's lips by its rig (pipeline/lip_rig.npz, described in lip_rig.py), one frame at a time."""
+
+    def __init__(self, face):
+        with np.load(LIP_RIG) as file:
+            self.rig = {name[len(face) + 1:]: file[name] for name in file.files if name.startswith(face + "_")}
+        self.controls = [str(control) for control in self.rig["controls"]]
+        self.rest = self.lip_joints({})
+        open_jaw = self.lip_joints({"CTRL_expressions_jawOpen": 1.0})
+        self.parted = (open_jaw[1] - self.rest[1]) - (open_jaw[0] - self.rest[0])
+
+    def lip_joints(self, curves):
+        """The upper and the lower lip joint's place, for {curve: value}."""
+        rig = self.rig
+        values = [float(curves.get(control, 0.0)) for control in self.controls]
+        products = [1.0] * int(rig["psd_count"])
+        for number, control, weight in rig["psd"]:
+            products[int(number)] *= values[int(control)] * float(weight)
+        inputs = np.array(values + [min(max(product, 0.0), 1.0) for product in products])
+        offsets = rig["joints"].astype(np.float64) @ inputs
+        places = []
+        for chain in (rig["upper"], rig["lower"]):
+            place, frame = np.zeros(3), np.eye(3)
+            for joint in chain:
+                moved = offsets[joint * 9:joint * 9 + 6]
+                place = place + frame @ (rig["translate"][joint] + moved[:3])
+                frame = frame @ rig["orient"][joint] @ turn(*moved[3:])
+            places.append(place)
+        return places
+
+    def gap(self, curves):
+        """The opening between the lips, in units of what a full jawOpen parts them by."""
+        upper, lower = self.lip_joints(curves)
+        length = np.linalg.norm(self.parted)
+        return float(((lower - self.rest[1]) - (upper - self.rest[0])) @ self.parted / length ** 2)
+
+
+class Poses:
+    """ARKit weights -> {curve: value}, by the game's pose asset with pack.py's gains; mouthClose drives the four
+    lips-together curves."""
+
+    def __init__(self):
+        asset = json.loads(MAPPING.read_text())
+        rows = {pose.lower(): row for pose, row in zip(asset["poses"], asset["values"])}
+        self.moved = {pose: {curve: weight * curve_gain(curve) for curve, weight in zip(asset["curves"], rows.get(pose.lower(), []))
+                             if weight and curve.startswith("CTRL_expressions_")} for pose in ARKIT}
+        self.moved["mouthClose"] = {f"CTRL_expressions_mouthLipsTogether{side}": 1.0 for side in ("UL", "UR", "DL", "DR")}
+
+    def curves(self, weights):
+        out = {}
+        for pose, weight in zip(ARKIT, weights):
+            for curve, by in self.moved[pose].items():
+                out[curve] = out.get(curve, 0.0) + weight * by
+        return out
+
+
+def expected_weights(weights, lip_gap, face):
+    """The balanced ARKit weights with the lips seen to (pack.py, "Lips where Audio2Face has them"): with lips.py's
+    lip_gap, mouthClose takes back as much of the jaw's parting of the game face's lips as brings them to
+    Audio2Face's opening, and the EASED poses give way for what is left; without it (a bake older than lips.py),
+    mouthClose is the solve's, limited to jawOpen."""
+    weights = weights.copy()
+    close = ARKIT.index("mouthClose")
+    if lip_gap is None:
+        weights[:, close] = np.minimum(weights[:, close], weights[:, ARKIT.index("jawOpen")])
+        return weights
+    rig, poses = Rig(face), Poses()
+    eased = [ARKIT.index(pose) for pose in EASED]
+
+    def gap(frame, **changed):
+        frame = frame.copy()
+        if "close" in changed:
+            frame[close] = changed["close"]
+        if "eased" in changed:
+            frame[eased] *= changed["eased"]
+        return rig.gap(poses.curves(frame))
+
+    for frame, model_gap in zip(weights, lip_gap):
+        opening = max(model_gap - TOUCH[face], 0.0)
+        loose, together = gap(frame, close=0.0), gap(frame, close=1.0)
+        frame[close] = min(max((loose - opening) / max(loose - together, JAW_SHARE), 0.0), 1.0)
+        if gap(frame) > opening:  # the largest share of the eased poses, to 1/256, that leaves the lips near enough
+            share = 0.0
+            for step in range(1, EASE_STEPS + 1):
+                if gap(frame, eased=share + 0.5 ** step) <= opening:
+                    share += 0.5 ** step
+            frame[eased] *= share
+    return weights
+
+
 def expected_curves(npz_path, curves, tongue_mapping):
     """Curve values straight from the bake: ARKit weights through the game's pose asset, with pack.py's gains."""
     asset = json.loads(MAPPING.read_text())
@@ -104,8 +204,11 @@ def expected_curves(npz_path, curves, tongue_mapping):
     columns = [asset["curves"].index(curve) for curve in curves]
     gains = np.array([curve_gain(curve) for curve in curves])
     with np.load(npz_path) as baked:
-        weights = balanced(baked["arkit"].astype(np.float64), json.loads(str(baked["meta"]))["face"])
+        face = json.loads(str(baked["meta"]))["face"]
+        weights = balanced(baked["arkit"].astype(np.float64), face)
         tongue = tongue_map.values(baked, tongue_mapping)
+        lip_gap = baked["lip_gap"].astype(np.float64) if "lip_gap" in baked.files else None
+    weights = expected_weights(weights, lip_gap, face)
     values = np.zeros((len(weights), len(curves)))
     for i, curve in enumerate(tongue_map.CURVES if tongue is not None else []):
         if curve in curves:
@@ -113,7 +216,7 @@ def expected_curves(npz_path, curves, tongue_mapping):
     for i, pose in enumerate(ARKIT):
         if pose.lower() in rows:
             values += np.outer(weights[:, i], rows[pose.lower()][columns] * gains)
-    close = np.minimum(weights[:, ARKIT.index("mouthClose")], weights[:, ARKIT.index("jawOpen")])
+    close = weights[:, ARKIT.index("mouthClose")]
     for i, curve in enumerate(curves):
         if "mouthLipsTogether" in curve:
             values[:, i] += close

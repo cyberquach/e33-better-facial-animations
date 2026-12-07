@@ -6,7 +6,7 @@ import json
 import numpy as np
 
 import reference
-from conftest import run
+from conftest import packer, run
 
 PER_LANGUAGE = 40  # lines checked per language, spread over the bake
 
@@ -46,6 +46,48 @@ def test_pack_holds_the_bake(packed):
     assert worst <= reference.ALLOWED, f"worst curve error {worst:.4f}"
     if packed.made_up:  # the made-up bake is there to have every kind of line
         assert with_tongue and without_tongue and beat_count
+
+
+def test_lips_follow(packed):
+    """The pack leaves the lips of the game's faces as near each other as Audio2Face's own are, on both faces: by
+    the face's rig, the opening between the lips that the pack's curves make is Audio2Face's (lip_gap past where
+    its lips touch) wherever the solve's weights alone would leave them further apart, or as near it as the
+    lips-together controls and the eased poses can bring them, and shut where Audio2Face's touch. Where the weights leave them no further apart, the lips-together controls are off. Nothing switches:
+    from frame to frame the opening changes no faster than Audio2Face's or the weights' own. (The game's pose
+    asset has no pose that brings the lips together.)"""
+    allowed = 0.03  # of a full jawOpen's parting, about 1 mm: 8-bit steps and thinning over the channels that part the lips
+    brought, shut, off, faces = 0, 0, 0, set()
+    poses = reference.Poses()
+    for lang in packed.languages:
+        pack = reference.Pack(packed.packs / f"{lang}.bfa")
+        together = [i for i, curve in enumerate(pack.curves) if "mouthLipsTogether" in curve]
+        assert len(together) == 4
+        for key in spread(keys_of(packed, lang), 6):
+            with np.load(packed.bake / lang / f"{key}.npz") as baked:
+                if "lip_gap" not in baked.files:
+                    continue
+                face = json.loads(str(baked["meta"]))["face"]
+                opening = np.maximum(baked["lip_gap"].astype(np.float64) - packer.TOUCH[face], 0.0)
+                weights = packer.balanced(baked["arkit"].astype(np.float64), face)
+            weights[:, packer.ARKIT.index("mouthClose")] = 0.0
+            rig = reference.Rig(face)
+            got = pack.curves_of(key.lower())[0]
+            gap = np.array([rig.gap(dict(zip(pack.curves, frame))) for frame in got])
+            loose = np.array([rig.gap(poses.curves(frame)) for frame in weights])  # by the solve's weights alone
+            weights[:, packer.ARKIT.index("mouthClose")] = 1.0
+            weights[:, [packer.ARKIT.index(pose) for pose in packer.EASED]] = 0.0
+            least = np.array([rig.gap(poses.curves(frame)) for frame in weights])  # the nearest the pack can bring them
+            wide = loose > opening + allowed
+            assert (np.abs(gap - np.maximum(opening, least))[wide] <= allowed).all(), key
+            assert (gap <= np.maximum(opening, loose) + allowed).all(), key
+            assert (got[loose <= opening - allowed][:, together] <= reference.ALLOWED).all(), key
+            assert np.abs(np.diff(gap)).max() <= max(np.abs(np.diff(opening)).max(), np.abs(np.diff(loose)).max()) + allowed, key
+            brought += int(wide.sum())
+            shut += int((wide & (opening == 0) & (gap <= allowed)).sum())
+            off += int((loose <= opening - allowed).sum())
+            faces.add(face)
+    if packed.made_up or faces:
+        assert brought and shut and off and faces == {"Claire", "Mark"}
 
 
 def test_player_reads_the_pack(packed, native):

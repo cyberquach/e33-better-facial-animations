@@ -69,10 +69,11 @@ def run(program, *arguments):
 
 
 def write_made_up_bake(folder, mapping):
-    """A bake of a few lines as bake.py, tails.py, tongue.py and beats.py leave one: per line an .npz with the ARKit
-    weights, the tongue arrays (not on every line) and a meta, plus manifest.json and beats.json. The lines differ
-    in what the packer and the player treat differently: face, length, tail or none, tongue or none, beats or none,
-    a still line, weights outside 0-1 and above the mouth's soft cap."""
+    """A bake of a few lines as bake.py, tails.py, tongue.py, lips.py and beats.py leave one: per line an .npz with
+    the ARKit weights, the tongue arrays (not on every line), the lips' arrays (not on every line) and a meta, plus
+    manifest.json and beats.json. The lines differ in what the packer and the player treat differently: face,
+    length, tail or none, tongue or none, lips read or not, beats or none, a still line, weights outside 0-1 and
+    above the mouth's soft cap."""
     random = np.random.default_rng(33)
     column = packer.ARKIT.index
     lines = [  # name, seconds of speech, seconds of tail (None: baked without one), face, tongue, beats
@@ -102,6 +103,14 @@ def write_made_up_bake(folder, mapping):
         if tail is not None:
             meta["speech_seconds"] = speech
         arrays = {"arkit": arkit.astype(np.float16), "meta": json.dumps(meta)}
+        if "Made_Up" in name:
+            # Audio2Face's lips come together and part every third of a second, each time to a different least gap:
+            # pressed, a hair apart, 2 mm apart and well apart; at their widest they are further apart than the
+            # weights leave the game's.
+            beat = seconds * 9
+            least = np.array([-0.03, 0.06, 0.125, 0.2])[(beat // np.pi).astype(int) % 4]
+            arrays["lip_gap"] = (least + 1.5 * np.maximum(np.sin(beat) ** 2 - 0.15, 0)).astype(np.float16)
+            arrays["upper_lip"] = (0.1 * np.cos(beat) ** 2).astype(np.float16)
         if tongue:
             fit = mapping[face]
             reach = 3 * max(fit["scale"])
