@@ -453,7 +453,8 @@ identical, worst difference 5e-05.
   readable from the cooked class (unversioned properties) and no face seen speaking a baked line runs that ABP; the
   debug line with the ABP class will show if one does. `AnimationFacialOverride` (a whole authored face animation
   for a line) is not looked at either.
-- Not yet seen in game: a line with `EyesLook` other than 0.
+- Played in game by the user on 2026-12-07 and released as it is (v3.0). No log of a line with `EyesLook` other
+  than 0 was kept.
 
 ### Eyes off the camera (2026-12-07)
 
@@ -467,4 +468,5 @@ identical, worst difference 5e-05.
   properties checked (pointer at 0x10; 24 bytes at 0); if not as expected, one log line and gaze as before.
 - With `debug`: the camera's position once, and a line whenever a face's eyes move beside / come back onto the
   head they look at because of the camera.
-- Not yet seen in game. Not covered: a look the game itself authors (`EyesLook`) may still face the camera.
+- Played in game by the user on 2026-12-07 and released as it is (v3.0). Not covered: a look the game itself
+  authors (`EyesLook`) may still face the camera.
