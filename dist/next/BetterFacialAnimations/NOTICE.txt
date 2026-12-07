@@ -2,7 +2,8 @@ Better Facial Animations - Expedition 33
 
 This mod is free software under the GNU General Public License, version 3 or later
 (https://www.gnu.org/licenses/gpl-3.0.html), like Better Facial Animations for Skyrim, which this is a port of.
-Its source is published with it.
+Its source: https://github.com/cyberquach/e33-better-facial-animations
+The licence's full text is in LICENSE.txt.
 
 The eye contact (src/gaze_director.hpp, and the gaze beats in the data) is the gaze director of Better Facial
 Animations for Skyrim, by the same author, under the same licence.

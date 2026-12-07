@@ -29,9 +29,11 @@ played on the speaker's MetaHuman face when the line starts. Nothing is computed
 
 1. Install UE4SS if you do not have it: extract its zip into `Expedition 33/Sandfall/Binaries/Win64/`, so that
    `dwmapi.dll` and the `ue4ss` folder sit next to `SandFall-Win64-Shipping.exe`.
-2. Extract this mod's `BetterFacialAnimations` folder into `Expedition 33/Sandfall/Binaries/Win64/ue4ss/Mods/`.
+2. Extract this mod's zip into the game folder, `Expedition 33` (the one with the `Sandfall` folder in it). Mod
+   managers such as Vortex do this for you.
 
-You should end up with `.../ue4ss/Mods/BetterFacialAnimations/dlls/main.dll`. No other file needs editing.
+You should end up with `Expedition 33/Sandfall/Binaries/Win64/ue4ss/Mods/BetterFacialAnimations/dlls/main.dll`.
+No other file needs editing.
 
 **Linux / Steam Deck (Proton):** also set the game's Steam launch options to
 `WINEDLLOVERRIDES="dwmapi=n,b" %command%` so that Proton loads UE4SS. If you already have overrides there, add
@@ -76,7 +78,9 @@ Set `debug = true`, play a conversation, and look in `ue4ss/UE4SS.log` for lines
 
 ## Source
 
-The mod's source (a handful of C++ files) and its build script are published with it; see `NOTICE.txt` for the licence.
+The mod's source (a handful of C++ files), its build script and the offline bake are at
+https://github.com/cyberquach/e33-better-facial-animations. It is free software under the GNU GPL, version 3 or
+later (`LICENSE.txt`); see `NOTICE.txt` for the parts that come from others.
 
 ## Credits
 
