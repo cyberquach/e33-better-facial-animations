@@ -1,0 +1,825 @@
+[2026-12-06 22:22:09.8881868] Console created
+[2026-12-06 22:22:09.8882349] UE4SS - v4.0.0 - Git SHA #30afe5ff
+[2026-12-06 22:22:09.8882391] Timezone: UTC (local disabled due to wine)
+[2026-12-06 22:22:09.8882420] UE4SS Build Configuration: Game__Shipping__Win64 (MSVC)
+[2026-12-06 22:22:09.8894230] Setting up mods...
+[2026-12-06 22:22:09.8894329] Loading mods from: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods
+[2026-12-06 22:22:09.8900997] Starting mods (from mods.txt (S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
+[2026-12-06 22:22:09.8901988] Starting mods (from enabled.txt (S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods), no defined load order)...
+[2026-12-06 22:22:09.8904851] No specific game configuration found, using default configuration file
+[2026-12-06 22:22:09.8904879] Config: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\UE4SS-settings.ini
+
+[2026-12-06 22:22:09.8904903] root directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss
+[2026-12-06 22:22:09.8904926] working directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss
+[2026-12-06 22:22:09.8904947] game executable directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64
+[2026-12-06 22:22:09.8905030] game executable: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\SandFall-Win64-Shipping.exe (162421568 bytes)
+
+
+[2026-12-06 22:22:09.8905050] mods directories: 
+[2026-12-06 22:22:09.8905073] [0] S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods
+[2026-12-06 22:22:09.8905093] 
+[2026-12-06 22:22:09.8905112] log directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss
+[2026-12-06 22:22:09.8905134] object dumper directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss
+
+
+[2026-12-06 22:22:09.8931767] PS Scan attempt 1 (Phase 2)
+[2026-12-06 22:22:09.8931913] [PS] Reading image
+[2026-12-06 22:22:09.8932324] [PS] Starting scan
+[2026-12-06 22:22:10.1387404] [PS] Scan finished in 245.4861ms
+[2026-12-06 22:22:10.1387689] [PS] Found EngineVersion: 5.4
+[2026-12-06 22:22:10.1387751] [PS] Found BuildConfiguration: Shipping
+[2026-12-06 22:22:10.1387801] [PS] Found Stats: Off
+[2026-12-06 22:22:10.1387852] [PS] Found GUObjectArray: 0x149361b60
+[2026-12-06 22:22:10.1387901] [PS] Found GMalloc: 0x149272d58
+[2026-12-06 22:22:10.1387950] [PS] Found FName::ToString: 0x1411bcab0
+[2026-12-06 22:22:10.1388001] [PS] Found FName::FName(wchar_t*): 0x14119e420
+[2026-12-06 22:22:10.1388051] [PS] Found StaticConstructObject_Internal: 0x1413bf660
+[2026-12-06 22:22:10.1388103] [PS] Found FUObjectHashTables::Get(): 0x1413c9290
+[2026-12-06 22:22:10.1388151] [PS] Found GNatives: 0x149360600
+[2026-12-06 22:22:10.1388211] [PS] Failed to find ConsoleManagerSingleton: ConsoleManagerSingleton: found 2 unique values [141044F00, 145A92660]
+[2026-12-06 22:22:10.1388264] [PS] You can supply your own AOB in 'UE4SS_Signatures/ConsoleManager.lua'
+[2026-12-06 22:22:10.1388319] [PS] Found GameEngineTick: 0x14372d9f0
+[2026-12-06 22:22:10.1388372] PS scan successful
+[2026-12-06 22:22:10.1388418] Build configuration: shipping, detected
+[2026-12-06 22:22:10.1388459] Stats: off, detected
+[2026-12-06 22:22:10.1396147] Running second pass of Lua override scans
+[2026-12-06 22:22:10.1396251] Lua Scan attempt 1 (Phase 2)
+[2026-12-06 22:22:10.1396348] Phase 2: Verifying FName constructor...
+[2026-12-06 22:22:10.1420574] [UE4SS.FNameConstructor.FNameConstructorVerificationHook] Added posthook with Id '0X8000200000000001'!
+[2026-12-06 22:22:10.1420671] FName constructor verified at 0x000000014119E420
+[2026-12-06 22:22:10.1420722] Using engine version: 5.4
+[2026-12-06 22:22:10.1420763] Waiting for object construction...
+[2026-12-06 22:22:12.1900574] Still waiting for object construction, 5646 objects constructed so far
+[2026-12-06 22:22:13.7495162] Locating KismetStringLibrary...
+[2026-12-06 22:22:13.7495891] KismetStringLibrary located: 0x0000000022849200 [n: 708F0]
+[2026-12-06 22:22:13.7495943] Locating KismetStringLibrary:Conv_NameToString...
+[2026-12-06 22:22:13.8001464] KismetStringLibrary:Conv_NameToString located: 0x000000001EF647D0 [n: 709EF]
+[2026-12-06 22:22:13.8001699] Locating KismetStringLibrary CDO...
+[2026-12-06 22:22:13.9003163] KismetStringLibrary CDO located: 0x000000001F1B98C0 [n: 61A214]
+[2026-12-06 22:22:13.9003519] Already constructed: ["/Script/CoreUObject", "Class"]
+[2026-12-06 22:22:13.9003604] Already constructed: ["/Script/CoreUObject"]
+[2026-12-06 22:22:13.9003684] Already constructed: ["/Script/CoreUObject", "Struct"]
+[2026-12-06 22:22:13.9004204] Already constructed: ["/Script/Engine", "Pawn"]
+[2026-12-06 22:22:13.9004505] Already constructed: ["/Script/Engine", "Character"]
+[2026-12-06 22:22:13.9004575] Already constructed: ["/Script/Engine", "Actor"]
+[2026-12-06 22:22:13.9010246] Already constructed: ["/Script/Engine", "Default__DefaultPawn"]
+[2026-12-06 22:22:13.9014185] Already constructed: ["/Script/Engine", "Default__MaterialExpression"]
+[2026-12-06 22:22:13.9014329] Already constructed: ["/Script/Engine", "ActorComponent"]
+[2026-12-06 22:22:13.9014631] Already constructed: ["/Script/Engine", "MovementComponent"]
+[2026-12-06 22:22:13.9014696] Already constructed: ["/Script/Engine", "HUD"]
+[2026-12-06 22:22:13.9014979] Already constructed: ["/Script/Engine", "PlayerController"]
+[2026-12-06 22:22:13.9015242] Already constructed: ["/Script/Engine", "PlayerCameraManager"]
+[2026-12-06 22:22:13.9016075] Already constructed: ["/Script/CoreUObject", "Vector"]
+[2026-12-06 22:22:13.9016908] Already constructed: ["/Script/Engine", "HitResult"]
+[2026-12-06 22:22:13.9017728] Already constructed: ["/Script/CoreUObject", "OrientedBox"]
+[2026-12-06 22:22:13.9018545] Already constructed: ["/Script/CoreUObject", "EInterpCurveMode"]
+[2026-12-06 22:22:13.9019598] Already constructed: ["/Script/Engine", "ENetRole"]
+[2026-12-06 22:22:13.9021028] Already constructed: ["/Script/MovieScene", "MovieSceneEditorData"]
+[2026-12-06 22:22:13.9021240] Already constructed: ["/Script/UMG", "Widget"]
+[2026-12-06 22:22:13.9021413] Already constructed: ["/Script/UMG", "ComboBoxString"]
+[2026-12-06 22:22:13.9021478] Already constructed: ["/Script/CoreUObject", "Interface"]
+[2026-12-06 22:22:13.9022018] Object CDO: 0x000000001ECD0200 [n: 56E1D2]
+[2026-12-06 22:22:13.9054986] Struct CDO: 0x000000001ECD93D0 [n: 58231C]
+[2026-12-06 22:22:13.9055082] Finding 'GameEngine'
+[2026-12-06 22:22:13.9077309] Could not find 'GameEngine', falling back to '/Script/Engine.Default__GameEngine'
+[2026-12-06 22:22:13.9274810] GameEngine CDO/Instance: 0x000000001F1B4DB0 [n: 619DFC]
+[2026-12-06 22:22:13.9275009] Finding 'GameModeBase'
+[2026-12-06 22:22:13.9288093] Could not find 'GameModeBase', falling back to '/Script/Engine.Default__GameModeBase'
+[2026-12-06 22:22:13.9482406] GameMode CDO/Instance: 0x000000001F1B6C70 [n: 619FC6]
+[2026-12-06 22:22:13.9693413] Actor CDO: 0x000000001F149B40 [n: 614BEB]
+[2026-12-06 22:22:13.9693605] Finding 'GameViewportClient'
+[2026-12-06 22:22:13.9710183] Could not find 'GameViewportClient', falling back to '/Script/Engine.Default__GameViewportClient'
+[2026-12-06 22:22:13.9917060] GameViewportClient CDO/Instance: 0x000000001F1B7D90 [n: 61A028]
+[2026-12-06 22:22:13.9917199] Finding GameEngine::LoadMap
+[2026-12-06 22:22:13.9917276] GameEngine::LoadMap address 0x143d99610
+[2026-12-06 22:22:13.9917301] Finding GameEngine::Tick
+[2026-12-06 22:22:13.9917338] GameEngine::Tick address (vtable: 0x14372d9f0; scan: 0x14372d9f0)
+[2026-12-06 22:22:13.9917357] Using scan address for GameEngine::Tick
+[2026-12-06 22:22:13.9936683] [UE4SS.EngineTick.GameThreadInitializer] Added prehook with Id '0X6020000000000001'!
+[2026-12-06 22:22:13.9936865] Finding GameModeBase::InitGameState
+[2026-12-06 22:22:13.9936960] GameModeBase::InitGameState address 0x14371a400
+[2026-12-06 22:22:13.9937011] Finding AActor::BeginPlay
+[2026-12-06 22:22:13.9937074] AActor::BeginPlay address 0x1433136d0
+[2026-12-06 22:22:13.9937117] Finding AActor::EndPlay
+[2026-12-06 22:22:13.9937172] AActor::EndPlay address 0x14331aff0
+[2026-12-06 22:22:13.9937214] Finding AActor::Tick
+[2026-12-06 22:22:13.9937344] AActor::Tick address 0x143336b90
+[2026-12-06 22:22:13.9937391] Finding GameViewportClient::Tick
+[2026-12-06 22:22:13.9937445] GameViewportClient::Tick address 0x14379b1b0
+[2026-12-06 22:22:13.9937486] Finding ProcessEvent
+[2026-12-06 22:22:13.9937539] ProcessEvent address 0x141393330
+[2026-12-06 22:22:13.9937580] Finding ProcessConsoleExec
+[2026-12-06 22:22:13.9937635] ProcessConsoleExec address 0x14124ec50
+[2026-12-06 22:22:13.9937678] Finding UStruct::Link
+[2026-12-06 22:22:13.9937733] UStruct::Link address 0x1412813d0
+[2026-12-06 22:22:13.9937775] Initializing global FName variables
+[2026-12-06 22:22:13.9937871] Constructed 0 of 0 objects
+[2026-12-06 22:22:13.9937914] Initializing type system
+[2026-12-06 22:22:14.1189212] FText size detected as 0x10 bytes.
+[2026-12-06 22:22:14.1220380] FSoftObjectPath layout: size 0x20, SubPathString at 0x10, FTopLevelAssetPath shape, from reflection
+[2026-12-06 22:22:14.1220524] FSoftObjectPtr layout: size 0x28, ObjectID at 0x8, from reflection
+[2026-12-06 22:22:14.1220552] Finding ProcessInternal
+[2026-12-06 22:22:14.1222674] ProcessInternal address: 0x1413937a0
+[2026-12-06 22:22:14.1222706] Finding ProcessLocalScriptFunction
+[2026-12-06 22:22:14.1222815] ProcessLocalScriptFunction address: 0x1413938a0
+[2026-12-06 22:22:14.1222839] UnrealConfig.FExecVTableOffsetInLocalPlayer: 28
+[2026-12-06 22:22:14.1222866] Post-initialization: GMalloc: 0x149272d58 -> 0x1f16f30
+[2026-12-06 22:22:14.1222889] Adding shutdown listener
+[2026-12-06 22:22:14.1222922] Starting callback garbage collector!
+[2026-12-06 22:22:14.1224145] Hooking StaticConstructObject for searcher pools
+[2026-12-06 22:22:14.1241980] [UE4SS.StaticConstructObject.ObjectSearcherPoolHook] Added posthook with Id '0X9000000000000001'!
+[2026-12-06 22:22:14.1242072] FAssetData Size: 0x68
+[2026-12-06 22:22:14.1242096] FVector Size: 0x18
+[2026-12-06 22:22:14.1242118] FQuat Size: 0x20
+[2026-12-06 22:22:14.1242138] FFieldVariant Size: 0x8
+[2026-12-06 22:22:14.1242160] FText Size: 0x10
+[2026-12-06 22:22:14.1242181] FName Size: 0x8
+[2026-12-06 22:22:14.1242201] FName Alignment: 0x4
+[2026-12-06 22:22:14.1242229] 
+##### MEMBER OFFSETS START (Coalesced) #####
+
+[2026-12-06 22:22:14.1242258] UObjectBase::NamePrivate = 0x18
+[2026-12-06 22:22:14.1242282] UObjectBase::ObjectFlags = 0x8
+[2026-12-06 22:22:14.1242302] UObjectBase::ClassPrivate = 0x10
+[2026-12-06 22:22:14.1242323] UObjectBase::InternalIndex_Private = 0xC
+[2026-12-06 22:22:14.1242344] UObjectBase::OuterPrivate = 0x20
+[2026-12-06 22:22:14.1242363] UObjectBase::UEP_TotalSize = 0x28
+[2026-12-06 22:22:14.1242386] UScriptStruct::ICppStructOps::Size = 0x8
+[2026-12-06 22:22:14.1242407] UScriptStruct::ICppStructOps::Alignment = 0xC
+[2026-12-06 22:22:14.1242429] UScriptStruct::ICppStructOps::UEP_TotalSize = 0x10
+[2026-12-06 22:22:14.1242452] UStruct::SuperStruct = 0x40
+[2026-12-06 22:22:14.1242472] UStruct::ChildProperties = 0x50
+[2026-12-06 22:22:14.1242493] UStruct::Children = 0x48
+[2026-12-06 22:22:14.1242512] UStruct::PropertiesSize = 0x58
+[2026-12-06 22:22:14.1242534] UStruct::UnresolvedScriptProperties = 0xA0
+[2026-12-06 22:22:14.1242556] UStruct::MinAlignment = 0x5C
+[2026-12-06 22:22:14.1242576] UStruct::PropertyLink = 0x70
+[2026-12-06 22:22:14.1242597] UStruct::Script = 0x60
+[2026-12-06 22:22:14.1242617] UStruct::RefLink = 0x78
+[2026-12-06 22:22:14.1242637] UStruct::DestructorLink = 0x80
+[2026-12-06 22:22:14.1242657] UStruct::PostConstructLink = 0x88
+[2026-12-06 22:22:14.1242678] UStruct::ScriptAndPropertyObjectReferences = 0x90
+[2026-12-06 22:22:14.1242700] UStruct::UEP_TotalSize = 0xB0
+[2026-12-06 22:22:14.1242722] UScriptStruct::UEP_TotalSize = 0xC0
+[2026-12-06 22:22:14.1242742] UScriptStruct::CppStructOps = 0xB8
+[2026-12-06 22:22:14.1242762] UScriptStruct::StructFlags = 0xB0
+[2026-12-06 22:22:14.1242783] UScriptStruct::bPrepareCppStructOpsCompleted = 0xB4
+[2026-12-06 22:22:14.1242806] UClass::ClassConstructor = 0xB0
+[2026-12-06 22:22:14.1242827] UClass::ClassVTableHelperCtorCaller = 0xB8
+[2026-12-06 22:22:14.1242848] UClass::ClassUnique = 0xC8
+[2026-12-06 22:22:14.1242928] UClass::ClassCastFlags = 0xD8
+[2026-12-06 22:22:14.1242949] UClass::FirstOwnedClassRep = 0xCC
+[2026-12-06 22:22:14.1242969] UClass::ClassWithin = 0xE0
+[2026-12-06 22:22:14.1242989] UClass::bLayoutChanging = 0xD1
+[2026-12-06 22:22:14.1243009] UClass::ClassConfigName = 0xE8
+[2026-12-06 22:22:14.1243029] UClass::bCooked = 0xD0
+[2026-12-06 22:22:14.1243049] UClass::ClassFlags = 0xD4
+[2026-12-06 22:22:14.1243069] UClass::NetFields = 0x100
+[2026-12-06 22:22:14.1243088] UClass::ClassDefaultObject = 0x110
+[2026-12-06 22:22:14.1243109] UClass::SparseClassData = 0x118
+[2026-12-06 22:22:14.1243128] UClass::SparseClassDataStruct = 0x120
+[2026-12-06 22:22:14.1243148] UClass::FuncMap = 0x128
+[2026-12-06 22:22:14.1243168] UClass::AllFunctionsCache = 0x180
+[2026-12-06 22:22:14.1243187] UClass::Interfaces = 0x1D8
+[2026-12-06 22:22:14.1243207] UClass::ReferenceSchema = 0x1E8
+[2026-12-06 22:22:14.1243227] UClass::NativeFunctionLookupTable = 0x1F0
+[2026-12-06 22:22:14.1243247] UClass::UEP_TotalSize = 0x200
+[2026-12-06 22:22:14.1243269] UEnum::CppType = 0x30
+[2026-12-06 22:22:14.1243289] UEnum::EnumFlags_Internal = 0x54
+[2026-12-06 22:22:14.1243309] UEnum::Names = 0x40
+[2026-12-06 22:22:14.1243328] UEnum::CppForm = 0x50
+[2026-12-06 22:22:14.1243349] UEnum::EnumDisplayNameFn = 0x58
+[2026-12-06 22:22:14.1243369] UEnum::EnumPackage = 0x60
+[2026-12-06 22:22:14.1243389] UEnum::UEP_TotalSize = 0x68
+[2026-12-06 22:22:14.1243413] UFunction::FunctionFlags = 0xB0
+[2026-12-06 22:22:14.1243433] UFunction::NumParms = 0xB4
+[2026-12-06 22:22:14.1243453] UFunction::ParmsSize = 0xB6
+[2026-12-06 22:22:14.1243474] UFunction::FirstPropertyToInit = 0xC0
+[2026-12-06 22:22:14.1243493] UFunction::RPCId = 0xBA
+[2026-12-06 22:22:14.1243514] UFunction::ReturnValueOffset = 0xB8
+[2026-12-06 22:22:14.1243535] UFunction::RPCResponseId = 0xBC
+[2026-12-06 22:22:14.1243554] UFunction::EventGraphFunction = 0xC8
+[2026-12-06 22:22:14.1243574] UFunction::EventGraphCallOffset = 0xD0
+[2026-12-06 22:22:14.1243595] UFunction::Func = 0xD8
+[2026-12-06 22:22:14.1243615] UFunction::UEP_TotalSize = 0xE0
+[2026-12-06 22:22:14.1243638] UField::Next = 0x28
+[2026-12-06 22:22:14.1243659] UField::UEP_TotalSize = 0x30
+[2026-12-06 22:22:14.1243680] FField::ClassPrivate = 0x8
+[2026-12-06 22:22:14.1243699] FField::Owner = 0x10
+[2026-12-06 22:22:14.1243719] FField::Next = 0x18
+[2026-12-06 22:22:14.1243738] FField::FlagsPrivate = 0x28
+[2026-12-06 22:22:14.1243758] FField::NamePrivate = 0x20
+[2026-12-06 22:22:14.1243777] FField::UEP_TotalSize = 0x30
+[2026-12-06 22:22:14.1243799] FProperty::RepIndex = 0x40
+[2026-12-06 22:22:14.1243819] FProperty::ArrayDim = 0x30
+[2026-12-06 22:22:14.1243839] FProperty::ElementSize = 0x34
+[2026-12-06 22:22:14.1243858] FProperty::PropertyLinkNext = 0x48
+[2026-12-06 22:22:14.1243878] FProperty::PropertyFlags = 0x38
+[2026-12-06 22:22:14.1243898] FProperty::Offset_Internal = 0x44
+[2026-12-06 22:22:14.1243918] FProperty::NextRef = 0x50
+[2026-12-06 22:22:14.1243938] FProperty::DestructorLinkNext = 0x58
+[2026-12-06 22:22:14.1243959] FProperty::PostConstructLinkNext = 0x60
+[2026-12-06 22:22:14.1243979] FProperty::RepNotifyFunc = 0x68
+[2026-12-06 22:22:14.1243999] FProperty::UEP_TotalSize = 0x70
+[2026-12-06 22:22:14.1244019] FNumericProperty::RepIndex = 0x40
+[2026-12-06 22:22:14.1244040] FNumericProperty::ArrayDim = 0x30
+[2026-12-06 22:22:14.1244059] FNumericProperty::ElementSize = 0x34
+[2026-12-06 22:22:14.1244080] FNumericProperty::PropertyLinkNext = 0x48
+[2026-12-06 22:22:14.1244102] FNumericProperty::PropertyFlags = 0x38
+[2026-12-06 22:22:14.1244121] FNumericProperty::Offset_Internal = 0x44
+[2026-12-06 22:22:14.1244141] FNumericProperty::NextRef = 0x50
+[2026-12-06 22:22:14.1244162] FNumericProperty::DestructorLinkNext = 0x58
+[2026-12-06 22:22:14.1244182] FNumericProperty::PostConstructLinkNext = 0x60
+[2026-12-06 22:22:14.1244204] FNumericProperty::RepNotifyFunc = 0x68
+[2026-12-06 22:22:14.1244225] FNumericProperty::UEP_TotalSize = 0x70
+[2026-12-06 22:22:14.1244247] FObjectPropertyBase::PropertyClass = 0x70
+[2026-12-06 22:22:14.1244268] FObjectPropertyBase::UEP_TotalSize = 0x78
+[2026-12-06 22:22:14.1244301] FStructProperty::Struct = 0x70
+[2026-12-06 22:22:14.1244322] FStructProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:22:14.1244343] FArrayProperty::Inner = 0x78
+[2026-12-06 22:22:14.1244364] FArrayProperty::ArrayFlags = 0x70
+[2026-12-06 22:22:14.1244384] FArrayProperty::UEP_TotalSize = 0x80
+[2026-12-06 22:22:14.1244405] FMapProperty::KeyProp = 0x70
+[2026-12-06 22:22:14.1244426] FMapProperty::MapLayout = 0x80
+[2026-12-06 22:22:14.1244445] FMapProperty::ValueProp = 0x78
+[2026-12-06 22:22:14.1244465] FMapProperty::MapFlags = 0x98
+[2026-12-06 22:22:14.1244485] FMapProperty::UEP_TotalSize = 0xA0
+[2026-12-06 22:22:14.1244508] FSetProperty::ElementProp = 0x70
+[2026-12-06 22:22:14.1244528] FSetProperty::UEP_TotalSize = 0x90
+[2026-12-06 22:22:14.1244549] FSetProperty::SetLayout = 0x78
+[2026-12-06 22:22:14.1244570] FBoolProperty::ByteOffset = 0x71
+[2026-12-06 22:22:14.1244590] FBoolProperty::FieldSize = 0x70
+[2026-12-06 22:22:14.1244610] FBoolProperty::FieldMask = 0x73
+[2026-12-06 22:22:14.1244630] FBoolProperty::ByteMask = 0x72
+[2026-12-06 22:22:14.1244650] FBoolProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:22:14.1244671] FByteProperty::Enum = 0x70
+[2026-12-06 22:22:14.1244691] FByteProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:22:14.1244713] FEnumProperty::UEP_TotalSize = 0x80
+[2026-12-06 22:22:14.1244733] FEnumProperty::UnderlyingProp = 0x70
+[2026-12-06 22:22:14.1244753] FEnumProperty::Enum = 0x78
+[2026-12-06 22:22:14.1244774] FClassProperty::MetaClass = 0x78
+[2026-12-06 22:22:14.1244794] FClassProperty::UEP_TotalSize = 0x80
+[2026-12-06 22:22:14.1244814] FSoftClassProperty::MetaClass = 0x78
+[2026-12-06 22:22:14.1244834] FSoftClassProperty::UEP_TotalSize = 0x80
+[2026-12-06 22:22:14.1244855] FDelegateProperty::SignatureFunction = 0x70
+[2026-12-06 22:22:14.1244876] FDelegateProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:22:14.1244896] FMulticastDelegateProperty::SignatureFunction = 0x70
+[2026-12-06 22:22:14.1244917] FMulticastDelegateProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:22:14.1244937] FInterfaceProperty::InterfaceClass = 0x70
+[2026-12-06 22:22:14.1244957] FInterfaceProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:22:14.1244977] FFieldPathProperty::PropertyClass = 0x70
+[2026-12-06 22:22:14.1244997] FFieldPathProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:22:14.1245019] FWorldContext::ThisCurrentWorld = 0x2C0
+[2026-12-06 22:22:14.1245040] FWorldContext::ExternalReferences = 0x2B0
+[2026-12-06 22:22:14.1245061] FWorldContext::LastRemoteURL = 0x128
+[2026-12-06 22:22:14.1245081] FWorldContext::ContextHandle = 0xA0
+[2026-12-06 22:22:14.1245102] FWorldContext::PendingMapChangeFailureDescription = 0x1C8
+[2026-12-06 22:22:14.1245123] FWorldContext::TravelURL = 0xA8
+[2026-12-06 22:22:14.1245143] FWorldContext::TravelType = 0xB8
+[2026-12-06 22:22:14.1245163] FWorldContext::LastURL = 0xC0
+[2026-12-06 22:22:14.1245184] FWorldContext::LevelsToLoadForPendingMapChange = 0x1A8
+[2026-12-06 22:22:14.1245204] FWorldContext::GarbageObjectsToVerify = 0x260
+[2026-12-06 22:22:14.1245225] FWorldContext::bShouldCommitPendingMapChange = 0x1D8
+[2026-12-06 22:22:14.1245246] FWorldContext::GameViewport = 0x200
+[2026-12-06 22:22:14.1245265] FWorldContext::PIEInstance = 0x220
+[2026-12-06 22:22:14.1245286] FWorldContext::PIEFixedTickSeconds = 0x258
+[2026-12-06 22:22:14.1245305] FWorldContext::PIEPrefix = 0x228
+[2026-12-06 22:22:14.1245325] FWorldContext::RunAsDedicated = 0x23C
+[2026-12-06 22:22:14.1245344] FWorldContext::bWaitingOnOnlineSubsystem = 0x23D
+[2026-12-06 22:22:14.1245365] FWorldContext::bIsPrimaryPIEInstance = 0x23E
+[2026-12-06 22:22:14.1245384] FWorldContext::AudioDeviceID = 0x240
+[2026-12-06 22:22:14.1245403] FWorldContext::CustomDescription = 0x248
+[2026-12-06 22:22:14.1245423] FWorldContext::PIEAccumulatedTickSeconds = 0x25C
+[2026-12-06 22:22:14.1245443] FWorldContext::UEP_TotalSize = 0x2C8
+[2026-12-06 22:22:14.1245463] FOutputDevice::bSuppressEventTag = 0x8
+[2026-12-06 22:22:14.1245484] FOutputDevice::bAutoEmitLineTerminator = 0x9
+[2026-12-06 22:22:14.1245506] FOutputDevice::UEP_TotalSize = 0x10
+[2026-12-06 22:22:14.1245539] FArchiveState::ArIsTextFormat = 0x28
+[2026-12-06 22:22:14.1245561] FArchiveState::ArIsLoading = 0x28
+[2026-12-06 22:22:14.1245582] FArchiveState::ArIsLoadingFromCookedPackage = 0x28
+[2026-12-06 22:22:14.1245604] FArchiveState::ArPortFlags = 0x30
+[2026-12-06 22:22:14.1245625] FArchiveState::ArIsTransacting = 0x28
+[2026-12-06 22:22:14.1245645] FArchiveState::ArIsSaving = 0x28
+[2026-12-06 22:22:14.1245665] FArchiveState::ArForceUnicode = 0x28
+[2026-12-06 22:22:14.1245687] FArchiveState::ArIsModifyingWeakAndStrongReferences = 0x2B
+[2026-12-06 22:22:14.1245708] FArchiveState::ArUseUnversionedPropertySerialization = 0x28
+[2026-12-06 22:22:14.1245729] FArchiveState::ArWantBinaryPropertySerialization = 0x28
+[2026-12-06 22:22:14.1245750] FArchiveState::ArIsObjectReferenceCollector = 0x2B
+[2026-12-06 22:22:14.1245770] FArchiveState::ArIsPersistent = 0x29
+[2026-12-06 22:22:14.1245791] FArchiveState::ArForceByteSwapping = 0x2A
+[2026-12-06 22:22:14.1245811] FArchiveState::ArIsError = 0x29
+[2026-12-06 22:22:14.1245831] FArchiveState::ArUEVer = 0x40
+[2026-12-06 22:22:14.1245852] FArchiveState::ArIsCriticalError = 0x29
+[2026-12-06 22:22:14.1245872] FArchiveState::ArMaxSerializeSize = 0x38
+[2026-12-06 22:22:14.1245891] FArchiveState::ArShouldSkipCompilingAssets = 0x29
+[2026-12-06 22:22:14.1245913] FArchiveState::ArShouldSkipUpdateCustomVersion = 0x29
+[2026-12-06 22:22:14.1245935] FArchiveState::ArCustomPropertyList = 0x60
+[2026-12-06 22:22:14.1245954] FArchiveState::ArContainsCode = 0x29
+[2026-12-06 22:22:14.1245975] FArchiveState::ArIsNetArchive = 0x2B
+[2026-12-06 22:22:14.1245994] FArchiveState::ArContainsMap = 0x29
+[2026-12-06 22:22:14.1246014] FArchiveState::ArRequiresLocalizationGather = 0x29
+[2026-12-06 22:22:14.1246034] FArchiveState::ArIgnoreArchetypeRef = 0x2A
+[2026-12-06 22:22:14.1246054] FArchiveState::ArNoDelta = 0x2A
+[2026-12-06 22:22:14.1246075] FArchiveState::ArNoIntraPropertyDelta = 0x2A
+[2026-12-06 22:22:14.1246095] FArchiveState::ArIgnoreOuterRef = 0x2A
+[2026-12-06 22:22:14.1246115] FArchiveState::ArIgnoreClassGeneratedByRef = 0x2A
+[2026-12-06 22:22:14.1246135] FArchiveState::ArLicenseeUEVer = 0x48
+[2026-12-06 22:22:14.1246155] FArchiveState::ArIgnoreClassRef = 0x2A
+[2026-12-06 22:22:14.1246175] FArchiveState::ArAllowLazyLoading = 0x2A
+[2026-12-06 22:22:14.1246194] FArchiveState::NextProxy = 0x88
+[2026-12-06 22:22:14.1246214] FArchiveState::ArIsCountingMemory = 0x2B
+[2026-12-06 22:22:14.1246234] FArchiveState::bCustomVersionsAreReset = 0x80
+[2026-12-06 22:22:14.1246253] FArchiveState::ArShouldSkipBulkData = 0x2B
+[2026-12-06 22:22:14.1246273] FArchiveState::ArIsFilterEditorOnly = 0x2B
+[2026-12-06 22:22:14.1246292] FArchiveState::ArIsSaveGame = 0x2B
+[2026-12-06 22:22:14.1246313] FArchiveState::ArUseCustomPropertyList = 0x2B
+[2026-12-06 22:22:14.1246333] FArchiveState::UEP_TotalSize = 0x90
+[2026-12-06 22:22:14.1246353] FArchiveState::ArSerializingDefaults = 0x2C
+[2026-12-06 22:22:14.1246373] FArchiveState::ArEngineVer = 0x4C
+[2026-12-06 22:22:14.1246393] FArchiveState::CustomVersionContainer = 0x58
+[2026-12-06 22:22:14.1246414] FArchiveState::SerializedProperty = 0x70
+[2026-12-06 22:22:14.1246436] AActor::PrimaryActorTick = 0x28
+[2026-12-06 22:22:14.1246457] AActor::bNetTemporary = 0x58
+[2026-12-06 22:22:14.1246477] AActor::ActorHasBegunPlay = 0x5D
+[2026-12-06 22:22:14.1246498] AActor::bReplicateUsingRegisteredSubObjectList = 0x5B
+[2026-12-06 22:22:14.1246520] AActor::bIsEditorOnlyActor = 0x5B
+[2026-12-06 22:22:14.1246540] AActor::bReplicateMovement = 0x58
+[2026-12-06 22:22:14.1246561] AActor::bAlwaysRelevant = 0x58
+[2026-12-06 22:22:14.1246580] AActor::bNetStartup = 0x58
+[2026-12-06 22:22:14.1246601] AActor::bActorIsBeingConstructed = 0x5D
+[2026-12-06 22:22:14.1246621] AActor::bActorBeginningPlayFromLevelStreaming = 0x5C
+[2026-12-06 22:22:14.1246642] AActor::bNetCheckedInitialPhysicsState = 0x5B
+[2026-12-06 22:22:14.1246664] AActor::bOnlyRelevantToOwner = 0x58
+[2026-12-06 22:22:14.1246684] AActor::bCallPreReplicationForReplay = 0x58
+[2026-12-06 22:22:14.1246703] AActor::bCallPreReplication = 0x58
+[2026-12-06 22:22:14.1246733] AActor::bReplayRewindable = 0x59
+[2026-12-06 22:22:14.1246755] AActor::bHidden = 0x58
+[2026-12-06 22:22:14.1246775] AActor::bTearOff = 0x59
+[2026-12-06 22:22:14.1246795] AActor::bForceNetAddressable = 0x59
+[2026-12-06 22:22:14.1246816] AActor::InputPriority = 0x154
+[2026-12-06 22:22:14.1246836] AActor::bCanBeInCluster = 0x5B
+[2026-12-06 22:22:14.1246856] AActor::bAllowTickBeforeBeginPlay = 0x5A
+[2026-12-06 22:22:14.1246875] AActor::bExchangedRoles = 0x59
+[2026-12-06 22:22:14.1246895] AActor::bNetLoadOnClient = 0x59
+[2026-12-06 22:22:14.1246916] AActor::AutoReceiveInput = 0x153
+[2026-12-06 22:22:14.1246936] AActor::bNetUseOwnerRelevancy = 0x59
+[2026-12-06 22:22:14.1246956] AActor::Role = 0x150
+[2026-12-06 22:22:14.1246977] AActor::bGenerateOverlapEventsDuringLevelStreaming = 0x5A
+[2026-12-06 22:22:14.1246998] AActor::bCollideWhenPlacing = 0x5A
+[2026-12-06 22:22:14.1247017] AActor::bRelevantForNetworkReplays = 0x59
+[2026-12-06 22:22:14.1247037] AActor::bEnableAutoLODGeneration = 0x5B
+[2026-12-06 22:22:14.1247057] AActor::bHasRegisteredAllComponents = 0x5C
+[2026-12-06 22:22:14.1247077] AActor::bActorInitialized = 0x5C
+[2026-12-06 22:22:14.1247097] AActor::bRelevantForLevelBounds = 0x59
+[2026-12-06 22:22:14.1247117] AActor::InputComponent = 0x160
+[2026-12-06 22:22:14.1247137] AActor::bHasFinishedSpawning = 0x5C
+[2026-12-06 22:22:14.1247156] AActor::bAutoDestroyWhenFinished = 0x5A
+[2026-12-06 22:22:14.1247177] AActor::bCanBeDamaged = 0x5A
+[2026-12-06 22:22:14.1247197] AActor::SpawnCollisionHandlingMethod = 0x152
+[2026-12-06 22:22:14.1247218] AActor::bIgnoresOriginShifting = 0x5A
+[2026-12-06 22:22:14.1247238] AActor::bBlockInput = 0x5A
+[2026-12-06 22:22:14.1247258] AActor::bFindCameraComponentWhenViewTarget = 0x5A
+[2026-12-06 22:22:14.1247278] AActor::bActorSeamlessTraveled = 0x5B
+[2026-12-06 22:22:14.1247298] AActor::bReplicates = 0x5B
+[2026-12-06 22:22:14.1247317] AActor::bActorEnableCollision = 0x5C
+[2026-12-06 22:22:14.1247337] AActor::bAllowReceiveTickEventOnDedicatedServer = 0x5B
+[2026-12-06 22:22:14.1247357] AActor::bTickFunctionsRegistered = 0x5C
+[2026-12-06 22:22:14.1247377] AActor::bHasDeferredComponentRegistration = 0x5C
+[2026-12-06 22:22:14.1247399] AActor::AttachmentReplication = 0x70
+[2026-12-06 22:22:14.1247420] AActor::bRunningUserConstructionScript = 0x5C
+[2026-12-06 22:22:14.1247441] AActor::bActorIsBeingDestroyed = 0x5D
+[2026-12-06 22:22:14.1247462] AActor::bActorWantsDestroyDuringBeginPlay = 0x5D
+[2026-12-06 22:22:14.1247482] AActor::bAsyncPhysicsTickEnabled = 0x5D
+[2026-12-06 22:22:14.1247503] AActor::UpdateOverlapsMethodDuringLevelStreaming = 0x5E
+[2026-12-06 22:22:14.1247523] AActor::DefaultUpdateOverlapsMethodDuringLevelStreaming = 0x5F
+[2026-12-06 22:22:14.1247544] AActor::RemoteRole = 0x60
+[2026-12-06 22:22:14.1247563] AActor::ActorCategory = 0x61
+[2026-12-06 22:22:14.1247583] AActor::InitialLifeSpan = 0x64
+[2026-12-06 22:22:14.1247602] AActor::CustomTimeDilation = 0x68
+[2026-12-06 22:22:14.1247623] AActor::RayTracingGroupId = 0x6C
+[2026-12-06 22:22:14.1247643] AActor::ReplicatedMovement = 0xD0
+[2026-12-06 22:22:14.1247663] AActor::Owner = 0x140
+[2026-12-06 22:22:14.1247684] AActor::NetDriverName = 0x148
+[2026-12-06 22:22:14.1247704] AActor::NetDormancy = 0x151
+[2026-12-06 22:22:14.1247724] AActor::CreationTime = 0x158
+[2026-12-06 22:22:14.1247744] AActor::NetCullDistanceSquared = 0x168
+[2026-12-06 22:22:14.1247764] AActor::NetTag = 0x16C
+[2026-12-06 22:22:14.1247785] AActor::NetUpdateFrequency = 0x170
+[2026-12-06 22:22:14.1247804] AActor::MinNetUpdateFrequency = 0x174
+[2026-12-06 22:22:14.1247824] AActor::NetPriority = 0x178
+[2026-12-06 22:22:14.1247844] AActor::PhysicsReplicationMode = 0x17C
+[2026-12-06 22:22:14.1247864] AActor::LastRenderTime = 0x180
+[2026-12-06 22:22:14.1247883] AActor::Children = 0x190
+[2026-12-06 22:22:14.1247903] AActor::RootComponent = 0x1A0
+[2026-12-06 22:22:14.1247923] AActor::TimerHandle_LifeSpanExpired = 0x1A8
+[2026-12-06 22:22:14.1247943] AActor::Layers = 0x1B0
+[2026-12-06 22:22:14.1247963] AActor::ParentComponent = 0x1C0
+[2026-12-06 22:22:14.1247991] AActor::Tags = 0x1C8
+[2026-12-06 22:22:14.1248010] AActor::OnTakeAnyDamage = 0x1D8
+[2026-12-06 22:22:14.1248030] AActor::OnTakePointDamage = 0x1D9
+[2026-12-06 22:22:14.1248049] AActor::OnTakeRadialDamage = 0x1DA
+[2026-12-06 22:22:14.1248068] AActor::OnActorBeginOverlap = 0x1DB
+[2026-12-06 22:22:14.1248088] AActor::OnActorEndOverlap = 0x1DC
+[2026-12-06 22:22:14.1248107] AActor::OnBeginCursorOver = 0x1DD
+[2026-12-06 22:22:14.1248127] AActor::OnEndCursorOver = 0x1DE
+[2026-12-06 22:22:14.1248146] AActor::OnClicked = 0x1DF
+[2026-12-06 22:22:14.1248166] AActor::OnReleased = 0x1E0
+[2026-12-06 22:22:14.1248185] AActor::OnInputTouchBegin = 0x1E1
+[2026-12-06 22:22:14.1248206] AActor::OnInputTouchEnd = 0x1E2
+[2026-12-06 22:22:14.1248225] AActor::OnInputTouchEnter = 0x1E3
+[2026-12-06 22:22:14.1248244] AActor::OnInputTouchLeave = 0x1E4
+[2026-12-06 22:22:14.1248264] AActor::OnActorHit = 0x1E5
+[2026-12-06 22:22:14.1248286] AActor::OnDestroyed = 0x1E6
+[2026-12-06 22:22:14.1248305] AActor::OnEndPlay = 0x1E7
+[2026-12-06 22:22:14.1248325] AActor::ReplicatedSubObjects = 0x1E8
+[2026-12-06 22:22:14.1248346] AActor::ReplicatedComponentsInfo = 0x1F8
+[2026-12-06 22:22:14.1248368] AActor::DetachFence = 0x288
+[2026-12-06 22:22:14.1248388] AActor::UEP_TotalSize = 0x290
+[2026-12-06 22:22:14.1248409] AGameModeBase::OptionsString = 0x290
+[2026-12-06 22:22:14.1248430] AGameModeBase::ServerStatReplicator = 0x2F8
+[2026-12-06 22:22:14.1248451] AGameModeBase::GameSessionClass = 0x2A0
+[2026-12-06 22:22:14.1248471] AGameModeBase::PlayerStateClass = 0x2B8
+[2026-12-06 22:22:14.1248490] AGameModeBase::HUDClass = 0x2C0
+[2026-12-06 22:22:14.1248510] AGameModeBase::SpectatorClass = 0x2D0
+[2026-12-06 22:22:14.1248530] AGameModeBase::GameSession = 0x2E8
+[2026-12-06 22:22:14.1248549] AGameModeBase::ServerStatReplicatorClass = 0x2E0
+[2026-12-06 22:22:14.1248571] AGameModeBase::DefaultPlayerName = 0x300
+[2026-12-06 22:22:14.1248591] AGameModeBase::bUseSeamlessTravel = 0x310
+[2026-12-06 22:22:14.1248611] AGameModeBase::bStartPlayersAsSpectators = 0x310
+[2026-12-06 22:22:14.1248632] AGameModeBase::bPauseable = 0x310
+[2026-12-06 22:22:14.1248653] AGameModeBase::GameNetDriverReplicationSystem = 0x314
+[2026-12-06 22:22:14.1248674] AGameModeBase::UEP_TotalSize = 0x328
+[2026-12-06 22:22:14.1248696] AGameMode::NumBots = 0x33C
+[2026-12-06 22:22:14.1248717] AGameMode::MatchState = 0x328
+[2026-12-06 22:22:14.1248739] AGameMode::NumSpectators = 0x334
+[2026-12-06 22:22:14.1248759] AGameMode::NumPlayers = 0x338
+[2026-12-06 22:22:14.1248778] AGameMode::bDelayedStart = 0x330
+[2026-12-06 22:22:14.1248798] AGameMode::MinRespawnDelay = 0x340
+[2026-12-06 22:22:14.1248818] AGameMode::EngineMessageClass = 0x348
+[2026-12-06 22:22:14.1248838] AGameMode::NumTravellingPlayers = 0x344
+[2026-12-06 22:22:14.1248858] AGameMode::InactivePlayerArray = 0x350
+[2026-12-06 22:22:14.1248878] AGameMode::InactivePlayerStateLifeSpan = 0x360
+[2026-12-06 22:22:14.1248899] AGameMode::MaxInactivePlayers = 0x364
+[2026-12-06 22:22:14.1248919] AGameMode::bHandleDedicatedServerReplays = 0x368
+[2026-12-06 22:22:14.1248940] AGameMode::UEP_TotalSize = 0x370
+[2026-12-06 22:22:14.1248961] UEngine::NamePrivate = 0x18
+[2026-12-06 22:22:14.1248982] UEngine::ObjectFlags = 0x8
+[2026-12-06 22:22:14.1249002] UEngine::ClassPrivate = 0x10
+[2026-12-06 22:22:14.1249023] UEngine::InternalIndex_Private = 0xC
+[2026-12-06 22:22:14.1249043] UEngine::OuterPrivate = 0x20
+[2026-12-06 22:22:14.1249063] UEngine::UEP_TotalSize = 0x28
+[2026-12-06 22:22:14.1249085] UGameViewportClient::ViewportConsole = 0x40
+[2026-12-06 22:22:14.1249107] UGameViewportClient::SplitscreenInfo = 0x58
+[2026-12-06 22:22:14.1249129] UGameViewportClient::HardwareCursorCache = 0x170
+[2026-12-06 22:22:14.1249151] UGameViewportClient::DebugProperties = 0x48
+[2026-12-06 22:22:14.1249172] UGameViewportClient::ActiveSplitscreenType = 0x70
+[2026-12-06 22:22:14.1249194] UGameViewportClient::World = 0x78
+[2026-12-06 22:22:14.1249214] UGameViewportClient::ViewportOverlayWidget = 0x110
+[2026-12-06 22:22:14.1249236] UGameViewportClient::bHasAudioFocus = 0xFC
+[2026-12-06 22:22:14.1249267] UGameViewportClient::MaxSplitscreenPlayers = 0x68
+[2026-12-06 22:22:14.1249289] UGameViewportClient::bDisableWorldRendering = 0x6C
+[2026-12-06 22:22:14.1249309] UGameViewportClient::bIsPlayInEditorViewport = 0x6C
+[2026-12-06 22:22:14.1249330] UGameViewportClient::CurrentLumenVisualizationMode = 0x140
+[2026-12-06 22:22:14.1249350] UGameViewportClient::bSuppressTransitionMessage = 0x88
+[2026-12-06 22:22:14.1249372] UGameViewportClient::ViewModeIndex = 0xB0
+[2026-12-06 22:22:14.1249393] UGameViewportClient::EngineShowFlags = 0xB8
+[2026-12-06 22:22:14.1249414] UGameViewportClient::Viewport = 0xE8
+[2026-12-06 22:22:14.1249435] UGameViewportClient::MouseLockMode = 0x3AC
+[2026-12-06 22:22:14.1249457] UGameViewportClient::ViewportFrame = 0xF0
+[2026-12-06 22:22:14.1249478] UGameViewportClient::AudioDeviceHandle = 0xF8
+[2026-12-06 22:22:14.1249500] UGameViewportClient::bDisableSplitScreenOverride = 0x3A8
+[2026-12-06 22:22:14.1249519] UGameViewportClient::Window = 0x100
+[2026-12-06 22:22:14.1249541] UGameViewportClient::CurrentGroomVisualizationMode = 0x150
+[2026-12-06 22:22:14.1249562] UGameViewportClient::GameLayerManagerPtr = 0x120
+[2026-12-06 22:22:14.1249584] UGameViewportClient::UEP_TotalSize = 0x3B0
+[2026-12-06 22:22:14.1249605] UGameViewportClient::CurrentBufferVisualizationMode = 0x130
+[2026-12-06 22:22:14.1249626] UGameViewportClient::CurrentNaniteVisualizationMode = 0x138
+[2026-12-06 22:22:14.1249647] UGameViewportClient::CurrentSubstrateVisualizationMode = 0x148
+[2026-12-06 22:22:14.1249668] UGameViewportClient::CurrentVirtualShadowMapVisualizationMode = 0x158
+[2026-12-06 22:22:14.1249688] UGameViewportClient::HighResScreenshotDialog = 0x160
+[2026-12-06 22:22:14.1249709] UGameViewportClient::HardwareCursors = 0x1C0
+[2026-12-06 22:22:14.1249732] UGameViewportClient::CursorWidgets = 0x210
+[2026-12-06 22:22:14.1249752] UGameViewportClient::bUseSoftwareCursorWidgets = 0x260
+[2026-12-06 22:22:14.1249774] UGameViewportClient::StatUnitData = 0x398
+[2026-12-06 22:22:14.1249795] UGameViewportClient::StatHitchesData = 0x3A0
+[2026-12-06 22:22:14.1249816] UGameViewportClient::bIgnoreInput = 0x3A9
+[2026-12-06 22:22:14.1249836] UGameViewportClient::MouseCaptureMode = 0x3AA
+[2026-12-06 22:22:14.1249857] UGameViewportClient::bHideCursorDuringCapture = 0x3AB
+[2026-12-06 22:22:14.1249878] UGameViewportClient::bIsMouseOverClient = 0x3AD
+[2026-12-06 22:22:14.1249900] UPlayer::CurrentNetSpeed = 0x38
+[2026-12-06 22:22:14.1249922] UPlayer::UEP_TotalSize = 0x48
+[2026-12-06 22:22:14.1249942] UPlayer::ConfiguredLanSpeed = 0x40
+[2026-12-06 22:22:14.1249962] UPlayer::ConfiguredInternetSpeed = 0x3C
+[2026-12-06 22:22:14.1249985] ULocalPlayer::SlateOperations = 0x1F8
+[2026-12-06 22:22:14.1250006] ULocalPlayer::ControllerId = 0xE0
+[2026-12-06 22:22:14.1250027] ULocalPlayer::CachedUniqueNetId = 0x48
+[2026-12-06 22:22:14.1250047] ULocalPlayer::ViewportClient = 0x78
+[2026-12-06 22:22:14.1250068] ULocalPlayer::AspectRatioAxisConstraint = 0xB8
+[2026-12-06 22:22:14.1250090] ULocalPlayer::bSentSplitJoin = 0xC8
+[2026-12-06 22:22:14.1250111] ULocalPlayer::PlatformUserId = 0x100
+[2026-12-06 22:22:14.1250131] ULocalPlayer::UEP_TotalSize = 0x2B0
+[2026-12-06 22:22:14.1250153] UWorld::PerModuleDataObjects = 0x78
+[2026-12-06 22:22:14.1250173] UWorld::ExtraReferencedObjects = 0x68
+[2026-12-06 22:22:14.1250193] UWorld::bPlayersOnlyPending = 0x13D
+[2026-12-06 22:22:14.1250214] UWorld::bWorldWasLoadedThisTick = 0x13B
+[2026-12-06 22:22:14.1250237] UWorld::bShouldForceVisibleStreamingLevels = 0x13E
+[2026-12-06 22:22:14.1250258] UWorld::bSupportsMakingVisibleTransactionRequests = 0xD8
+[2026-12-06 22:22:14.1250280] UWorld::bAggressiveLOD = 0x13C
+[2026-12-06 22:22:14.1250300] UWorld::StreamingLevelsPrefix = 0xC8
+[2026-12-06 22:22:14.1250320] UWorld::bSupportsMakingInvisibleTransactionRequests = 0xDA
+[2026-12-06 22:22:14.1250342] UWorld::bPlayersOnly = 0x13D
+[2026-12-06 22:22:14.1250364] UWorld::DeltaTimeSeconds = 0x6E4
+[2026-12-06 22:22:14.1250385] UWorld::bIsRunningConstructionScript = 0x13C
+[2026-12-06 22:22:14.1250406] UWorld::bAllowDeferredPhysicsStateCreation = 0x108
+[2026-12-06 22:22:14.1250435] UWorld::LastRenderTime = 0x130
+[2026-12-06 22:22:14.1250456] UWorld::StreamingVolumeUpdateDelay = 0x67C
+[2026-12-06 22:22:14.1250478] UWorld::bIsLevelStreamingFrozen = 0x13B
+[2026-12-06 22:22:14.1250498] UWorld::bTriggerPostLoadMap = 0x13B
+[2026-12-06 22:22:14.1250518] UWorld::bInTick = 0x13B
+[2026-12-06 22:22:14.1250538] UWorld::TimeSeconds = 0x6C0
+[2026-12-06 22:22:14.1250558] UWorld::bIsBuilt = 0x13B
+[2026-12-06 22:22:14.1250577] UWorld::DeltaRealTimeSeconds = 0x6E0
+[2026-12-06 22:22:14.1250597] UWorld::bTickNewlySpawned = 0x13B
+[2026-12-06 22:22:14.1250617] UWorld::AuthorityGameMode = 0x158
+[2026-12-06 22:22:14.1250637] UWorld::bPostTickComponentUpdate = 0x13B
+[2026-12-06 22:22:14.1250658] UWorld::bShouldSimulatePhysics = 0x13C
+[2026-12-06 22:22:14.1250677] UWorld::bIsWorldInitialized = 0x13B
+[2026-12-06 22:22:14.1250696] UWorld::bDoDelayedUpdateCullDistanceVolumes = 0x13C
+[2026-12-06 22:22:14.1250717] UWorld::bRequestedBlockOnAsyncLoading = 0x13C
+[2026-12-06 22:22:14.1250738] UWorld::bDropDetail = 0x13C
+[2026-12-06 22:22:14.1250758] UWorld::PlayerNum = 0x678
+[2026-12-06 22:22:14.1250777] UWorld::bIsDefaultLevel = 0x13C
+[2026-12-06 22:22:14.1250797] UWorld::bIsBeingCleanedUp = 0x140
+[2026-12-06 22:22:14.1250816] UWorld::bActorsInitialized = 0x13C
+[2026-12-06 22:22:14.1250836] UWorld::bBegunPlay = 0x13D
+[2026-12-06 22:22:14.1250856] UWorld::bIsCameraMoveableWhenPaused = 0x13E
+[2026-12-06 22:22:14.1250878] UWorld::bMatchStarted = 0x13D
+[2026-12-06 22:22:14.1250898] UWorld::bStartup = 0x13D
+[2026-12-06 22:22:14.1250917] UWorld::bAreConstraintsDirty = 0x13E
+[2026-12-06 22:22:14.1250937] UWorld::bIsTearingDown = 0x13D
+[2026-12-06 22:22:14.1250956] UWorld::bKismetScriptError = 0x13D
+[2026-12-06 22:22:14.1250976] UWorld::bDebugPauseExecution = 0x13D
+[2026-12-06 22:22:14.1250995] UWorld::ActiveLevelCollectionIndex = 0x198
+[2026-12-06 22:22:14.1251016] UWorld::bAllowAudioPlayback = 0x13E
+[2026-12-06 22:22:14.1251035] UWorld::bRequiresHitProxies = 0x13E
+[2026-12-06 22:22:14.1251054] UWorld::bShouldTick = 0x13E
+[2026-12-06 22:22:14.1251073] UWorld::bStreamingDataDirty = 0x13E
+[2026-12-06 22:22:14.1251093] UWorld::bShouldForceUnloadStreamingLevels = 0x13E
+[2026-12-06 22:22:14.1251114] UWorld::NextURL = 0x740
+[2026-12-06 22:22:14.1251134] UWorld::RealTimeSeconds = 0x6D0
+[2026-12-06 22:22:14.1251155] UWorld::bMaterialParameterCollectionInstanceNeedsDeferredUpdate = 0x13F
+[2026-12-06 22:22:14.1251200] UWorld::NextSwitchCountdown = 0x720
+[2026-12-06 22:22:14.1251220] UWorld::bHasEverBeenInitialized = 0x13F
+[2026-12-06 22:22:14.1251240] UWorld::PreparingLevelNames = 0x750
+[2026-12-06 22:22:14.1251259] UWorld::IsInBlockTillLevelStreamingCompleted = 0x144
+[2026-12-06 22:22:14.1251280] UWorld::BlockTillLevelStreamingCompletedEpoch = 0x148
+[2026-12-06 22:22:14.1251300] UWorld::BuildStreamingDataTimer = 0x4A8
+[2026-12-06 22:22:14.1251320] UWorld::URL = 0x5A0
+[2026-12-06 22:22:14.1251340] UWorld::LastTimeUnbuiltLightingWasEncountered = 0x6B8
+[2026-12-06 22:22:14.1251360] UWorld::UnpausedTimeSeconds = 0x6C8
+[2026-12-06 22:22:14.1251380] UWorld::CommittedPersistentLevelName = 0x760
+[2026-12-06 22:22:14.1251401] UWorld::AudioTimeSeconds = 0x6D8
+[2026-12-06 22:22:14.1251422] UWorld::PauseDelay = 0x6E8
+[2026-12-06 22:22:14.1251442] UWorld::NumStreamingLevelsBeingLoaded = 0x73A
+[2026-12-06 22:22:14.1251462] UWorld::bMarkedObjectsPendingKill = 0x768
+[2026-12-06 22:22:14.1251482] UWorld::CleanupWorldTag = 0x76C
+[2026-12-06 22:22:14.1251503] UWorld::UEP_TotalSize = 0x8F8
+[2026-12-06 22:22:14.1251523] UDataTable::RowStruct = 0x28
+[2026-12-06 22:22:14.1251544] UDataTable::RowMap = 0x30
+[2026-12-06 22:22:14.1251565] UDataTable::bStripFromClientBuilds = 0x80
+[2026-12-06 22:22:14.1251586] UDataTable::bIgnoreExtraFields = 0x80
+[2026-12-06 22:22:14.1251606] UDataTable::bIgnoreMissingFields = 0x80
+[2026-12-06 22:22:14.1251627] UDataTable::UEP_TotalSize = 0xB0
+[2026-12-06 22:22:14.1251647] UDataTable::ImportKeyField = 0x88
+[2026-12-06 22:22:14.1251668] FUObjectItem::Object = 0x0
+[2026-12-06 22:22:14.1251687] FUObjectItem::Flags = 0x8
+[2026-12-06 22:22:14.1251717] FUObjectItem::ClusterRootIndex = 0xC
+[2026-12-06 22:22:14.1251737] FUObjectItem::SerialNumber = 0x10
+[2026-12-06 22:22:14.1251758] FUObjectItem::UEP_TotalSize = 0x18
+[2026-12-06 22:22:14.1251779] FUObjectArray::ObjFirstGCIndex = 0x0
+[2026-12-06 22:22:14.1251799] FUObjectArray::ObjLastNonGCIndex = 0x4
+[2026-12-06 22:22:14.1251819] FUObjectArray::MaxObjectsNotConsideredByGC = 0x8
+[2026-12-06 22:22:14.1251840] FUObjectArray::ObjObjects = 0x10
+[2026-12-06 22:22:14.1251861] FUObjectArray::UObjectCreateListeners = 0x68
+[2026-12-06 22:22:14.1251882] FUObjectArray::OpenForDisregardForGC = 0xC
+[2026-12-06 22:22:14.1251903] FUObjectArray::UObjectDeleteListeners = 0x78
+[2026-12-06 22:22:14.1251924] FUObjectArray::ObjAvailableList = 0x58
+[2026-12-06 22:22:14.1251943] FUObjectArray::PrimarySerialNumber = 0xB0
+[2026-12-06 22:22:14.1251966] FUObjectArray::bShouldRecycleObjectIndices = 0xB4
+[2026-12-06 22:22:14.1251988] FUObjectArray::UEP_TotalSize = 0xB8
+[2026-12-06 22:22:14.1252008] TUObjectArray::NumChunks = 0x1C
+[2026-12-06 22:22:14.1252028] TUObjectArray::Objects = 0x0
+[2026-12-06 22:22:14.1252049] TUObjectArray::UEP_TotalSize = 0x20
+[2026-12-06 22:22:14.1252070] TUObjectArray::PreAllocatedObjects = 0x8
+[2026-12-06 22:22:14.1252090] TUObjectArray::MaxElements = 0x10
+[2026-12-06 22:22:14.1252110] TUObjectArray::NumElements = 0x14
+[2026-12-06 22:22:14.1252132] TUObjectArray::MaxChunks = 0x18
+[2026-12-06 22:22:14.1252152] 
+##### MEMBER OFFSETS END (Coalesced) #####
+
+[2026-12-06 22:22:14.1252200] [UE4SS.EngineTick.HashTableSelfTest] Added posthook with Id '0X20000000000002'!
+[2026-12-06 22:22:14.1252231] Unreal Engine modules (non-modular):
+[2026-12-06 22:22:14.1252585] MainExe @ 0x140000000 size=0x9f0d000
+[2026-12-06 22:22:14.1252772] m_shared_functions: 0x263350
+[2026-12-06 22:22:14.1255377] Input source set to: Win32Async
+[2026-12-06 22:22:14.1274207] [UE4SS.LoadMap.LuaModImpl] Added prehook with Id '0X2040000000000001'!
+[2026-12-06 22:22:14.1274376] [UE4SS.LoadMap.LuaModImpl] Added posthook with Id '0X40000000000002'!
+[2026-12-06 22:22:14.1292300] [UE4SS.InitGameState.LuaModImpl] Added prehook with Id '0X2010000000000001'!
+[2026-12-06 22:22:14.1292439] [UE4SS.InitGameState.LuaModImpl] Added posthook with Id '0X10000000000002'!
+[2026-12-06 22:22:14.1309501] [UE4SS.BeginPlay.LuaModImpl] Added prehook with Id '0X2008000000000001'!
+[2026-12-06 22:22:14.1309574] [UE4SS.BeginPlay.LuaModImpl] Added posthook with Id '0X8000000000002'!
+[2026-12-06 22:22:14.1324132] [UE4SS.EndPlay.LuaModImpl] Added prehook with Id '0X2004000000000001'!
+[2026-12-06 22:22:14.1324211] [UE4SS.EndPlay.LuaModImpl] Added posthook with Id '0X4000000000002'!
+[2026-12-06 22:22:14.1324262] [UnknownMod.StaticConstructObject.PostHook] Added posthook with Id '0X1000000000000002'!
+[2026-12-06 22:22:14.1547087] [UnknownMod.ULocalPlayerExec.PreHook] Added prehook with Id '0X2000400000000001'!
+[2026-12-06 22:22:14.1547289] [UnknownMod.ULocalPlayerExec.PostHook] Added posthook with Id '0X400000000002'!
+[2026-12-06 22:22:14.1560956] [UnknownMod.CallFunctionByNameWithArguments.PreHook] Added prehook with Id '0X2000800000000001'!
+[2026-12-06 22:22:14.1561006] [UnknownMod.CallFunctionByNameWithArguments.PostHook] Added posthook with Id '0X800000000002'!
+[2026-12-06 22:22:14.1562007] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000001'!
+[2026-12-06 22:22:14.1562050] [UnknownMod.ProcessConsoleExec.PreHook] Added prehook with Id '0X2400000000000002'!
+[2026-12-06 22:22:14.1562082] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000003'!
+[2026-12-06 22:22:14.1562113] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000004'!
+[2026-12-06 22:22:14.1562143] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000005'!
+[2026-12-06 22:22:14.1562169] Enabling custom events
+[2026-12-06 22:22:14.1573245] [UE4SS.ProcessLocalScriptFunction.LuaModImplScriptHook] Added posthook with Id '0X80000000000001'!
+[2026-12-06 22:22:14.1573672] Starting mods (from mods.txt (S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
+[2026-12-06 22:22:14.1574579] Mod 'CheatManagerEnablerMod' disabled in mods.txt.
+[2026-12-06 22:22:14.1574618] Mod 'ConsoleCommandsMod' disabled in mods.txt.
+[2026-12-06 22:22:14.1574650] Mod 'ConsoleEnablerMod' disabled in mods.txt.
+[2026-12-06 22:22:14.1574682] Mod 'SplitScreenMod' disabled in mods.txt.
+[2026-12-06 22:22:14.1574713] Mod 'LineTraceMod' disabled in mods.txt.
+[2026-12-06 22:22:14.1574744] Mod 'BPML_GenericFunctions' disabled in mods.txt.
+[2026-12-06 22:22:14.1574773] Mod 'BPModLoaderMod' disabled in mods.txt.
+[2026-12-06 22:22:14.1574806] Starting Lua mod 'BFARecon'
+[2026-12-06 22:22:14.1576474] [Lua] Exposing size of 'class RC::Unreal::FObjectProperty' as 0x8
+[2026-12-06 22:22:14.1576706] [Lua] Failed to expose size of 'class RC::Unreal::FObjectPtrProperty', internal value invalid, manually set this value in your Lua mod if you intend to use it.
+[2026-12-06 22:22:14.1576773] [Lua] Exposing size of 'class RC::Unreal::FInt8Property' as 0x1
+[2026-12-06 22:22:14.1576816] [Lua] Exposing size of 'class RC::Unreal::FInt16Property' as 0x2
+[2026-12-06 22:22:14.1576858] [Lua] Exposing size of 'class RC::Unreal::FIntProperty' as 0x4
+[2026-12-06 22:22:14.1576899] [Lua] Exposing size of 'class RC::Unreal::FInt64Property' as 0x8
+[2026-12-06 22:22:14.1576941] [Lua] Exposing size of 'class RC::Unreal::FByteProperty' as 0x1
+[2026-12-06 22:22:14.1576983] [Lua] Exposing size of 'class RC::Unreal::FUInt16Property' as 0x2
+[2026-12-06 22:22:14.1577022] [Lua] Exposing size of 'class RC::Unreal::FUInt32Property' as 0x4
+[2026-12-06 22:22:14.1577063] [Lua] Exposing size of 'class RC::Unreal::FUInt64Property' as 0x8
+[2026-12-06 22:22:14.1577104] [Lua] Exposing size of 'class RC::Unreal::FNameProperty' as 0x8
+[2026-12-06 22:22:14.1577144] [Lua] Exposing size of 'class RC::Unreal::FFloatProperty' as 0x4
+[2026-12-06 22:22:14.1577184] [Lua] Exposing size of 'class RC::Unreal::FBoolProperty' as 0x1
+[2026-12-06 22:22:14.1577224] [Lua] Exposing size of 'class RC::Unreal::FArrayProperty' as 0x10
+[2026-12-06 22:22:14.1577265] [Lua] Exposing size of 'class RC::Unreal::FSetProperty' as 0x50
+[2026-12-06 22:22:14.1577306] [Lua] Exposing size of 'class RC::Unreal::FMapProperty' as 0x50
+[2026-12-06 22:22:14.1577351] [Lua] Exposing size of 'class RC::Unreal::FStructProperty' as 0x38
+[2026-12-06 22:22:14.1577399] [Lua] Exposing size of 'class RC::Unreal::FClassProperty' as 0x8
+[2026-12-06 22:22:14.1577442] [Lua] Exposing size of 'class RC::Unreal::FWeakObjectProperty' as 0x8
+[2026-12-06 22:22:14.1577482] [Lua] Exposing size of 'class RC::Unreal::FEnumProperty' as 0x1
+[2026-12-06 22:22:14.1577522] [Lua] Exposing size of 'class RC::Unreal::FTextProperty' as 0x10
+[2026-12-06 22:22:14.1577564] [Lua] Exposing size of 'class RC::Unreal::FStrProperty' as 0x10
+[2026-12-06 22:22:14.1582250] [NotifyOnNewObject] Registered notification for /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C
+[2026-12-06 22:22:14.1582356] [NotifyOnNewObject] Registered notification for /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C
+[2026-12-06 22:22:14.1588072] [RegisterHook] Registered native hook (1, 2) for Function /Script/Engine.AudioComponent:Play
+[2026-12-06 22:22:14.1588197] [Lua] [BFARecon] loaded v2
+[2026-12-06 22:22:14.1588285] Starting Lua mod 'Keybinds'
+[2026-12-06 22:22:14.1593241] Starting mods (from enabled.txt (S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods), no defined load order)...
+[2026-12-06 22:22:14.1596760] Event loop start
+[2026-12-06 22:22:15.2975298] Unhooking FName constructor
+[2026-12-06 22:22:15.2988493] [HashTables] Detected pointer hash: Murmur32
+[2026-12-06 22:22:15.3025954] [HashTables] Get at 0x1413c9290, tables at 0x149361c28, package maps present
+[2026-12-06 22:22:15.3026104] [HashTables] UClass instances: hash 5395 in 0.074 ms, array 5395 in 3.651 ms
+[2026-12-06 22:22:15.3026142] [HashTables] AActor instances including derived: hash 466 in 0.074 ms, array 466 in 3.651 ms
+[2026-12-06 22:22:15.3026254] [HashTables] Objects with outer /Script/CoreUObject: hash 270 in 0.074 ms, array 270 in 3.651 ms
+[2026-12-06 22:22:15.3026288] [HashTables] Package /Script/CoreUObject: hash 0x1ecd0000 in 0.074 ms, array 0x1ecd0000 in 3.651 ms
+[2026-12-06 22:22:15.3026323] [HashTables] Class /Script/CoreUObject.Object: hash 0x30b0e00 in 0.074 ms, array 0x30b0e00 in 3.651 ms
+[2026-12-06 22:22:15.3026352] [HashTables] Self test passed (6435 classes with instances)
+[2026-12-06 22:22:15.3033158] [HashTables] Searcher pools and GUObjectArray listeners retired
+[2026-12-06 22:22:17.1251518] [FCallbackGarbageCollector] Freed invalid callbacks!
+[2026-12-06 22:22:20.1282520] [FCallbackGarbageCollector] Freed invalid callbacks!
+[2026-12-06 22:22:59.6200015] [RegisterHook] Registered script hook (3, 3) for Function /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C:UpdateSpeakerTalkingAnimation
+[2026-12-06 22:22:59.6200467] [Lua] [BFARecon] hook BP_DialogueSystemComponent_C:UpdateSpeakerTalkingAnimation ok
+[2026-12-06 22:22:59.6201478] [Lua] [BFARecon]   params UpdateSpeakerTalkingAnimation(DialogueLine:StructProperty, CallFunc_IsValid_ReturnValue:BoolProperty, CallFunc_K2_IsValidTimerHandle_ReturnValue:BoolProperty, CallFunc_DelayUntilStopTalking_Duration_ImplicitCast:DoubleProperty)
+[2026-12-06 22:22:59.6201589] [RegisterHook] Registered script hook (4, 4) for Function /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C:SetCurrentSpeakStopTalking
+[2026-12-06 22:22:59.6201732] [Lua] [BFARecon] hook BP_DialogueSystemComponent_C:SetCurrentSpeakStopTalking ok
+[2026-12-06 22:22:59.6202027] [Lua] [BFARecon]   params SetCurrentSpeakStopTalking()
+[2026-12-06 22:22:59.6283333] [RegisterHook] Registered script hook (5, 5) for Function /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C:SetIsTalking
+[2026-12-06 22:22:59.6283665] [Lua] [BFARecon] hook BP_NPCAnimationComponent_C:SetIsTalking ok
+[2026-12-06 22:22:59.6284098] [Lua] [BFARecon]   params SetIsTalking(IsTalking:BoolProperty)
+[2026-12-06 22:22:59.6284196] [RegisterHook] Registered script hook (6, 6) for Function /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C:SetFacialExpression
+[2026-12-06 22:22:59.6284386] [Lua] [BFARecon] hook BP_NPCAnimationComponent_C:SetFacialExpression ok
+[2026-12-06 22:22:59.6284824] [Lua] [BFARecon]   params SetFacialExpression(FacialExpression:ByteProperty, FacialExpressionStrength:DoubleProperty, EyesLook:ByteProperty)
+[2026-12-06 22:22:59.6284908] [RegisterHook] Registered script hook (7, 7) for Function /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C:UpdateEnvelopeVolume
+[2026-12-06 22:22:59.6285048] [Lua] [BFARecon] hook BP_NPCAnimationComponent_C:UpdateEnvelopeVolume ok
+[2026-12-06 22:22:59.6285372] [Lua] [BFARecon]   params UpdateEnvelopeVolume(SoundWaveVolume:DoubleProperty)
+[2026-12-06 22:22:59.6285452] [RegisterHook] Registered script hook (8, 8) for Function /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C:UpdateCustomIdleAndSendToABP
+[2026-12-06 22:22:59.6285592] [Lua] [BFARecon] hook BP_NPCAnimationComponent_C:UpdateCustomIdleAndSendToABP ok
+[2026-12-06 22:22:59.6285935] [Lua] [BFARecon]   params UpdateCustomIdleAndSendToABP(CustomIdle:StructProperty)
+[2026-12-06 22:23:04.0636578] [Lua] [BFARecon] VO VO_DS_1_1_Estelle_17_Estelle (5.68s) on BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186
+[2026-12-06 22:23:04.0636924] [Lua] [BFARecon] SPEAKER BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 (VO play)
+[2026-12-06 22:23:04.0648261] [Lua] [BFARecon]    mesh CharacterMesh0 | asset SkeletalMesh /Game/Characters/Heros/Maelle/Customization/Skin/SK_Maelle_Civil.SK_Maelle_Civil | anim AnimBlueprintGeneratedClass /Game/Characters/Heros/Camps/ABP_Maelle_NPC.ABP_Maelle_NPC_C | postprocess AnimBlueprintGeneratedClass /Game/Characters/Heros/Maelle/PhysicsSetup/ABP_PostProcess_Maelle_Civil.ABP_PostProcess_Maelle_Civil_C | leader nil
+[2026-12-06 22:23:04.0649031] [Lua] [BFARecon]    mesh Face | asset SkeletalMesh /Game/Characters/NPCs/Lumiere/Face/NPC_Lumiere_Face_Zoe.NPC_Lumiere_Face_Zoe | anim AnimBlueprintGeneratedClass /Game/MetaHumans/Common/Face/Face_AnimBP_HumanNPC.Face_AnimBP_HumanNPC_C | postprocess AnimBlueprintGeneratedClass /Game/MetaHumans/Common/Face/Face_PostProcess_AnimBP_NPC.Face_PostProcess_AnimBP_NPC_C | leader nil
+[2026-12-06 22:23:04.0649423] [Lua] [BFARecon]    mesh SK_Hair | asset nil | anim none | postprocess none | leader nil
+[2026-12-06 22:23:04.0663532] [Lua] [BFARecon]    3 skeletal mesh components
+[2026-12-06 22:23:04.0664340] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=false
+[2026-12-06 22:23:04.0664772] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=true
+[2026-12-06 22:23:04.0666478] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation DialogueLine=UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine
+[2026-12-06 22:23:04.0666586] [Lua] [BFARecon] LINE 1:
+[2026-12-06 22:23:04.0666891] [Lua] [BFARecon]    LineText_59_150163D04423FC32BC8332BB249FEC44:TextProperty = "Sophie, as a thank you, I shall chisel your name onto the statue."
+[2026-12-06 22:23:04.0667172] [Lua] [BFARecon]    Sound_67_713F82BC4689C46AA512BC9A9C4EC3F5:ObjectProperty = SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_17_Estelle.VO_DS_1_1_Estelle_17_Estelle
+[2026-12-06 22:23:04.0667274] [Lua] [BFARecon]    CameraType_17_1035B24C408190BDC2E6C8A2BD27644D:ByteProperty = 4
+[2026-12-06 22:23:04.0668793] [Lua] [BFARecon]    AnimationParameters_62_F79EA2C74E06D0CC3DC491A4C1B0D6B2:StructProperty = UserDefinedStruct /Game/Gameplay/DialogueSystem/S_Dialogue_AnimationParameters.S_Dialogue_AnimationParameters
+[2026-12-06 22:23:04.0670200] [Lua] [BFARecon]    CustomOptions_57_5547C51C4F743C08372D74AC5216FFBF:StructProperty = UserDefinedStruct /Game/Gameplay/DialogueSystem/S_Dialogue_CustomOptions.S_Dialogue_CustomOptions
+[2026-12-06 22:23:04.0672588] [Lua] [BFARecon] enum E_Expressions_Metahuman: 0=Neutral, 1=Amusement, 2=Anger, 3=Anxiety, 4=Aversion, 5=Concern, 6=Dejection, 7=Disdain, 8=Disgust, 9=Fear, 10=Grief, 11=Indignation, 12=Joy, 13=Laughter, 14=Melancholy, 15=Rage, 16=Revulsion, 17=Satisfaction, 18=Sterness, 19=Terror, 20=Concer, 21=Slight Shock, 22=Watching, 23=Sad, 24=Eyes Closed, 25=Confuse, 26=Crying, 27=Determination, 28=Eyes Open, 29=EyebrowsUp, 30=EyebrowsDown, 31=E_Expressions_MAX
+[2026-12-06 22:23:04.0673173] [Lua] [BFARecon] enum E_FacialExpressionsNPC: 0=Normal, 1=Happy, 2=Sad, 3=Surprised, 4=Disgusted, 5=Melancholic, 6=Angry, 7=Shy, 8=E_MAX
+[2026-12-06 22:23:04.0673258] [Lua] [BFARecon] NPC.SetFacialExpression BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:04.0683596] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 SoundWaveVolume=0.0
+[2026-12-06 22:23:04.7211839] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 SoundWaveVolume=0.03920716792345
+[2026-12-06 22:23:05.4005967] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 SoundWaveVolume=8.4886885076685e-08
+[2026-12-06 22:23:05.8623308] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=false
+[2026-12-06 22:23:05.8624447] [Lua] [BFARecon] VO VO_DS_1_1_Estelle_18_Sophie (1.42s) on BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317
+[2026-12-06 22:23:05.8624590] [Lua] [BFARecon] SPEAKER BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 (VO play)
+[2026-12-06 22:23:05.8631342] [Lua] [BFARecon]    mesh SkeletalMesh | asset nil | anim none | postprocess none | leader nil
+[2026-12-06 22:23:05.8649399] [Lua] [BFARecon]    mesh Body | asset SkeletalMesh /Game/Characters/Heros/Sophie/SK_Sophie.SK_Sophie | anim AnimBlueprintGeneratedClass /Game/Animations/ALS_UE5/ALS_UE5_AnimBP.ALS_UE5_AnimBP_C | postprocess AnimBlueprintGeneratedClass /Game/Characters/Heros/Sophie/PhysicSetUp/ABP_PostProcess_Sophie.ABP_PostProcess_Sophie_C | leader nil
+[2026-12-06 22:23:05.8649853] [Lua] [BFARecon]    mesh Face | asset SkeletalMesh /Game/MetaHumans/sophie/Face/sophie_FaceMesh.sophie_FaceMesh | anim AnimBlueprintGeneratedClass /Game/MetaHumans/Common/Face/Face_AnimBP_HumanNPC.Face_AnimBP_HumanNPC_C | postprocess AnimBlueprintGeneratedClass /Game/MetaHumans/Common/Face/Face_PostProcess_AnimBP_MainChar.Face_PostProcess_AnimBP_MainChar_C | leader nil
+[2026-12-06 22:23:05.8650444] [Lua] [BFARecon]    mesh Haircut_SkeletalMesh | asset SkeletalMesh /Game/Characters/Hair/NPCs/Catherine/Hair_Sophie_Gameplayskl.Hair_Sophie_Gameplayskl | anim none | postprocess AnimBlueprintGeneratedClass /Game/Characters/Hair/NPCs/Catherine/Hair_Sophie_skl_Skeleton_AnimBlueprint_Gameplay.Hair_Sophie_skl_Skeleton_AnimBlueprint_Gameplay_C | leader nil
+[2026-12-06 22:23:05.8650495] [Lua] [BFARecon]    4 skeletal mesh components
+[2026-12-06 22:23:05.8651228] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:05.8651650] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=true
+[2026-12-06 22:23:05.8653213] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation DialogueLine=UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine
+[2026-12-06 22:23:05.8653343] [Lua] [BFARecon] LINE 2:
+[2026-12-06 22:23:05.8653546] [Lua] [BFARecon]    LineText_59_150163D04423FC32BC8332BB249FEC44:TextProperty = "Oh, you don't have to."
+[2026-12-06 22:23:05.8653799] [Lua] [BFARecon]    Sound_67_713F82BC4689C46AA512BC9A9C4EC3F5:ObjectProperty = SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_18_Sophie.VO_DS_1_1_Estelle_18_Sophie
+[2026-12-06 22:23:05.8653900] [Lua] [BFARecon]    CameraType_17_1035B24C408190BDC2E6C8A2BD27644D:ByteProperty = 4
+[2026-12-06 22:23:05.8655506] [Lua] [BFARecon]    AnimationParameters_62_F79EA2C74E06D0CC3DC491A4C1B0D6B2:StructProperty = UserDefinedStruct /Game/Gameplay/DialogueSystem/S_Dialogue_AnimationParameters.S_Dialogue_AnimationParameters
+[2026-12-06 22:23:05.8656992] [Lua] [BFARecon]    CustomOptions_57_5547C51C4F743C08372D74AC5216FFBF:StructProperty = UserDefinedStruct /Game/Gameplay/DialogueSystem/S_Dialogue_CustomOptions.S_Dialogue_CustomOptions
+[2026-12-06 22:23:05.8657684] [Lua] [BFARecon] NPC.SetFacialExpression BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:05.8934558] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 SoundWaveVolume=4.5355121568169e-12
+[2026-12-06 22:23:06.6233592] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 SoundWaveVolume=0.05842287093401
+[2026-12-06 22:23:06.7037671] [Lua] [BFARecon] NPC.SetFacialExpression BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:06.7041277] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:06.7042598] [Lua] [BFARecon] VO VO_DS_1_1_Estelle_19_Estelle (1.14s) on BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186
+[2026-12-06 22:23:06.7043645] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=false
+[2026-12-06 22:23:06.7044293] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=true
+[2026-12-06 22:23:06.7046519] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation DialogueLine=UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine
+[2026-12-06 22:23:06.7046710] [Lua] [BFARecon] LINE 3:
+[2026-12-06 22:23:06.7046997] [Lua] [BFARecon]    LineText_59_150163D04423FC32BC8332BB249FEC44:TextProperty = "But I will."
+[2026-12-06 22:23:06.7047371] [Lua] [BFARecon]    Sound_67_713F82BC4689C46AA512BC9A9C4EC3F5:ObjectProperty = SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_19_Estelle.VO_DS_1_1_Estelle_19_Estelle
+[2026-12-06 22:23:06.7047581] [Lua] [BFARecon]    CameraType_17_1035B24C408190BDC2E6C8A2BD27644D:ByteProperty = 5
+[2026-12-06 22:23:06.7049819] [Lua] [BFARecon]    AnimationParameters_62_F79EA2C74E06D0CC3DC491A4C1B0D6B2:StructProperty = UserDefinedStruct /Game/Gameplay/DialogueSystem/S_Dialogue_AnimationParameters.S_Dialogue_AnimationParameters
+[2026-12-06 22:23:06.7051931] [Lua] [BFARecon]    CustomOptions_57_5547C51C4F743C08372D74AC5216FFBF:StructProperty = UserDefinedStruct /Game/Gameplay/DialogueSystem/S_Dialogue_CustomOptions.S_Dialogue_CustomOptions
+[2026-12-06 22:23:06.7052741] [Lua] [BFARecon] NPC.SetFacialExpression BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:06.7369081] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 SoundWaveVolume=0.22111497819424
+[2026-12-06 22:23:07.4269304] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 SoundWaveVolume=0.15240687131882
+[2026-12-06 22:23:07.8493974] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=false
+[2026-12-06 22:23:07.9856457] [Lua] [BFARecon] NPC.SetFacialExpression BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:07.9859483] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=false
+[2026-12-06 22:23:07.9861877] [Lua] [BFARecon] NPC.SetFacialExpression BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 FacialExpression=0 FacialExpressionStrength=0.75 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:07.9863993] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:07.9866171] [Lua] [BFARecon] NPC.SetFacialExpression BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 FacialExpression=0 FacialExpressionStrength=0.75 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:07.9883665] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:07.9889083] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=false
+[2026-12-06 22:23:13.1488561] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 IsTalking=false
+[2026-12-06 22:23:13.1490504] [Lua] [BFARecon] VO VO_DS_1_1_Cyril_27_Cyril (2.08s) on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:23:13.1490816] [Lua] [BFARecon] SPEAKER BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 (VO play)
+[2026-12-06 22:23:13.1508867] [Lua] [BFARecon]    mesh CharacterMesh0 | asset SkeletalMesh /Game/Characters/NPCs/Lumiere/Adult/Male_1/SK_NPC_Lumiere_Male_Adult_1.SK_NPC_Lumiere_Male_Adult_1 | anim AnimBlueprintGeneratedClass /Game/Characters/Heros/Camps/ABP_Noah_NPC.ABP_Noah_NPC_C | postprocess none | leader nil
+[2026-12-06 22:23:13.1509877] [Lua] [BFARecon]    mesh Face | asset SkeletalMesh /Game/Characters/NPCs/Lumiere/Face/NPC_Lumiere_Face_Maxime.NPC_Lumiere_Face_Maxime | anim AnimBlueprintGeneratedClass /Game/MetaHumans/Common/Face/Face_AnimBP_HumanNPC.Face_AnimBP_HumanNPC_C | postprocess AnimBlueprintGeneratedClass /Game/MetaHumans/Common/Face/Face_PostProcess_AnimBP_NPC.Face_PostProcess_AnimBP_NPC_C | leader nil
+[2026-12-06 22:23:13.1510613] [Lua] [BFARecon]    mesh SK_Hair | asset SkeletalMesh /Game/Characters/Hair/Heroes/Z_Hair_Variation/Verso/Hair_Variation_Verso_1_Samourai_skl.Hair_Variation_Verso_1_Samourai_skl | anim none | postprocess AnimBlueprintGeneratedClass /Game/Characters/Hair/Heroes/Z_Hair_Variation/Verso/ABP_PostProcess_HairVar_VERSO_Samourai.ABP_PostProcess_HairVar_VERSO_Samourai_C | leader nil
+[2026-12-06 22:23:13.1535580] [Lua] [BFARecon]    3 skeletal mesh components
+[2026-12-06 22:23:13.1536703] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 IsTalking=false
+[2026-12-06 22:23:13.1537282] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 IsTalking=true
+[2026-12-06 22:23:13.1539147] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation DialogueLine=UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine
+[2026-12-06 22:23:13.1539353] [Lua] [BFARecon] LINE 4:
+[2026-12-06 22:23:13.1539581] [Lua] [BFARecon]    LineText_59_150163D04423FC32BC8332BB249FEC44:TextProperty = "Thank you for all these times."
+[2026-12-06 22:23:13.1539879] [Lua] [BFARecon]    Sound_67_713F82BC4689C46AA512BC9A9C4EC3F5:ObjectProperty = SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_27_Cyril.VO_DS_1_1_Cyril_27_Cyril
+[2026-12-06 22:23:13.1540004] [Lua] [BFARecon]    CameraType_17_1035B24C408190BDC2E6C8A2BD27644D:ByteProperty = 5
+[2026-12-06 22:23:13.1541861] [Lua] [BFARecon]    AnimationParameters_62_F79EA2C74E06D0CC3DC491A4C1B0D6B2:StructProperty = UserDefinedStruct /Game/Gameplay/DialogueSystem/S_Dialogue_AnimationParameters.S_Dialogue_AnimationParameters
+[2026-12-06 22:23:13.1543527] [Lua] [BFARecon]    CustomOptions_57_5547C51C4F743C08372D74AC5216FFBF:StructProperty = UserDefinedStruct /Game/Gameplay/DialogueSystem/S_Dialogue_CustomOptions.S_Dialogue_CustomOptions
+[2026-12-06 22:23:13.1544252] [Lua] [BFARecon] NPC.SetFacialExpression BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:13.1558544] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 SoundWaveVolume=0.00025285128504038
+[2026-12-06 22:23:13.8987549] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 SoundWaveVolume=0.068290844559669
+[2026-12-06 22:23:14.0205304] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 IsTalking=false
+[2026-12-06 22:23:14.0206693] [Lua] [BFARecon] VO VO_DS_1_1_Cyril_28_Sophie (1.72s) on BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317
+[2026-12-06 22:23:14.0207634] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:14.0208155] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=true
+[2026-12-06 22:23:14.0210289] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation DialogueLine=UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine
+[2026-12-06 22:23:14.0211117] [Lua] [BFARecon] NPC.SetFacialExpression BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:14.0640732] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 SoundWaveVolume=0.0072899265214801
+[2026-12-06 22:23:14.7478008] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:14.7479505] [Lua] [BFARecon] VO VO_DS_1_1_Cyril_29_Sophie (1.22s) on BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317
+[2026-12-06 22:23:14.7480550] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:14.7481291] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=true
+[2026-12-06 22:23:14.7483685] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation DialogueLine=UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine
+[2026-12-06 22:23:14.7484613] [Lua] [BFARecon] NPC.SetFacialExpression BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:14.7836507] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 SoundWaveVolume=0.10417404770851
+[2026-12-06 22:23:15.5544338] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 SoundWaveVolume=0.075360514223576
+[2026-12-06 22:23:15.5993720] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:15.5996638] [Lua] [BFARecon] VO VO_DS_1_1_Cyril_30_Cyril (0.56s) on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:23:15.5998900] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 IsTalking=false
+[2026-12-06 22:23:15.6000393] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 IsTalking=true
+[2026-12-06 22:23:15.6005692] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation DialogueLine=UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine
+[2026-12-06 22:23:15.6007745] [Lua] [BFARecon] NPC.SetFacialExpression BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:15.6349035] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 SoundWaveVolume=0.13880866765976
+[2026-12-06 22:23:16.1898119] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 IsTalking=false
+[2026-12-06 22:23:17.1101991] [Lua] [BFARecon] NPC.SetFacialExpression BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 FacialExpression=0 FacialExpressionStrength=0.2 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:17.1105153] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 IsTalking=false
+[2026-12-06 22:23:17.1108152] [Lua] [BFARecon] NPC.SetFacialExpression BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 FacialExpression=0 FacialExpressionStrength=0.75 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:17.1110431] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:17.1113183] [Lua] [BFARecon] NPC.SetFacialExpression BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 FacialExpression=0 FacialExpressionStrength=0.75 EyesLook=0 [as Metahuman: Neutral | as NPC: Normal]
+[2026-12-06 22:23:17.1136036] [Lua] [BFARecon] NPC.SetIsTalking BP_jRPG_Character_World_C/BP_jRPG_Character_World_C_2147479317 IsTalking=false
+[2026-12-06 22:23:17.1140265] [Lua] [BFARecon] NPC.SetIsTalking BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C/BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 IsTalking=false

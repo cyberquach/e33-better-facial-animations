@@ -1,0 +1,42 @@
+# Better Facial Animations for Expedition 33: source and notes only.
+# Not in git: game files and anything derived from them (voice audio, bakes, packs), NVIDIA's models,
+# downloaded tools and dependencies, Python environments and build output.
+
+# Bakes and logs
+/bake*/
+*.log
+!/recon/UE4SS-run*.log
+
+# Game audio and extracted assets
+/proto/wav*/
+/proto/sample/
+/proto/vo-*/
+/proto/out*/
+/recon/legacy/
+/recon/assets.txt
+/recon/paths.txt
+
+# Models, downloads, tools, dependencies, environments
+/models/
+/downloads/
+/deps/
+/venv*/
+/tools/*
+!/tools/ue4ss/
+/tools/ue4ss/*
+!/tools/ue4ss/ue4ss/
+/tools/ue4ss/ue4ss/*
+!/tools/ue4ss/ue4ss/Mods/
+/tools/ue4ss/ue4ss/Mods/*
+!/tools/ue4ss/ue4ss/Mods/BFARecon/
+/tools/ue4ss/ue4ss/Mods/BFARecon/*
+!/tools/ue4ss/ue4ss/Mods/BFARecon/Scripts/
+/backup/
+
+# Build output and packed data (built by dist/next/build.sh and proto/pack.py)
+/dist/**/data/
+/dist/**/dlls/
+/dist/**/build/
+__pycache__/
+*.pyc
+*.tmp.npz

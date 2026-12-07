@@ -1,0 +1,1367 @@
+[2026-12-06 22:17:42.6039391] Console created
+[2026-12-06 22:17:42.6039877] UE4SS - v4.0.0 - Git SHA #30afe5ff
+[2026-12-06 22:17:42.6039916] Timezone: UTC (local disabled due to wine)
+[2026-12-06 22:17:42.6039945] UE4SS Build Configuration: Game__Shipping__Win64 (MSVC)
+[2026-12-06 22:17:42.6052150] Setting up mods...
+[2026-12-06 22:17:42.6052258] Loading mods from: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods
+[2026-12-06 22:17:42.6059255] Starting mods (from mods.txt (S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
+[2026-12-06 22:17:42.6060291] Starting mods (from enabled.txt (S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods), no defined load order)...
+[2026-12-06 22:17:42.6063397] No specific game configuration found, using default configuration file
+[2026-12-06 22:17:42.6063429] Config: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\UE4SS-settings.ini
+
+[2026-12-06 22:17:42.6063454] root directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss
+[2026-12-06 22:17:42.6063477] working directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss
+[2026-12-06 22:17:42.6063499] game executable directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64
+[2026-12-06 22:17:42.6063590] game executable: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\SandFall-Win64-Shipping.exe (162421568 bytes)
+
+
+[2026-12-06 22:17:42.6063613] mods directories: 
+[2026-12-06 22:17:42.6063637] [0] S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods
+[2026-12-06 22:17:42.6063657] 
+[2026-12-06 22:17:42.6063679] log directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss
+[2026-12-06 22:17:42.6063702] object dumper directory: S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss
+
+
+[2026-12-06 22:17:42.6093663] PS Scan attempt 1 (Phase 2)
+[2026-12-06 22:17:42.6094452] [PS] Reading image
+[2026-12-06 22:17:42.6094984] [PS] Starting scan
+[2026-12-06 22:17:42.8419509] [PS] Scan finished in 232.429ms
+[2026-12-06 22:17:42.8419741] [PS] Found EngineVersion: 5.4
+[2026-12-06 22:17:42.8419775] [PS] Found BuildConfiguration: Shipping
+[2026-12-06 22:17:42.8419799] [PS] Found Stats: Off
+[2026-12-06 22:17:42.8419826] [PS] Found GUObjectArray: 0x149361b60
+[2026-12-06 22:17:42.8419849] [PS] Found GMalloc: 0x149272d58
+[2026-12-06 22:17:42.8419874] [PS] Found FName::ToString: 0x1411bcab0
+[2026-12-06 22:17:42.8419899] [PS] Found FName::FName(wchar_t*): 0x14119e420
+[2026-12-06 22:17:42.8419924] [PS] Found StaticConstructObject_Internal: 0x1413bf660
+[2026-12-06 22:17:42.8419952] [PS] Found FUObjectHashTables::Get(): 0x1413c9290
+[2026-12-06 22:17:42.8419977] [PS] Found GNatives: 0x149360600
+[2026-12-06 22:17:42.8420011] [PS] Failed to find ConsoleManagerSingleton: ConsoleManagerSingleton: found 2 unique values [141044F00, 145A92660]
+[2026-12-06 22:17:42.8420038] [PS] You can supply your own AOB in 'UE4SS_Signatures/ConsoleManager.lua'
+[2026-12-06 22:17:42.8420068] [PS] Found GameEngineTick: 0x14372d9f0
+[2026-12-06 22:17:42.8420098] PS scan successful
+[2026-12-06 22:17:42.8420120] Build configuration: shipping, detected
+[2026-12-06 22:17:42.8420141] Stats: off, detected
+[2026-12-06 22:17:42.8425888] Running second pass of Lua override scans
+[2026-12-06 22:17:42.8425955] Lua Scan attempt 1 (Phase 2)
+[2026-12-06 22:17:42.8426033] Phase 2: Verifying FName constructor...
+[2026-12-06 22:17:42.8445596] [UE4SS.FNameConstructor.FNameConstructorVerificationHook] Added posthook with Id '0X8000200000000001'!
+[2026-12-06 22:17:42.8445807] FName constructor verified at 0x000000014119E420
+[2026-12-06 22:17:42.8445837] Using engine version: 5.4
+[2026-12-06 22:17:42.8445857] Waiting for object construction...
+[2026-12-06 22:17:44.8684466] Still waiting for object construction, 5646 objects constructed so far
+[2026-12-06 22:17:46.4274023] Locating KismetStringLibrary...
+[2026-12-06 22:17:46.4274951] KismetStringLibrary located: 0x0000000022849200 [n: 708F0]
+[2026-12-06 22:17:46.4275010] Locating KismetStringLibrary:Conv_NameToString...
+[2026-12-06 22:17:46.4782808] KismetStringLibrary:Conv_NameToString located: 0x000000001EF547D0 [n: 709EF]
+[2026-12-06 22:17:46.4783132] Locating KismetStringLibrary CDO...
+[2026-12-06 22:17:46.5784980] KismetStringLibrary CDO located: 0x000000001F1A98C0 [n: 61A1FC]
+[2026-12-06 22:17:46.5785273] Already constructed: ["/Script/CoreUObject", "Class"]
+[2026-12-06 22:17:46.5785337] Already constructed: ["/Script/CoreUObject"]
+[2026-12-06 22:17:46.5785404] Already constructed: ["/Script/CoreUObject", "Struct"]
+[2026-12-06 22:17:46.5785886] Already constructed: ["/Script/Engine", "Pawn"]
+[2026-12-06 22:17:46.5786168] Already constructed: ["/Script/Engine", "Character"]
+[2026-12-06 22:17:46.5786230] Already constructed: ["/Script/Engine", "Actor"]
+[2026-12-06 22:17:46.5791889] Already constructed: ["/Script/Engine", "Default__DefaultPawn"]
+[2026-12-06 22:17:46.5795772] Already constructed: ["/Script/Engine", "Default__MaterialExpression"]
+[2026-12-06 22:17:46.5795906] Already constructed: ["/Script/Engine", "ActorComponent"]
+[2026-12-06 22:17:46.5796204] Already constructed: ["/Script/Engine", "MovementComponent"]
+[2026-12-06 22:17:46.5796265] Already constructed: ["/Script/Engine", "HUD"]
+[2026-12-06 22:17:46.5796547] Already constructed: ["/Script/Engine", "PlayerController"]
+[2026-12-06 22:17:46.5796810] Already constructed: ["/Script/Engine", "PlayerCameraManager"]
+[2026-12-06 22:17:46.5797655] Already constructed: ["/Script/CoreUObject", "Vector"]
+[2026-12-06 22:17:46.5798512] Already constructed: ["/Script/Engine", "HitResult"]
+[2026-12-06 22:17:46.5799351] Already constructed: ["/Script/CoreUObject", "OrientedBox"]
+[2026-12-06 22:17:46.5800190] Already constructed: ["/Script/CoreUObject", "EInterpCurveMode"]
+[2026-12-06 22:17:46.5801306] Already constructed: ["/Script/Engine", "ENetRole"]
+[2026-12-06 22:17:46.5802773] Already constructed: ["/Script/MovieScene", "MovieSceneEditorData"]
+[2026-12-06 22:17:46.5802938] Already constructed: ["/Script/UMG", "Widget"]
+[2026-12-06 22:17:46.5803100] Already constructed: ["/Script/UMG", "ComboBoxString"]
+[2026-12-06 22:17:46.5803159] Already constructed: ["/Script/CoreUObject", "Interface"]
+[2026-12-06 22:17:46.5803772] Object CDO: 0x000000001ECC0200 [n: 56E17C]
+[2026-12-06 22:17:46.5838817] Struct CDO: 0x000000001ECC93D0 [n: 5822F7]
+[2026-12-06 22:17:46.5838876] Finding 'GameEngine'
+[2026-12-06 22:17:46.5857016] Could not find 'GameEngine', falling back to '/Script/Engine.Default__GameEngine'
+[2026-12-06 22:17:46.6051639] GameEngine CDO/Instance: 0x000000001F1A4DB0 [n: 619DE4]
+[2026-12-06 22:17:46.6051822] Finding 'GameModeBase'
+[2026-12-06 22:17:46.6065022] Could not find 'GameModeBase', falling back to '/Script/Engine.Default__GameModeBase'
+[2026-12-06 22:17:46.6257513] GameMode CDO/Instance: 0x000000001F1A6C70 [n: 619FAE]
+[2026-12-06 22:17:46.6469228] Actor CDO: 0x000000001F139B40 [n: 614BD3]
+[2026-12-06 22:17:46.6469368] Finding 'GameViewportClient'
+[2026-12-06 22:17:46.6482911] Could not find 'GameViewportClient', falling back to '/Script/Engine.Default__GameViewportClient'
+[2026-12-06 22:17:46.6693221] GameViewportClient CDO/Instance: 0x000000001F1A7D90 [n: 61A010]
+[2026-12-06 22:17:46.6693383] Finding GameEngine::LoadMap
+[2026-12-06 22:17:46.6693467] GameEngine::LoadMap address 0x143d99610
+[2026-12-06 22:17:46.6693492] Finding GameEngine::Tick
+[2026-12-06 22:17:46.6693531] GameEngine::Tick address (vtable: 0x14372d9f0; scan: 0x14372d9f0)
+[2026-12-06 22:17:46.6693551] Using scan address for GameEngine::Tick
+[2026-12-06 22:17:46.6714420] [UE4SS.EngineTick.GameThreadInitializer] Added prehook with Id '0X6020000000000001'!
+[2026-12-06 22:17:46.6714564] Finding GameModeBase::InitGameState
+[2026-12-06 22:17:46.6714616] GameModeBase::InitGameState address 0x14371a400
+[2026-12-06 22:17:46.6714638] Finding AActor::BeginPlay
+[2026-12-06 22:17:46.6714671] AActor::BeginPlay address 0x1433136d0
+[2026-12-06 22:17:46.6714691] Finding AActor::EndPlay
+[2026-12-06 22:17:46.6714719] AActor::EndPlay address 0x14331aff0
+[2026-12-06 22:17:46.6714738] Finding AActor::Tick
+[2026-12-06 22:17:46.6714825] AActor::Tick address 0x143336b90
+[2026-12-06 22:17:46.6714847] Finding GameViewportClient::Tick
+[2026-12-06 22:17:46.6714876] GameViewportClient::Tick address 0x14379b1b0
+[2026-12-06 22:17:46.6714896] Finding ProcessEvent
+[2026-12-06 22:17:46.6714926] ProcessEvent address 0x141393330
+[2026-12-06 22:17:46.6714946] Finding ProcessConsoleExec
+[2026-12-06 22:17:46.6714977] ProcessConsoleExec address 0x14124ec50
+[2026-12-06 22:17:46.6714998] Finding UStruct::Link
+[2026-12-06 22:17:46.6715027] UStruct::Link address 0x1412813d0
+[2026-12-06 22:17:46.6715047] Initializing global FName variables
+[2026-12-06 22:17:46.6715108] Constructed 0 of 0 objects
+[2026-12-06 22:17:46.6715128] Initializing type system
+[2026-12-06 22:17:46.7919752] FText size detected as 0x10 bytes.
+[2026-12-06 22:17:46.7960153] FSoftObjectPath layout: size 0x20, SubPathString at 0x10, FTopLevelAssetPath shape, from reflection
+[2026-12-06 22:17:46.7960257] FSoftObjectPtr layout: size 0x28, ObjectID at 0x8, from reflection
+[2026-12-06 22:17:46.7960284] Finding ProcessInternal
+[2026-12-06 22:17:46.7962478] ProcessInternal address: 0x1413937a0
+[2026-12-06 22:17:46.7962508] Finding ProcessLocalScriptFunction
+[2026-12-06 22:17:46.7962629] ProcessLocalScriptFunction address: 0x1413938a0
+[2026-12-06 22:17:46.7962656] UnrealConfig.FExecVTableOffsetInLocalPlayer: 28
+[2026-12-06 22:17:46.7962684] Post-initialization: GMalloc: 0x149272d58 -> 0x1f16f30
+[2026-12-06 22:17:46.7962708] Adding shutdown listener
+[2026-12-06 22:17:46.7962740] Starting callback garbage collector!
+[2026-12-06 22:17:46.7963925] Hooking StaticConstructObject for searcher pools
+[2026-12-06 22:17:46.7986385] [UE4SS.StaticConstructObject.ObjectSearcherPoolHook] Added posthook with Id '0X9000000000000001'!
+[2026-12-06 22:17:46.7986579] FAssetData Size: 0x68
+[2026-12-06 22:17:46.7986641] FVector Size: 0x18
+[2026-12-06 22:17:46.7986689] FQuat Size: 0x20
+[2026-12-06 22:17:46.7986733] FFieldVariant Size: 0x8
+[2026-12-06 22:17:46.7986776] FText Size: 0x10
+[2026-12-06 22:17:46.7986819] FName Size: 0x8
+[2026-12-06 22:17:46.7986862] FName Alignment: 0x4
+[2026-12-06 22:17:46.7986912] 
+##### MEMBER OFFSETS START (Coalesced) #####
+
+[2026-12-06 22:17:46.7986961] UObjectBase::NamePrivate = 0x18
+[2026-12-06 22:17:46.7987006] UObjectBase::ObjectFlags = 0x8
+[2026-12-06 22:17:46.7987049] UObjectBase::ClassPrivate = 0x10
+[2026-12-06 22:17:46.7987093] UObjectBase::InternalIndex_Private = 0xC
+[2026-12-06 22:17:46.7987136] UObjectBase::OuterPrivate = 0x20
+[2026-12-06 22:17:46.7987179] UObjectBase::UEP_TotalSize = 0x28
+[2026-12-06 22:17:46.7987224] UScriptStruct::ICppStructOps::Size = 0x8
+[2026-12-06 22:17:46.7987269] UScriptStruct::ICppStructOps::Alignment = 0xC
+[2026-12-06 22:17:46.7987316] UScriptStruct::ICppStructOps::UEP_TotalSize = 0x10
+[2026-12-06 22:17:46.7987360] UStruct::SuperStruct = 0x40
+[2026-12-06 22:17:46.7987402] UStruct::ChildProperties = 0x50
+[2026-12-06 22:17:46.7987444] UStruct::Children = 0x48
+[2026-12-06 22:17:46.7987485] UStruct::PropertiesSize = 0x58
+[2026-12-06 22:17:46.7987529] UStruct::UnresolvedScriptProperties = 0xA0
+[2026-12-06 22:17:46.7987571] UStruct::MinAlignment = 0x5C
+[2026-12-06 22:17:46.7987613] UStruct::PropertyLink = 0x70
+[2026-12-06 22:17:46.7987655] UStruct::Script = 0x60
+[2026-12-06 22:17:46.7987696] UStruct::RefLink = 0x78
+[2026-12-06 22:17:46.7987738] UStruct::DestructorLink = 0x80
+[2026-12-06 22:17:46.7987779] UStruct::PostConstructLink = 0x88
+[2026-12-06 22:17:46.7987821] UStruct::ScriptAndPropertyObjectReferences = 0x90
+[2026-12-06 22:17:46.7987863] UStruct::UEP_TotalSize = 0xB0
+[2026-12-06 22:17:46.7987907] UScriptStruct::UEP_TotalSize = 0xC0
+[2026-12-06 22:17:46.7987951] UScriptStruct::CppStructOps = 0xB8
+[2026-12-06 22:17:46.7987994] UScriptStruct::StructFlags = 0xB0
+[2026-12-06 22:17:46.7988036] UScriptStruct::bPrepareCppStructOpsCompleted = 0xB4
+[2026-12-06 22:17:46.7988080] UClass::ClassConstructor = 0xB0
+[2026-12-06 22:17:46.7988124] UClass::ClassVTableHelperCtorCaller = 0xB8
+[2026-12-06 22:17:46.7988166] UClass::ClassUnique = 0xC8
+[2026-12-06 22:17:46.7988303] UClass::ClassCastFlags = 0xD8
+[2026-12-06 22:17:46.7988351] UClass::FirstOwnedClassRep = 0xCC
+[2026-12-06 22:17:46.7988395] UClass::ClassWithin = 0xE0
+[2026-12-06 22:17:46.7988438] UClass::bLayoutChanging = 0xD1
+[2026-12-06 22:17:46.7988479] UClass::ClassConfigName = 0xE8
+[2026-12-06 22:17:46.7988521] UClass::bCooked = 0xD0
+[2026-12-06 22:17:46.7988563] UClass::ClassFlags = 0xD4
+[2026-12-06 22:17:46.7988604] UClass::NetFields = 0x100
+[2026-12-06 22:17:46.7988646] UClass::ClassDefaultObject = 0x110
+[2026-12-06 22:17:46.7988692] UClass::SparseClassData = 0x118
+[2026-12-06 22:17:46.7988734] UClass::SparseClassDataStruct = 0x120
+[2026-12-06 22:17:46.7988775] UClass::FuncMap = 0x128
+[2026-12-06 22:17:46.7988816] UClass::AllFunctionsCache = 0x180
+[2026-12-06 22:17:46.7988858] UClass::Interfaces = 0x1D8
+[2026-12-06 22:17:46.7988899] UClass::ReferenceSchema = 0x1E8
+[2026-12-06 22:17:46.7988942] UClass::NativeFunctionLookupTable = 0x1F0
+[2026-12-06 22:17:46.7988984] UClass::UEP_TotalSize = 0x200
+[2026-12-06 22:17:46.7989026] UEnum::CppType = 0x30
+[2026-12-06 22:17:46.7989069] UEnum::EnumFlags_Internal = 0x54
+[2026-12-06 22:17:46.7989111] UEnum::Names = 0x40
+[2026-12-06 22:17:46.7989152] UEnum::CppForm = 0x50
+[2026-12-06 22:17:46.7989194] UEnum::EnumDisplayNameFn = 0x58
+[2026-12-06 22:17:46.7989236] UEnum::EnumPackage = 0x60
+[2026-12-06 22:17:46.7989278] UEnum::UEP_TotalSize = 0x68
+[2026-12-06 22:17:46.7989321] UFunction::FunctionFlags = 0xB0
+[2026-12-06 22:17:46.7989362] UFunction::NumParms = 0xB4
+[2026-12-06 22:17:46.7989403] UFunction::ParmsSize = 0xB6
+[2026-12-06 22:17:46.7989446] UFunction::FirstPropertyToInit = 0xC0
+[2026-12-06 22:17:46.7989487] UFunction::RPCId = 0xBA
+[2026-12-06 22:17:46.7989529] UFunction::ReturnValueOffset = 0xB8
+[2026-12-06 22:17:46.7989571] UFunction::RPCResponseId = 0xBC
+[2026-12-06 22:17:46.7989612] UFunction::EventGraphFunction = 0xC8
+[2026-12-06 22:17:46.7989654] UFunction::EventGraphCallOffset = 0xD0
+[2026-12-06 22:17:46.7989695] UFunction::Func = 0xD8
+[2026-12-06 22:17:46.7989736] UFunction::UEP_TotalSize = 0xE0
+[2026-12-06 22:17:46.7989782] UField::Next = 0x28
+[2026-12-06 22:17:46.7989825] UField::UEP_TotalSize = 0x30
+[2026-12-06 22:17:46.7989871] FField::ClassPrivate = 0x8
+[2026-12-06 22:17:46.7989915] FField::Owner = 0x10
+[2026-12-06 22:17:46.7989956] FField::Next = 0x18
+[2026-12-06 22:17:46.7990000] FField::FlagsPrivate = 0x28
+[2026-12-06 22:17:46.7990042] FField::NamePrivate = 0x20
+[2026-12-06 22:17:46.7990083] FField::UEP_TotalSize = 0x30
+[2026-12-06 22:17:46.7990125] FProperty::RepIndex = 0x40
+[2026-12-06 22:17:46.7990166] FProperty::ArrayDim = 0x30
+[2026-12-06 22:17:46.7990207] FProperty::ElementSize = 0x34
+[2026-12-06 22:17:46.7990249] FProperty::PropertyLinkNext = 0x48
+[2026-12-06 22:17:46.7990290] FProperty::PropertyFlags = 0x38
+[2026-12-06 22:17:46.7990331] FProperty::Offset_Internal = 0x44
+[2026-12-06 22:17:46.7990372] FProperty::NextRef = 0x50
+[2026-12-06 22:17:46.7990413] FProperty::DestructorLinkNext = 0x58
+[2026-12-06 22:17:46.7990456] FProperty::PostConstructLinkNext = 0x60
+[2026-12-06 22:17:46.7990498] FProperty::RepNotifyFunc = 0x68
+[2026-12-06 22:17:46.7990538] FProperty::UEP_TotalSize = 0x70
+[2026-12-06 22:17:46.7990580] FNumericProperty::RepIndex = 0x40
+[2026-12-06 22:17:46.7990621] FNumericProperty::ArrayDim = 0x30
+[2026-12-06 22:17:46.7990663] FNumericProperty::ElementSize = 0x34
+[2026-12-06 22:17:46.7990705] FNumericProperty::PropertyLinkNext = 0x48
+[2026-12-06 22:17:46.7990747] FNumericProperty::PropertyFlags = 0x38
+[2026-12-06 22:17:46.7990789] FNumericProperty::Offset_Internal = 0x44
+[2026-12-06 22:17:46.7990831] FNumericProperty::NextRef = 0x50
+[2026-12-06 22:17:46.7990873] FNumericProperty::DestructorLinkNext = 0x58
+[2026-12-06 22:17:46.7990915] FNumericProperty::PostConstructLinkNext = 0x60
+[2026-12-06 22:17:46.7990956] FNumericProperty::RepNotifyFunc = 0x68
+[2026-12-06 22:17:46.7990997] FNumericProperty::UEP_TotalSize = 0x70
+[2026-12-06 22:17:46.7991042] FObjectPropertyBase::PropertyClass = 0x70
+[2026-12-06 22:17:46.7991084] FObjectPropertyBase::UEP_TotalSize = 0x78
+[2026-12-06 22:17:46.7991152] FStructProperty::Struct = 0x70
+[2026-12-06 22:17:46.7991247] FStructProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:17:46.7991296] FArrayProperty::Inner = 0x78
+[2026-12-06 22:17:46.7991340] FArrayProperty::ArrayFlags = 0x70
+[2026-12-06 22:17:46.7991383] FArrayProperty::UEP_TotalSize = 0x80
+[2026-12-06 22:17:46.7991430] FMapProperty::KeyProp = 0x70
+[2026-12-06 22:17:46.7991472] FMapProperty::MapLayout = 0x80
+[2026-12-06 22:17:46.7991515] FMapProperty::ValueProp = 0x78
+[2026-12-06 22:17:46.7991557] FMapProperty::MapFlags = 0x98
+[2026-12-06 22:17:46.7991601] FMapProperty::UEP_TotalSize = 0xA0
+[2026-12-06 22:17:46.7991649] FSetProperty::ElementProp = 0x70
+[2026-12-06 22:17:46.7991693] FSetProperty::UEP_TotalSize = 0x90
+[2026-12-06 22:17:46.7991735] FSetProperty::SetLayout = 0x78
+[2026-12-06 22:17:46.7991779] FBoolProperty::ByteOffset = 0x71
+[2026-12-06 22:17:46.7991824] FBoolProperty::FieldSize = 0x70
+[2026-12-06 22:17:46.7991867] FBoolProperty::FieldMask = 0x73
+[2026-12-06 22:17:46.7991909] FBoolProperty::ByteMask = 0x72
+[2026-12-06 22:17:46.7991950] FBoolProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:17:46.7991994] FByteProperty::Enum = 0x70
+[2026-12-06 22:17:46.7992038] FByteProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:17:46.7992083] FEnumProperty::UEP_TotalSize = 0x80
+[2026-12-06 22:17:46.7992127] FEnumProperty::UnderlyingProp = 0x70
+[2026-12-06 22:17:46.7992169] FEnumProperty::Enum = 0x78
+[2026-12-06 22:17:46.7992210] FClassProperty::MetaClass = 0x78
+[2026-12-06 22:17:46.7992252] FClassProperty::UEP_TotalSize = 0x80
+[2026-12-06 22:17:46.7992295] FSoftClassProperty::MetaClass = 0x78
+[2026-12-06 22:17:46.7992338] FSoftClassProperty::UEP_TotalSize = 0x80
+[2026-12-06 22:17:46.7992382] FDelegateProperty::SignatureFunction = 0x70
+[2026-12-06 22:17:46.7992425] FDelegateProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:17:46.7992469] FMulticastDelegateProperty::SignatureFunction = 0x70
+[2026-12-06 22:17:46.7992511] FMulticastDelegateProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:17:46.7992554] FInterfaceProperty::InterfaceClass = 0x70
+[2026-12-06 22:17:46.7992596] FInterfaceProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:17:46.7992639] FFieldPathProperty::PropertyClass = 0x70
+[2026-12-06 22:17:46.7992682] FFieldPathProperty::UEP_TotalSize = 0x78
+[2026-12-06 22:17:46.7992727] FWorldContext::ThisCurrentWorld = 0x2C0
+[2026-12-06 22:17:46.7992770] FWorldContext::ExternalReferences = 0x2B0
+[2026-12-06 22:17:46.7992812] FWorldContext::LastRemoteURL = 0x128
+[2026-12-06 22:17:46.7992855] FWorldContext::ContextHandle = 0xA0
+[2026-12-06 22:17:46.7992900] FWorldContext::PendingMapChangeFailureDescription = 0x1C8
+[2026-12-06 22:17:46.7992943] FWorldContext::TravelURL = 0xA8
+[2026-12-06 22:17:46.7992985] FWorldContext::TravelType = 0xB8
+[2026-12-06 22:17:46.7993028] FWorldContext::LastURL = 0xC0
+[2026-12-06 22:17:46.7993073] FWorldContext::LevelsToLoadForPendingMapChange = 0x1A8
+[2026-12-06 22:17:46.7993117] FWorldContext::GarbageObjectsToVerify = 0x260
+[2026-12-06 22:17:46.7993160] FWorldContext::bShouldCommitPendingMapChange = 0x1D8
+[2026-12-06 22:17:46.7993204] FWorldContext::GameViewport = 0x200
+[2026-12-06 22:17:46.7993248] FWorldContext::PIEInstance = 0x220
+[2026-12-06 22:17:46.7993293] FWorldContext::PIEFixedTickSeconds = 0x258
+[2026-12-06 22:17:46.7993339] FWorldContext::PIEPrefix = 0x228
+[2026-12-06 22:17:46.7993381] FWorldContext::RunAsDedicated = 0x23C
+[2026-12-06 22:17:46.7993425] FWorldContext::bWaitingOnOnlineSubsystem = 0x23D
+[2026-12-06 22:17:46.7993468] FWorldContext::bIsPrimaryPIEInstance = 0x23E
+[2026-12-06 22:17:46.7993512] FWorldContext::AudioDeviceID = 0x240
+[2026-12-06 22:17:46.7993556] FWorldContext::CustomDescription = 0x248
+[2026-12-06 22:17:46.7993600] FWorldContext::PIEAccumulatedTickSeconds = 0x25C
+[2026-12-06 22:17:46.7993644] FWorldContext::UEP_TotalSize = 0x2C8
+[2026-12-06 22:17:46.7993690] FOutputDevice::bSuppressEventTag = 0x8
+[2026-12-06 22:17:46.7993732] FOutputDevice::bAutoEmitLineTerminator = 0x9
+[2026-12-06 22:17:46.7993776] FOutputDevice::UEP_TotalSize = 0x10
+[2026-12-06 22:17:46.7993843] FArchiveState::ArIsTextFormat = 0x28
+[2026-12-06 22:17:46.7993889] FArchiveState::ArIsLoading = 0x28
+[2026-12-06 22:17:46.7993934] FArchiveState::ArIsLoadingFromCookedPackage = 0x28
+[2026-12-06 22:17:46.7993978] FArchiveState::ArPortFlags = 0x30
+[2026-12-06 22:17:46.7994023] FArchiveState::ArIsTransacting = 0x28
+[2026-12-06 22:17:46.7994069] FArchiveState::ArIsSaving = 0x28
+[2026-12-06 22:17:46.7994112] FArchiveState::ArForceUnicode = 0x28
+[2026-12-06 22:17:46.7994158] FArchiveState::ArIsModifyingWeakAndStrongReferences = 0x2B
+[2026-12-06 22:17:46.7994204] FArchiveState::ArUseUnversionedPropertySerialization = 0x28
+[2026-12-06 22:17:46.7994247] FArchiveState::ArWantBinaryPropertySerialization = 0x28
+[2026-12-06 22:17:46.7994291] FArchiveState::ArIsObjectReferenceCollector = 0x2B
+[2026-12-06 22:17:46.7994335] FArchiveState::ArIsPersistent = 0x29
+[2026-12-06 22:17:46.7994379] FArchiveState::ArForceByteSwapping = 0x2A
+[2026-12-06 22:17:46.7994426] FArchiveState::ArIsError = 0x29
+[2026-12-06 22:17:46.7994469] FArchiveState::ArUEVer = 0x40
+[2026-12-06 22:17:46.7994512] FArchiveState::ArIsCriticalError = 0x29
+[2026-12-06 22:17:46.7994556] FArchiveState::ArMaxSerializeSize = 0x38
+[2026-12-06 22:17:46.7994600] FArchiveState::ArShouldSkipCompilingAssets = 0x29
+[2026-12-06 22:17:46.7994643] FArchiveState::ArShouldSkipUpdateCustomVersion = 0x29
+[2026-12-06 22:17:46.7994688] FArchiveState::ArCustomPropertyList = 0x60
+[2026-12-06 22:17:46.7994731] FArchiveState::ArContainsCode = 0x29
+[2026-12-06 22:17:46.7994775] FArchiveState::ArIsNetArchive = 0x2B
+[2026-12-06 22:17:46.7994818] FArchiveState::ArContainsMap = 0x29
+[2026-12-06 22:17:46.7994860] FArchiveState::ArRequiresLocalizationGather = 0x29
+[2026-12-06 22:17:46.7994903] FArchiveState::ArIgnoreArchetypeRef = 0x2A
+[2026-12-06 22:17:46.7994948] FArchiveState::ArNoDelta = 0x2A
+[2026-12-06 22:17:46.7994991] FArchiveState::ArNoIntraPropertyDelta = 0x2A
+[2026-12-06 22:17:46.7995034] FArchiveState::ArIgnoreOuterRef = 0x2A
+[2026-12-06 22:17:46.7995077] FArchiveState::ArIgnoreClassGeneratedByRef = 0x2A
+[2026-12-06 22:17:46.7995120] FArchiveState::ArLicenseeUEVer = 0x48
+[2026-12-06 22:17:46.7995163] FArchiveState::ArIgnoreClassRef = 0x2A
+[2026-12-06 22:17:46.7995207] FArchiveState::ArAllowLazyLoading = 0x2A
+[2026-12-06 22:17:46.7995250] FArchiveState::NextProxy = 0x88
+[2026-12-06 22:17:46.7995293] FArchiveState::ArIsCountingMemory = 0x2B
+[2026-12-06 22:17:46.7995337] FArchiveState::bCustomVersionsAreReset = 0x80
+[2026-12-06 22:17:46.7995381] FArchiveState::ArShouldSkipBulkData = 0x2B
+[2026-12-06 22:17:46.7995425] FArchiveState::ArIsFilterEditorOnly = 0x2B
+[2026-12-06 22:17:46.7995470] FArchiveState::ArIsSaveGame = 0x2B
+[2026-12-06 22:17:46.7995512] FArchiveState::ArUseCustomPropertyList = 0x2B
+[2026-12-06 22:17:46.7995555] FArchiveState::UEP_TotalSize = 0x90
+[2026-12-06 22:17:46.7995596] FArchiveState::ArSerializingDefaults = 0x2C
+[2026-12-06 22:17:46.7995638] FArchiveState::ArEngineVer = 0x4C
+[2026-12-06 22:17:46.7995680] FArchiveState::CustomVersionContainer = 0x58
+[2026-12-06 22:17:46.7995722] FArchiveState::SerializedProperty = 0x70
+[2026-12-06 22:17:46.7995767] AActor::PrimaryActorTick = 0x28
+[2026-12-06 22:17:46.7995810] AActor::bNetTemporary = 0x58
+[2026-12-06 22:17:46.7995853] AActor::ActorHasBegunPlay = 0x5D
+[2026-12-06 22:17:46.7995897] AActor::bReplicateUsingRegisteredSubObjectList = 0x5B
+[2026-12-06 22:17:46.7995940] AActor::bIsEditorOnlyActor = 0x5B
+[2026-12-06 22:17:46.7995983] AActor::bReplicateMovement = 0x58
+[2026-12-06 22:17:46.7996029] AActor::bAlwaysRelevant = 0x58
+[2026-12-06 22:17:46.7996073] AActor::bNetStartup = 0x58
+[2026-12-06 22:17:46.7996115] AActor::bActorIsBeingConstructed = 0x5D
+[2026-12-06 22:17:46.7996159] AActor::bActorBeginningPlayFromLevelStreaming = 0x5C
+[2026-12-06 22:17:46.7996202] AActor::bNetCheckedInitialPhysicsState = 0x5B
+[2026-12-06 22:17:46.7996245] AActor::bOnlyRelevantToOwner = 0x58
+[2026-12-06 22:17:46.7996289] AActor::bCallPreReplicationForReplay = 0x58
+[2026-12-06 22:17:46.7996332] AActor::bCallPreReplication = 0x58
+[2026-12-06 22:17:46.7996395] AActor::bReplayRewindable = 0x59
+[2026-12-06 22:17:46.7996441] AActor::bHidden = 0x58
+[2026-12-06 22:17:46.7996484] AActor::bTearOff = 0x59
+[2026-12-06 22:17:46.7996528] AActor::bForceNetAddressable = 0x59
+[2026-12-06 22:17:46.7996571] AActor::InputPriority = 0x154
+[2026-12-06 22:17:46.7996614] AActor::bCanBeInCluster = 0x5B
+[2026-12-06 22:17:46.7996659] AActor::bAllowTickBeforeBeginPlay = 0x5A
+[2026-12-06 22:17:46.7996701] AActor::bExchangedRoles = 0x59
+[2026-12-06 22:17:46.7996743] AActor::bNetLoadOnClient = 0x59
+[2026-12-06 22:17:46.7996787] AActor::AutoReceiveInput = 0x153
+[2026-12-06 22:17:46.7996829] AActor::bNetUseOwnerRelevancy = 0x59
+[2026-12-06 22:17:46.7996871] AActor::Role = 0x150
+[2026-12-06 22:17:46.7996914] AActor::bGenerateOverlapEventsDuringLevelStreaming = 0x5A
+[2026-12-06 22:17:46.7996957] AActor::bCollideWhenPlacing = 0x5A
+[2026-12-06 22:17:46.7997000] AActor::bRelevantForNetworkReplays = 0x59
+[2026-12-06 22:17:46.7997043] AActor::bEnableAutoLODGeneration = 0x5B
+[2026-12-06 22:17:46.7997086] AActor::bHasRegisteredAllComponents = 0x5C
+[2026-12-06 22:17:46.7997128] AActor::bActorInitialized = 0x5C
+[2026-12-06 22:17:46.7997171] AActor::bRelevantForLevelBounds = 0x59
+[2026-12-06 22:17:46.7997216] AActor::InputComponent = 0x160
+[2026-12-06 22:17:46.7997261] AActor::bHasFinishedSpawning = 0x5C
+[2026-12-06 22:17:46.7997305] AActor::bAutoDestroyWhenFinished = 0x5A
+[2026-12-06 22:17:46.7997349] AActor::bCanBeDamaged = 0x5A
+[2026-12-06 22:17:46.7997393] AActor::SpawnCollisionHandlingMethod = 0x152
+[2026-12-06 22:17:46.7997438] AActor::bIgnoresOriginShifting = 0x5A
+[2026-12-06 22:17:46.7997483] AActor::bBlockInput = 0x5A
+[2026-12-06 22:17:46.7997527] AActor::bFindCameraComponentWhenViewTarget = 0x5A
+[2026-12-06 22:17:46.7997570] AActor::bActorSeamlessTraveled = 0x5B
+[2026-12-06 22:17:46.7997612] AActor::bReplicates = 0x5B
+[2026-12-06 22:17:46.7997655] AActor::bActorEnableCollision = 0x5C
+[2026-12-06 22:17:46.7997698] AActor::bAllowReceiveTickEventOnDedicatedServer = 0x5B
+[2026-12-06 22:17:46.7997746] AActor::bTickFunctionsRegistered = 0x5C
+[2026-12-06 22:17:46.7997790] AActor::bHasDeferredComponentRegistration = 0x5C
+[2026-12-06 22:17:46.7997834] AActor::AttachmentReplication = 0x70
+[2026-12-06 22:17:46.7997879] AActor::bRunningUserConstructionScript = 0x5C
+[2026-12-06 22:17:46.7997922] AActor::bActorIsBeingDestroyed = 0x5D
+[2026-12-06 22:17:46.7997964] AActor::bActorWantsDestroyDuringBeginPlay = 0x5D
+[2026-12-06 22:17:46.7998008] AActor::bAsyncPhysicsTickEnabled = 0x5D
+[2026-12-06 22:17:46.7998053] AActor::UpdateOverlapsMethodDuringLevelStreaming = 0x5E
+[2026-12-06 22:17:46.7998097] AActor::DefaultUpdateOverlapsMethodDuringLevelStreaming = 0x5F
+[2026-12-06 22:17:46.7998140] AActor::RemoteRole = 0x60
+[2026-12-06 22:17:46.7998181] AActor::ActorCategory = 0x61
+[2026-12-06 22:17:46.7998223] AActor::InitialLifeSpan = 0x64
+[2026-12-06 22:17:46.7998265] AActor::CustomTimeDilation = 0x68
+[2026-12-06 22:17:46.7998306] AActor::RayTracingGroupId = 0x6C
+[2026-12-06 22:17:46.7998347] AActor::ReplicatedMovement = 0xD0
+[2026-12-06 22:17:46.7998389] AActor::Owner = 0x140
+[2026-12-06 22:17:46.7998430] AActor::NetDriverName = 0x148
+[2026-12-06 22:17:46.7998471] AActor::NetDormancy = 0x151
+[2026-12-06 22:17:46.7998513] AActor::CreationTime = 0x158
+[2026-12-06 22:17:46.7998554] AActor::NetCullDistanceSquared = 0x168
+[2026-12-06 22:17:46.7998597] AActor::NetTag = 0x16C
+[2026-12-06 22:17:46.7998639] AActor::NetUpdateFrequency = 0x170
+[2026-12-06 22:17:46.7998683] AActor::MinNetUpdateFrequency = 0x174
+[2026-12-06 22:17:46.7998726] AActor::NetPriority = 0x178
+[2026-12-06 22:17:46.7998768] AActor::PhysicsReplicationMode = 0x17C
+[2026-12-06 22:17:46.7998811] AActor::LastRenderTime = 0x180
+[2026-12-06 22:17:46.7998853] AActor::Children = 0x190
+[2026-12-06 22:17:46.7998896] AActor::RootComponent = 0x1A0
+[2026-12-06 22:17:46.7998939] AActor::TimerHandle_LifeSpanExpired = 0x1A8
+[2026-12-06 22:17:46.7998981] AActor::Layers = 0x1B0
+[2026-12-06 22:17:46.7999022] AActor::ParentComponent = 0x1C0
+[2026-12-06 22:17:46.7999083] AActor::Tags = 0x1C8
+[2026-12-06 22:17:46.7999128] AActor::OnTakeAnyDamage = 0x1D8
+[2026-12-06 22:17:46.7999170] AActor::OnTakePointDamage = 0x1D9
+[2026-12-06 22:17:46.7999212] AActor::OnTakeRadialDamage = 0x1DA
+[2026-12-06 22:17:46.7999253] AActor::OnActorBeginOverlap = 0x1DB
+[2026-12-06 22:17:46.7999295] AActor::OnActorEndOverlap = 0x1DC
+[2026-12-06 22:17:46.7999336] AActor::OnBeginCursorOver = 0x1DD
+[2026-12-06 22:17:46.7999378] AActor::OnEndCursorOver = 0x1DE
+[2026-12-06 22:17:46.7999420] AActor::OnClicked = 0x1DF
+[2026-12-06 22:17:46.7999461] AActor::OnReleased = 0x1E0
+[2026-12-06 22:17:46.7999502] AActor::OnInputTouchBegin = 0x1E1
+[2026-12-06 22:17:46.7999544] AActor::OnInputTouchEnd = 0x1E2
+[2026-12-06 22:17:46.7999585] AActor::OnInputTouchEnter = 0x1E3
+[2026-12-06 22:17:46.7999627] AActor::OnInputTouchLeave = 0x1E4
+[2026-12-06 22:17:46.7999669] AActor::OnActorHit = 0x1E5
+[2026-12-06 22:17:46.7999711] AActor::OnDestroyed = 0x1E6
+[2026-12-06 22:17:46.7999752] AActor::OnEndPlay = 0x1E7
+[2026-12-06 22:17:46.7999794] AActor::ReplicatedSubObjects = 0x1E8
+[2026-12-06 22:17:46.7999838] AActor::ReplicatedComponentsInfo = 0x1F8
+[2026-12-06 22:17:46.7999880] AActor::DetachFence = 0x288
+[2026-12-06 22:17:46.7999921] AActor::UEP_TotalSize = 0x290
+[2026-12-06 22:17:46.7999963] AGameModeBase::OptionsString = 0x290
+[2026-12-06 22:17:46.8000007] AGameModeBase::ServerStatReplicator = 0x2F8
+[2026-12-06 22:17:46.8000050] AGameModeBase::GameSessionClass = 0x2A0
+[2026-12-06 22:17:46.8000090] AGameModeBase::PlayerStateClass = 0x2B8
+[2026-12-06 22:17:46.8000132] AGameModeBase::HUDClass = 0x2C0
+[2026-12-06 22:17:46.8000173] AGameModeBase::SpectatorClass = 0x2D0
+[2026-12-06 22:17:46.8000214] AGameModeBase::GameSession = 0x2E8
+[2026-12-06 22:17:46.8000256] AGameModeBase::ServerStatReplicatorClass = 0x2E0
+[2026-12-06 22:17:46.8000298] AGameModeBase::DefaultPlayerName = 0x300
+[2026-12-06 22:17:46.8000340] AGameModeBase::bUseSeamlessTravel = 0x310
+[2026-12-06 22:17:46.8000381] AGameModeBase::bStartPlayersAsSpectators = 0x310
+[2026-12-06 22:17:46.8000423] AGameModeBase::bPauseable = 0x310
+[2026-12-06 22:17:46.8000466] AGameModeBase::GameNetDriverReplicationSystem = 0x314
+[2026-12-06 22:17:46.8000507] AGameModeBase::UEP_TotalSize = 0x328
+[2026-12-06 22:17:46.8000550] AGameMode::NumBots = 0x33C
+[2026-12-06 22:17:46.8000591] AGameMode::MatchState = 0x328
+[2026-12-06 22:17:46.8000635] AGameMode::NumSpectators = 0x334
+[2026-12-06 22:17:46.8000677] AGameMode::NumPlayers = 0x338
+[2026-12-06 22:17:46.8000719] AGameMode::bDelayedStart = 0x330
+[2026-12-06 22:17:46.8000761] AGameMode::MinRespawnDelay = 0x340
+[2026-12-06 22:17:46.8000802] AGameMode::EngineMessageClass = 0x348
+[2026-12-06 22:17:46.8000846] AGameMode::NumTravellingPlayers = 0x344
+[2026-12-06 22:17:46.8000888] AGameMode::InactivePlayerArray = 0x350
+[2026-12-06 22:17:46.8000932] AGameMode::InactivePlayerStateLifeSpan = 0x360
+[2026-12-06 22:17:46.8000975] AGameMode::MaxInactivePlayers = 0x364
+[2026-12-06 22:17:46.8001017] AGameMode::bHandleDedicatedServerReplays = 0x368
+[2026-12-06 22:17:46.8001060] AGameMode::UEP_TotalSize = 0x370
+[2026-12-06 22:17:46.8001103] UEngine::NamePrivate = 0x18
+[2026-12-06 22:17:46.8001146] UEngine::ObjectFlags = 0x8
+[2026-12-06 22:17:46.8001226] UEngine::ClassPrivate = 0x10
+[2026-12-06 22:17:46.8001274] UEngine::InternalIndex_Private = 0xC
+[2026-12-06 22:17:46.8001317] UEngine::OuterPrivate = 0x20
+[2026-12-06 22:17:46.8001360] UEngine::UEP_TotalSize = 0x28
+[2026-12-06 22:17:46.8001406] UGameViewportClient::ViewportConsole = 0x40
+[2026-12-06 22:17:46.8001451] UGameViewportClient::SplitscreenInfo = 0x58
+[2026-12-06 22:17:46.8001499] UGameViewportClient::HardwareCursorCache = 0x170
+[2026-12-06 22:17:46.8001546] UGameViewportClient::DebugProperties = 0x48
+[2026-12-06 22:17:46.8001592] UGameViewportClient::ActiveSplitscreenType = 0x70
+[2026-12-06 22:17:46.8001637] UGameViewportClient::World = 0x78
+[2026-12-06 22:17:46.8001680] UGameViewportClient::ViewportOverlayWidget = 0x110
+[2026-12-06 22:17:46.8001725] UGameViewportClient::bHasAudioFocus = 0xFC
+[2026-12-06 22:17:46.8001790] UGameViewportClient::MaxSplitscreenPlayers = 0x68
+[2026-12-06 22:17:46.8001836] UGameViewportClient::bDisableWorldRendering = 0x6C
+[2026-12-06 22:17:46.8001879] UGameViewportClient::bIsPlayInEditorViewport = 0x6C
+[2026-12-06 22:17:46.8001924] UGameViewportClient::CurrentLumenVisualizationMode = 0x140
+[2026-12-06 22:17:46.8001968] UGameViewportClient::bSuppressTransitionMessage = 0x88
+[2026-12-06 22:17:46.8002011] UGameViewportClient::ViewModeIndex = 0xB0
+[2026-12-06 22:17:46.8002056] UGameViewportClient::EngineShowFlags = 0xB8
+[2026-12-06 22:17:46.8002098] UGameViewportClient::Viewport = 0xE8
+[2026-12-06 22:17:46.8002140] UGameViewportClient::MouseLockMode = 0x3AC
+[2026-12-06 22:17:46.8002184] UGameViewportClient::ViewportFrame = 0xF0
+[2026-12-06 22:17:46.8002226] UGameViewportClient::AudioDeviceHandle = 0xF8
+[2026-12-06 22:17:46.8002271] UGameViewportClient::bDisableSplitScreenOverride = 0x3A8
+[2026-12-06 22:17:46.8002315] UGameViewportClient::Window = 0x100
+[2026-12-06 22:17:46.8002358] UGameViewportClient::CurrentGroomVisualizationMode = 0x150
+[2026-12-06 22:17:46.8002403] UGameViewportClient::GameLayerManagerPtr = 0x120
+[2026-12-06 22:17:46.8002447] UGameViewportClient::UEP_TotalSize = 0x3B0
+[2026-12-06 22:17:46.8002492] UGameViewportClient::CurrentBufferVisualizationMode = 0x130
+[2026-12-06 22:17:46.8002535] UGameViewportClient::CurrentNaniteVisualizationMode = 0x138
+[2026-12-06 22:17:46.8002579] UGameViewportClient::CurrentSubstrateVisualizationMode = 0x148
+[2026-12-06 22:17:46.8002624] UGameViewportClient::CurrentVirtualShadowMapVisualizationMode = 0x158
+[2026-12-06 22:17:46.8002669] UGameViewportClient::HighResScreenshotDialog = 0x160
+[2026-12-06 22:17:46.8002713] UGameViewportClient::HardwareCursors = 0x1C0
+[2026-12-06 22:17:46.8002758] UGameViewportClient::CursorWidgets = 0x210
+[2026-12-06 22:17:46.8002802] UGameViewportClient::bUseSoftwareCursorWidgets = 0x260
+[2026-12-06 22:17:46.8002847] UGameViewportClient::StatUnitData = 0x398
+[2026-12-06 22:17:46.8002891] UGameViewportClient::StatHitchesData = 0x3A0
+[2026-12-06 22:17:46.8002935] UGameViewportClient::bIgnoreInput = 0x3A9
+[2026-12-06 22:17:46.8002980] UGameViewportClient::MouseCaptureMode = 0x3AA
+[2026-12-06 22:17:46.8003023] UGameViewportClient::bHideCursorDuringCapture = 0x3AB
+[2026-12-06 22:17:46.8003067] UGameViewportClient::bIsMouseOverClient = 0x3AD
+[2026-12-06 22:17:46.8003111] UPlayer::CurrentNetSpeed = 0x38
+[2026-12-06 22:17:46.8003155] UPlayer::UEP_TotalSize = 0x48
+[2026-12-06 22:17:46.8003199] UPlayer::ConfiguredLanSpeed = 0x40
+[2026-12-06 22:17:46.8003242] UPlayer::ConfiguredInternetSpeed = 0x3C
+[2026-12-06 22:17:46.8003285] ULocalPlayer::SlateOperations = 0x1F8
+[2026-12-06 22:17:46.8003328] ULocalPlayer::ControllerId = 0xE0
+[2026-12-06 22:17:46.8003372] ULocalPlayer::CachedUniqueNetId = 0x48
+[2026-12-06 22:17:46.8003416] ULocalPlayer::ViewportClient = 0x78
+[2026-12-06 22:17:46.8003460] ULocalPlayer::AspectRatioAxisConstraint = 0xB8
+[2026-12-06 22:17:46.8003503] ULocalPlayer::bSentSplitJoin = 0xC8
+[2026-12-06 22:17:46.8003551] ULocalPlayer::PlatformUserId = 0x100
+[2026-12-06 22:17:46.8003594] ULocalPlayer::UEP_TotalSize = 0x2B0
+[2026-12-06 22:17:46.8003636] UWorld::PerModuleDataObjects = 0x78
+[2026-12-06 22:17:46.8003679] UWorld::ExtraReferencedObjects = 0x68
+[2026-12-06 22:17:46.8003722] UWorld::bPlayersOnlyPending = 0x13D
+[2026-12-06 22:17:46.8003767] UWorld::bWorldWasLoadedThisTick = 0x13B
+[2026-12-06 22:17:46.8003812] UWorld::bShouldForceVisibleStreamingLevels = 0x13E
+[2026-12-06 22:17:46.8003856] UWorld::bSupportsMakingVisibleTransactionRequests = 0xD8
+[2026-12-06 22:17:46.8003905] UWorld::bAggressiveLOD = 0x13C
+[2026-12-06 22:17:46.8003949] UWorld::StreamingLevelsPrefix = 0xC8
+[2026-12-06 22:17:46.8003993] UWorld::bSupportsMakingInvisibleTransactionRequests = 0xDA
+[2026-12-06 22:17:46.8004038] UWorld::bPlayersOnly = 0x13D
+[2026-12-06 22:17:46.8004083] UWorld::DeltaTimeSeconds = 0x6E4
+[2026-12-06 22:17:46.8004128] UWorld::bIsRunningConstructionScript = 0x13C
+[2026-12-06 22:17:46.8004173] UWorld::bAllowDeferredPhysicsStateCreation = 0x108
+[2026-12-06 22:17:46.8004237] UWorld::LastRenderTime = 0x130
+[2026-12-06 22:17:46.8004284] UWorld::StreamingVolumeUpdateDelay = 0x67C
+[2026-12-06 22:17:46.8004328] UWorld::bIsLevelStreamingFrozen = 0x13B
+[2026-12-06 22:17:46.8004373] UWorld::bTriggerPostLoadMap = 0x13B
+[2026-12-06 22:17:46.8004416] UWorld::bInTick = 0x13B
+[2026-12-06 22:17:46.8004460] UWorld::TimeSeconds = 0x6C0
+[2026-12-06 22:17:46.8004503] UWorld::bIsBuilt = 0x13B
+[2026-12-06 22:17:46.8004548] UWorld::DeltaRealTimeSeconds = 0x6E0
+[2026-12-06 22:17:46.8004590] UWorld::bTickNewlySpawned = 0x13B
+[2026-12-06 22:17:46.8004634] UWorld::AuthorityGameMode = 0x158
+[2026-12-06 22:17:46.8004678] UWorld::bPostTickComponentUpdate = 0x13B
+[2026-12-06 22:17:46.8004722] UWorld::bShouldSimulatePhysics = 0x13C
+[2026-12-06 22:17:46.8004766] UWorld::bIsWorldInitialized = 0x13B
+[2026-12-06 22:17:46.8004811] UWorld::bDoDelayedUpdateCullDistanceVolumes = 0x13C
+[2026-12-06 22:17:46.8004858] UWorld::bRequestedBlockOnAsyncLoading = 0x13C
+[2026-12-06 22:17:46.8004902] UWorld::bDropDetail = 0x13C
+[2026-12-06 22:17:46.8004945] UWorld::PlayerNum = 0x678
+[2026-12-06 22:17:46.8004988] UWorld::bIsDefaultLevel = 0x13C
+[2026-12-06 22:17:46.8005033] UWorld::bIsBeingCleanedUp = 0x140
+[2026-12-06 22:17:46.8005078] UWorld::bActorsInitialized = 0x13C
+[2026-12-06 22:17:46.8005123] UWorld::bBegunPlay = 0x13D
+[2026-12-06 22:17:46.8005166] UWorld::bIsCameraMoveableWhenPaused = 0x13E
+[2026-12-06 22:17:46.8005210] UWorld::bMatchStarted = 0x13D
+[2026-12-06 22:17:46.8005256] UWorld::bStartup = 0x13D
+[2026-12-06 22:17:46.8005300] UWorld::bAreConstraintsDirty = 0x13E
+[2026-12-06 22:17:46.8005344] UWorld::bIsTearingDown = 0x13D
+[2026-12-06 22:17:46.8005387] UWorld::bKismetScriptError = 0x13D
+[2026-12-06 22:17:46.8005431] UWorld::bDebugPauseExecution = 0x13D
+[2026-12-06 22:17:46.8005475] UWorld::ActiveLevelCollectionIndex = 0x198
+[2026-12-06 22:17:46.8005519] UWorld::bAllowAudioPlayback = 0x13E
+[2026-12-06 22:17:46.8005562] UWorld::bRequiresHitProxies = 0x13E
+[2026-12-06 22:17:46.8005605] UWorld::bShouldTick = 0x13E
+[2026-12-06 22:17:46.8005647] UWorld::bStreamingDataDirty = 0x13E
+[2026-12-06 22:17:46.8005691] UWorld::bShouldForceUnloadStreamingLevels = 0x13E
+[2026-12-06 22:17:46.8005734] UWorld::NextURL = 0x740
+[2026-12-06 22:17:46.8005776] UWorld::RealTimeSeconds = 0x6D0
+[2026-12-06 22:17:46.8005823] UWorld::bMaterialParameterCollectionInstanceNeedsDeferredUpdate = 0x13F
+[2026-12-06 22:17:46.8005867] UWorld::NextSwitchCountdown = 0x720
+[2026-12-06 22:17:46.8005909] UWorld::bHasEverBeenInitialized = 0x13F
+[2026-12-06 22:17:46.8005952] UWorld::PreparingLevelNames = 0x750
+[2026-12-06 22:17:46.8005995] UWorld::IsInBlockTillLevelStreamingCompleted = 0x144
+[2026-12-06 22:17:46.8006040] UWorld::BlockTillLevelStreamingCompletedEpoch = 0x148
+[2026-12-06 22:17:46.8006084] UWorld::BuildStreamingDataTimer = 0x4A8
+[2026-12-06 22:17:46.8006128] UWorld::URL = 0x5A0
+[2026-12-06 22:17:46.8006172] UWorld::LastTimeUnbuiltLightingWasEncountered = 0x6B8
+[2026-12-06 22:17:46.8006214] UWorld::UnpausedTimeSeconds = 0x6C8
+[2026-12-06 22:17:46.8006258] UWorld::CommittedPersistentLevelName = 0x760
+[2026-12-06 22:17:46.8006302] UWorld::AudioTimeSeconds = 0x6D8
+[2026-12-06 22:17:46.8006344] UWorld::PauseDelay = 0x6E8
+[2026-12-06 22:17:46.8006385] UWorld::NumStreamingLevelsBeingLoaded = 0x73A
+[2026-12-06 22:17:46.8006429] UWorld::bMarkedObjectsPendingKill = 0x768
+[2026-12-06 22:17:46.8006473] UWorld::CleanupWorldTag = 0x76C
+[2026-12-06 22:17:46.8006516] UWorld::UEP_TotalSize = 0x8F8
+[2026-12-06 22:17:46.8006561] UDataTable::RowStruct = 0x28
+[2026-12-06 22:17:46.8006604] UDataTable::RowMap = 0x30
+[2026-12-06 22:17:46.8006646] UDataTable::bStripFromClientBuilds = 0x80
+[2026-12-06 22:17:46.8006690] UDataTable::bIgnoreExtraFields = 0x80
+[2026-12-06 22:17:46.8006735] UDataTable::bIgnoreMissingFields = 0x80
+[2026-12-06 22:17:46.8006779] UDataTable::UEP_TotalSize = 0xB0
+[2026-12-06 22:17:46.8006821] UDataTable::ImportKeyField = 0x88
+[2026-12-06 22:17:46.8006864] FUObjectItem::Object = 0x0
+[2026-12-06 22:17:46.8006907] FUObjectItem::Flags = 0x8
+[2026-12-06 22:17:46.8006969] FUObjectItem::ClusterRootIndex = 0xC
+[2026-12-06 22:17:46.8007015] FUObjectItem::SerialNumber = 0x10
+[2026-12-06 22:17:46.8007060] FUObjectItem::UEP_TotalSize = 0x18
+[2026-12-06 22:17:46.8007105] FUObjectArray::ObjFirstGCIndex = 0x0
+[2026-12-06 22:17:46.8007150] FUObjectArray::ObjLastNonGCIndex = 0x4
+[2026-12-06 22:17:46.8007194] FUObjectArray::MaxObjectsNotConsideredByGC = 0x8
+[2026-12-06 22:17:46.8007238] FUObjectArray::ObjObjects = 0x10
+[2026-12-06 22:17:46.8007281] FUObjectArray::UObjectCreateListeners = 0x68
+[2026-12-06 22:17:46.8007326] FUObjectArray::OpenForDisregardForGC = 0xC
+[2026-12-06 22:17:46.8007368] FUObjectArray::UObjectDeleteListeners = 0x78
+[2026-12-06 22:17:46.8007412] FUObjectArray::ObjAvailableList = 0x58
+[2026-12-06 22:17:46.8007456] FUObjectArray::PrimarySerialNumber = 0xB0
+[2026-12-06 22:17:46.8007499] FUObjectArray::bShouldRecycleObjectIndices = 0xB4
+[2026-12-06 22:17:46.8007544] FUObjectArray::UEP_TotalSize = 0xB8
+[2026-12-06 22:17:46.8007590] TUObjectArray::NumChunks = 0x1C
+[2026-12-06 22:17:46.8007634] TUObjectArray::Objects = 0x0
+[2026-12-06 22:17:46.8007681] TUObjectArray::UEP_TotalSize = 0x20
+[2026-12-06 22:17:46.8007726] TUObjectArray::PreAllocatedObjects = 0x8
+[2026-12-06 22:17:46.8007769] TUObjectArray::MaxElements = 0x10
+[2026-12-06 22:17:46.8007813] TUObjectArray::NumElements = 0x14
+[2026-12-06 22:17:46.8007858] TUObjectArray::MaxChunks = 0x18
+[2026-12-06 22:17:46.8007904] 
+##### MEMBER OFFSETS END (Coalesced) #####
+
+[2026-12-06 22:17:46.8007998] [UE4SS.EngineTick.HashTableSelfTest] Added posthook with Id '0X20000000000002'!
+[2026-12-06 22:17:46.8008058] Unreal Engine modules (non-modular):
+[2026-12-06 22:17:46.8008545] MainExe @ 0x140000000 size=0x9f0d000
+[2026-12-06 22:17:46.8008824] m_shared_functions: 0x263350
+[2026-12-06 22:17:46.8012645] Input source set to: Win32Async
+[2026-12-06 22:17:46.8056543] [UE4SS.LoadMap.LuaModImpl] Added prehook with Id '0X2040000000000001'!
+[2026-12-06 22:17:46.8056714] [UE4SS.LoadMap.LuaModImpl] Added posthook with Id '0X40000000000002'!
+[2026-12-06 22:17:46.8075208] [UE4SS.InitGameState.LuaModImpl] Added prehook with Id '0X2010000000000001'!
+[2026-12-06 22:17:46.8075353] [UE4SS.InitGameState.LuaModImpl] Added posthook with Id '0X10000000000002'!
+[2026-12-06 22:17:46.8091366] [UE4SS.BeginPlay.LuaModImpl] Added prehook with Id '0X2008000000000001'!
+[2026-12-06 22:17:46.8091498] [UE4SS.BeginPlay.LuaModImpl] Added posthook with Id '0X8000000000002'!
+[2026-12-06 22:17:46.8106541] [UE4SS.EndPlay.LuaModImpl] Added prehook with Id '0X2004000000000001'!
+[2026-12-06 22:17:46.8106600] [UE4SS.EndPlay.LuaModImpl] Added posthook with Id '0X4000000000002'!
+[2026-12-06 22:17:46.8106653] [UnknownMod.StaticConstructObject.PostHook] Added posthook with Id '0X1000000000000002'!
+[2026-12-06 22:17:46.8344832] [UnknownMod.ULocalPlayerExec.PreHook] Added prehook with Id '0X2000400000000001'!
+[2026-12-06 22:17:46.8345072] [UnknownMod.ULocalPlayerExec.PostHook] Added posthook with Id '0X400000000002'!
+[2026-12-06 22:17:46.8359542] [UnknownMod.CallFunctionByNameWithArguments.PreHook] Added prehook with Id '0X2000800000000001'!
+[2026-12-06 22:17:46.8359705] [UnknownMod.CallFunctionByNameWithArguments.PostHook] Added posthook with Id '0X800000000002'!
+[2026-12-06 22:17:46.8361336] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000001'!
+[2026-12-06 22:17:46.8361424] [UnknownMod.ProcessConsoleExec.PreHook] Added prehook with Id '0X2400000000000002'!
+[2026-12-06 22:17:46.8361473] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000003'!
+[2026-12-06 22:17:46.8361517] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000004'!
+[2026-12-06 22:17:46.8361563] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000005'!
+[2026-12-06 22:17:46.8361600] Enabling custom events
+[2026-12-06 22:17:46.8379064] [UE4SS.ProcessLocalScriptFunction.LuaModImplScriptHook] Added posthook with Id '0X80000000000001'!
+[2026-12-06 22:17:46.8379756] Starting mods (from mods.txt (S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
+[2026-12-06 22:17:46.8381334] Mod 'CheatManagerEnablerMod' disabled in mods.txt.
+[2026-12-06 22:17:46.8381418] Mod 'ConsoleCommandsMod' disabled in mods.txt.
+[2026-12-06 22:17:46.8381465] Mod 'ConsoleEnablerMod' disabled in mods.txt.
+[2026-12-06 22:17:46.8381509] Mod 'SplitScreenMod' disabled in mods.txt.
+[2026-12-06 22:17:46.8381550] Mod 'LineTraceMod' disabled in mods.txt.
+[2026-12-06 22:17:46.8381595] Mod 'BPML_GenericFunctions' disabled in mods.txt.
+[2026-12-06 22:17:46.8381635] Mod 'BPModLoaderMod' disabled in mods.txt.
+[2026-12-06 22:17:46.8381680] Starting Lua mod 'BFARecon'
+[2026-12-06 22:17:46.8384236] [Lua] Exposing size of 'class RC::Unreal::FObjectProperty' as 0x8
+[2026-12-06 22:17:46.8384613] [Lua] Failed to expose size of 'class RC::Unreal::FObjectPtrProperty', internal value invalid, manually set this value in your Lua mod if you intend to use it.
+[2026-12-06 22:17:46.8384724] [Lua] Exposing size of 'class RC::Unreal::FInt8Property' as 0x1
+[2026-12-06 22:17:46.8384792] [Lua] Exposing size of 'class RC::Unreal::FInt16Property' as 0x2
+[2026-12-06 22:17:46.8384857] [Lua] Exposing size of 'class RC::Unreal::FIntProperty' as 0x4
+[2026-12-06 22:17:46.8384922] [Lua] Exposing size of 'class RC::Unreal::FInt64Property' as 0x8
+[2026-12-06 22:17:46.8384986] [Lua] Exposing size of 'class RC::Unreal::FByteProperty' as 0x1
+[2026-12-06 22:17:46.8385055] [Lua] Exposing size of 'class RC::Unreal::FUInt16Property' as 0x2
+[2026-12-06 22:17:46.8385117] [Lua] Exposing size of 'class RC::Unreal::FUInt32Property' as 0x4
+[2026-12-06 22:17:46.8385185] [Lua] Exposing size of 'class RC::Unreal::FUInt64Property' as 0x8
+[2026-12-06 22:17:46.8385246] [Lua] Exposing size of 'class RC::Unreal::FNameProperty' as 0x8
+[2026-12-06 22:17:46.8385308] [Lua] Exposing size of 'class RC::Unreal::FFloatProperty' as 0x4
+[2026-12-06 22:17:46.8385371] [Lua] Exposing size of 'class RC::Unreal::FBoolProperty' as 0x1
+[2026-12-06 22:17:46.8385436] [Lua] Exposing size of 'class RC::Unreal::FArrayProperty' as 0x10
+[2026-12-06 22:17:46.8385498] [Lua] Exposing size of 'class RC::Unreal::FSetProperty' as 0x50
+[2026-12-06 22:17:46.8385555] [Lua] Exposing size of 'class RC::Unreal::FMapProperty' as 0x50
+[2026-12-06 22:17:46.8385615] [Lua] Exposing size of 'class RC::Unreal::FStructProperty' as 0x38
+[2026-12-06 22:17:46.8385684] [Lua] Exposing size of 'class RC::Unreal::FClassProperty' as 0x8
+[2026-12-06 22:17:46.8385770] [Lua] Exposing size of 'class RC::Unreal::FWeakObjectProperty' as 0x8
+[2026-12-06 22:17:46.8385827] [Lua] Exposing size of 'class RC::Unreal::FEnumProperty' as 0x1
+[2026-12-06 22:17:46.8385880] [Lua] Exposing size of 'class RC::Unreal::FTextProperty' as 0x10
+[2026-12-06 22:17:46.8385940] [Lua] Exposing size of 'class RC::Unreal::FStrProperty' as 0x10
+[2026-12-06 22:17:46.8390732] [NotifyOnNewObject] Registered notification for /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C
+[2026-12-06 22:17:46.8390895] [NotifyOnNewObject] Registered notification for /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C
+[2026-12-06 22:17:46.8397848] [RegisterHook] Registered native hook (1, 2) for Function /Script/Engine.AudioComponent:Play
+[2026-12-06 22:17:46.8398012] [Lua] [BFARecon] loaded
+[2026-12-06 22:17:46.8398109] Starting Lua mod 'Keybinds'
+[2026-12-06 22:17:46.8403456] Starting mods (from enabled.txt (S:\steamapps\common\Expedition 33\Sandfall\Binaries\Win64\ue4ss\Mods), no defined load order)...
+[2026-12-06 22:17:46.8407126] Event loop start
+[2026-12-06 22:17:48.0074855] Unhooking FName constructor
+[2026-12-06 22:17:48.0107965] [HashTables] Detected pointer hash: Murmur32
+[2026-12-06 22:17:48.0147175] [HashTables] Get at 0x1413c9290, tables at 0x149361c28, package maps present
+[2026-12-06 22:17:48.0147322] [HashTables] UClass instances: hash 5395 in 0.067 ms, array 5395 in 3.834 ms
+[2026-12-06 22:17:48.0147354] [HashTables] AActor instances including derived: hash 466 in 0.067 ms, array 466 in 3.834 ms
+[2026-12-06 22:17:48.0147455] [HashTables] Objects with outer /Script/CoreUObject: hash 270 in 0.067 ms, array 270 in 3.834 ms
+[2026-12-06 22:17:48.0147485] [HashTables] Package /Script/CoreUObject: hash 0x1ecc0000 in 0.067 ms, array 0x1ecc0000 in 3.834 ms
+[2026-12-06 22:17:48.0147514] [HashTables] Class /Script/CoreUObject.Object: hash 0x30b0e00 in 0.067 ms, array 0x30b0e00 in 3.834 ms
+[2026-12-06 22:17:48.0147537] [HashTables] Self test passed (6435 classes with instances)
+[2026-12-06 22:17:48.0154615] [HashTables] Searcher pools and GUObjectArray listeners retired
+[2026-12-06 22:17:49.7992385] [FCallbackGarbageCollector] Freed invalid callbacks!
+[2026-12-06 22:17:52.8021659] [FCallbackGarbageCollector] Freed invalid callbacks!
+[2026-12-06 22:18:17.3427570] [RegisterHook] Registered script hook (3, 3) for Function /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C:UpdateSpeakerTalkingAnimation
+[2026-12-06 22:18:17.3427984] [Lua] [BFARecon] hook BP_DialogueSystemComponent_C:UpdateSpeakerTalkingAnimation ok
+[2026-12-06 22:18:17.3428084] [RegisterHook] Registered script hook (4, 4) for Function /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C:SetCurrentSpeakStopTalking
+[2026-12-06 22:18:17.3428227] [Lua] [BFARecon] hook BP_DialogueSystemComponent_C:SetCurrentSpeakStopTalking ok
+[2026-12-06 22:18:17.3477599] [Lua] [BFARecon] hook BP_DialogueSystemComponent_C:UpdateEnvelopeVolume FAILED Tried to register a hook with Lua function 'RegisterHook' but no UFunction with the specified name was found.
+Function Name: /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C:UpdateEnvelopeVolume
+stack traceback:
+	[C]: in function 'RegisterHook'
+	[C]: in function 'pcall'
+	...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:29: in upvalue 'hookAll'
+	...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:64: in function <...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:62>
+[2026-12-06 22:18:17.3521701] [Lua] [BFARecon] hook BP_DialogueSystemComponent_C:TickUpdateEnvelopeVolumeOfComponent FAILED Tried to register a hook with Lua function 'RegisterHook' but no UFunction with the specified name was found.
+Function Name: /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C:TickUpdateEnvelopeVolumeOfComponent
+stack traceback:
+	[C]: in function 'RegisterHook'
+	[C]: in function 'pcall'
+	...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:29: in upvalue 'hookAll'
+	...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:64: in function <...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:62>
+[2026-12-06 22:18:17.3557293] [Lua] [BFARecon] hook BP_DialogueSystemComponent_C:SetFacialExpression FAILED Tried to register a hook with Lua function 'RegisterHook' but no UFunction with the specified name was found.
+Function Name: /Game/Gameplay/DialogueSystem/BP_DialogueSystemComponent.BP_DialogueSystemComponent_C:SetFacialExpression
+stack traceback:
+	[C]: in function 'RegisterHook'
+	[C]: in function 'pcall'
+	...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:29: in upvalue 'hookAll'
+	...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:64: in function <...fall\Binaries\Win64\ue4ss\Mods\BFARecon\Scripts\main.lua:62>
+[2026-12-06 22:18:17.3638046] [RegisterHook] Registered script hook (5, 5) for Function /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C:SetIsTalking
+[2026-12-06 22:18:17.3638362] [Lua] [BFARecon] hook BP_NPCAnimationComponent_C:SetIsTalking ok
+[2026-12-06 22:18:17.3638460] [RegisterHook] Registered script hook (6, 6) for Function /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C:SetFacialExpression
+[2026-12-06 22:18:17.3638608] [Lua] [BFARecon] hook BP_NPCAnimationComponent_C:SetFacialExpression ok
+[2026-12-06 22:18:17.3638691] [RegisterHook] Registered script hook (7, 7) for Function /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C:UpdateEnvelopeVolume
+[2026-12-06 22:18:17.3638893] [Lua] [BFARecon] hook BP_NPCAnimationComponent_C:UpdateEnvelopeVolume ok
+[2026-12-06 22:18:17.3638961] [RegisterHook] Registered script hook (8, 8) for Function /Game/Characters/NPCs/Animations/BP_NPCAnimationComponent.BP_NPCAnimationComponent_C:UpdateCustomIdleAndSendToABP
+[2026-12-06 22:18:17.3639100] [Lua] [BFARecon] hook BP_NPCAnimationComponent_C:UpdateCustomIdleAndSendToABP ok
+[2026-12-06 22:18:24.3094946] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_17_Estelle.VO_DS_1_1_Estelle_17_Estelle on BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186
+[2026-12-06 22:18:24.3095530] [Lua] [BFARecon] speaker BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 (VO play)
+[2026-12-06 22:18:24.3138610] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:24.3139308] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[true]
+[2026-12-06 22:18:24.3140252] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:24.3141300] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0, 0.2, 0]
+[2026-12-06 22:18:24.3171302] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0.0]
+[2026-12-06 22:18:25.3267634] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[7.9582358011976e-05]
+[2026-12-06 22:18:25.3300702] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:25.3301644] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_18_Sophie.VO_DS_1_1_Estelle_18_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:18:25.3301772] [Lua] [BFARecon] speaker BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 (VO play)
+[2026-12-06 22:18:25.3303092] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:25.3303380] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:18:25.3303739] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:25.3304155] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:18:25.3645430] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[3.3831489417935e-05]
+[2026-12-06 22:18:26.4884985] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.13314977288246]
+[2026-12-06 22:18:26.7858371] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:27.0374738] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:18:27.0378981] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:27.0380034] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_19_Estelle.VO_DS_1_1_Estelle_19_Estelle on BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186
+[2026-12-06 22:18:27.0380903] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:27.0381393] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[true]
+[2026-12-06 22:18:27.0381769] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:27.0382325] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0, 0.2, 0]
+[2026-12-06 22:18:27.0690853] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0.001786439679563]
+[2026-12-06 22:18:28.0786424] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0.015322931110859]
+[2026-12-06 22:18:28.1780837] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:28.6102746] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0, 0.2, 0]
+[2026-12-06 22:18:28.6103634] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:28.6104069] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0, 0.75, 0]
+[2026-12-06 22:18:28.6104487] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:28.6104869] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.75, 0]
+[2026-12-06 22:18:28.6111083] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:28.6112568] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:29.4318833] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:29.4320059] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_17_Estelle.VO_DS_1_1_Estelle_17_Estelle on BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186
+[2026-12-06 22:18:29.4361988] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:29.4362517] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[true]
+[2026-12-06 22:18:29.4362913] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:29.4363616] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0, 0.2, 0]
+[2026-12-06 22:18:29.4384442] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0.00025285128504038]
+[2026-12-06 22:18:30.1816232] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:30.1817102] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_18_Sophie.VO_DS_1_1_Estelle_18_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:18:30.1817611] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:30.1817823] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:18:30.1818015] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:30.1818402] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:18:30.2208862] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.0042428630404174]
+[2026-12-06 22:18:30.9157757] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:18:30.9160034] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:30.9160607] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Estelle_19_Estelle.VO_DS_1_1_Estelle_19_Estelle on BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186
+[2026-12-06 22:18:30.9161092] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:30.9161488] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[true]
+[2026-12-06 22:18:30.9161701] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:30.9162008] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0, 0.2, 0]
+[2026-12-06 22:18:30.9544303] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0.23080453276634]
+[2026-12-06 22:18:31.5936084] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0, 0.2, 0]
+[2026-12-06 22:18:31.5936889] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:31.5937370] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0, 0.75, 0]
+[2026-12-06 22:18:31.5937728] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:31.5938084] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.75, 0]
+[2026-12-06 22:18:31.5945486] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:31.5947014] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:31.6285504] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[0.1443792283535]
+[2026-12-06 22:18:32.0625621] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:37.2893736] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Veronica_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8NM467D6HT0B2PCM36Y3G250J.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Thomas_C_UAID_581122C6E7A5CD0902_1403758186 args=[false]
+[2026-12-06 22:18:37.2895021] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_27_Cyril.VO_DS_1_1_Cyril_27_Cyril on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:18:37.2895238] [Lua] [BFARecon] speaker BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 (VO play)
+[2026-12-06 22:18:37.2896730] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:37.2897378] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[true]
+[2026-12-06 22:18:37.2897769] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:37.2898355] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:18:37.2926392] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.1443792283535]
+[2026-12-06 22:18:38.4417990] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[5.8511119277682e-05]
+[2026-12-06 22:18:38.9465193] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:38.9466137] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_28_Sophie.VO_DS_1_1_Cyril_28_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:18:38.9466686] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:38.9466940] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:18:38.9467179] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:38.9467589] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:18:38.9862570] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.112050101161]
+[2026-12-06 22:18:41.2161745] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[2.9805994478105e-11]
+[2026-12-06 22:18:41.4076960] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:49.9097395] Cleaning up old SDK files...
+[2026-12-06 22:18:49.9098351] Generating SDK...
+[2026-12-06 22:18:50.0205243] File name collision, renamed to 'ObjectScale_DUPL_1'
+[2026-12-06 22:18:50.0210638] File name collision, renamed to 'Black_DUPL_1'
+[2026-12-06 22:18:50.0216504] File name collision, renamed to 'DefaultSpriteMaterial_DUPL_1'
+[2026-12-06 22:18:50.0222638] File name collision, renamed to 'WhiteSquareTexture_DUPL_1'
+[2026-12-06 22:18:50.0233671] File name collision, renamed to 'T_Direction_DUPL_1'
+[2026-12-06 22:18:50.0248244] File name collision, renamed to 'MPC_SunDirection_DUPL_1'
+[2026-12-06 22:18:50.0265375] File name collision, renamed to 'FlipBook_DUPL_1'
+[2026-12-06 22:18:50.0272978] File name collision, renamed to 'T_Random_54_DUPL_1'
+[2026-12-06 22:18:50.0274749] File name collision, renamed to 'Luos_EasyRotate_DUPL_1'
+[2026-12-06 22:18:50.0282130] File name collision, renamed to 'Luos_EasyRotate_DUPL_2'
+[2026-12-06 22:18:50.0282868] File name collision, renamed to 'NormalMovement_DUPL_1'
+[2026-12-06 22:18:50.0283948] File name collision, renamed to 'Sphere_DUPL_1'
+[2026-12-06 22:18:50.0315464] File name collision, renamed to 'T_IceVeins_DUPL_1'
+[2026-12-06 22:18:50.0317144] File name collision, renamed to 'ResponsiveRotation_DUPL_1'
+[2026-12-06 22:18:50.0322822] File name collision, renamed to 'T_Random_23_DUPL_1'
+[2026-12-06 22:18:50.0332496] File name collision, renamed to 'T_IceVeins_DUPL_2'
+[2026-12-06 22:18:50.0332848] File name collision, renamed to 'StrideBlend_N_Run_DUPL_1'
+[2026-12-06 22:18:50.0339497] File name collision, renamed to 'T_Random_49_DUPL_1'
+[2026-12-06 22:18:50.0343206] File name collision, renamed to 'M_DirectionGrass_DUPL_1'
+[2026-12-06 22:18:50.0344053] File name collision, renamed to 'ScreenAlignedPixelToPixelUVs_DUPL_1'
+[2026-12-06 22:18:50.0371581] File name collision, renamed to 'M_Circle_DUPL_1'
+[2026-12-06 22:18:50.0372261] File name collision, renamed to 'T_Random_59_DUPL_1'
+[2026-12-06 22:18:50.0375063] File name collision, renamed to 'Mannequin_DUPL_1'
+[2026-12-06 22:18:50.0381061] File name collision, renamed to 'SoundClass_Vo_DUPL_1'
+[2026-12-06 22:18:50.0385471] File name collision, renamed to 'UI_Battle_Select_Enemy_01_DUPL_1'
+[2026-12-06 22:18:50.0385534] File name collision, renamed to 'UI_Battle_Select_Enemy_03_DUPL_1'
+[2026-12-06 22:18:50.0385608] File name collision, renamed to 'AMB_SP_Generic_LevelExit_Portal_DUPL_1'
+[2026-12-06 22:18:50.0385762] File name collision, renamed to 'SFX_CHAR_Common_Rope_Deploy_LP_DUPL_1'
+[2026-12-06 22:18:50.0388617] File name collision, renamed to 'SFX_GPE_SeaCliff_ArmRingLight_Idle_DUPL_1'
+[2026-12-06 22:18:50.0388695] File name collision, renamed to 'SFX_GPE_SeaCliff_ArmRingLight_Explosion_DUPL_1'
+[2026-12-06 22:18:50.0389233] File name collision, renamed to 'SFX_ENM_Generic_Gradient_DUPL_1'
+[2026-12-06 22:18:50.0389879] File name collision, renamed to 'SFX_GPE_ExpeditionJournal_Open_DUPL_1'
+[2026-12-06 22:18:50.0389949] File name collision, renamed to 'SFX_GPE_ExpeditionJournal_Open_LP_DUPL_1'
+[2026-12-06 22:18:50.0390171] File name collision, renamed to 'UI_Battle_FreeAim_Start_DUPL_1'
+[2026-12-06 22:18:50.0390216] File name collision, renamed to 'UI_Battle_FreeAim_Stop_DUPL_1'
+[2026-12-06 22:18:50.0391055] File name collision, renamed to 'SFX_CHAR_Groupe_Skill_Counter_CAC_DUPL_1'
+[2026-12-06 22:18:50.0393798] File name collision, renamed to 'UI_Battle_Item_Target_Ally_Stop_DUPL_1'
+[2026-12-06 22:18:50.0393859] File name collision, renamed to 'UI_Battle_QTE_Success_Regular_DUPL_1'
+[2026-12-06 22:18:50.0393903] File name collision, renamed to 'UI_Battle_QTE_Success_Perfect_DUPL_1'
+[2026-12-06 22:18:50.0394190] File name collision, renamed to 'UI_Battle_Turn_Start_Enemy_DUPL_1'
+[2026-12-06 22:18:50.0394458] File name collision, renamed to 'UI_Battle_QTE_Miss_DUPL_1'
+[2026-12-06 22:18:50.0394551] File name collision, renamed to 'UI_Battle_Item_Target_Ally_Start_DUPL_1'
+[2026-12-06 22:18:50.0394618] File name collision, renamed to 'UI_Battle_Turn_Start_Ally_DUPL_1'
+[2026-12-06 22:18:50.0395097] File name collision, renamed to 'UI_Battle_Turn_Pass_DUPL_1'
+[2026-12-06 22:18:50.0395165] File name collision, renamed to 'UI_Battle_Item_Menu_Open_DUPL_1'
+[2026-12-06 22:18:50.0395236] File name collision, renamed to 'UI_Battle_Target_Enemy_Stop_DUPL_1'
+[2026-12-06 22:18:50.0395838] File name collision, renamed to 'UI_Battle_QTE_Start_DUPL_1'
+[2026-12-06 22:18:50.0397564] File name collision, renamed to 'SFX_UI_Cinematic_Pause_DUPL_1'
+[2026-12-06 22:18:50.0397829] File name collision, renamed to 'SFX_UI_MainMenu_PressToContinue_DUPL_1'
+[2026-12-06 22:18:50.0397896] File name collision, renamed to 'SFX_UI_Environment_Notification_Big_DUPL_1'
+[2026-12-06 22:18:50.0398658] File name collision, renamed to 'UI_Battle_SendReserveTeam_Accept_DUPL_1'
+[2026-12-06 22:18:50.0398770] File name collision, renamed to 'SFX_UI_MainMenu_NewGame_DUPL_1'
+[2026-12-06 22:18:50.0399180] File name collision, renamed to 'SFX_UI_MainMenu_LoadGame_DUPL_1'
+[2026-12-06 22:18:50.0399608] File name collision, renamed to 'UI_Battle_SendReserveTeam_Refuse_DUPL_1'
+[2026-12-06 22:18:50.0399763] File name collision, renamed to 'SFX_UI_MainMenu_QuitGame_DUPL_1'
+[2026-12-06 22:18:50.0400381] File name collision, renamed to 'UI_Battle_SendReserveTeam_Appear_DUPL_1'
+[2026-12-06 22:18:50.0400876] File name collision, renamed to 'SFX_UI_Cinematic_Skip_DUPL_1'
+[2026-12-06 22:18:50.0401876] File name collision, renamed to 'UI_Battle_State_Encounter_DUPL_1'
+[2026-12-06 22:18:50.0402240] File name collision, renamed to 'SFX_FB_Effect_Shield_Activate_DUPL_1'
+[2026-12-06 22:18:50.0402342] File name collision, renamed to 'SFX_FB_Effect_Shield_Deactivate_DUPL_1'
+[2026-12-06 22:18:50.0402615] File name collision, renamed to 'SFX_FB_Effect_Stun_Feedback_DUPL_1'
+[2026-12-06 22:18:50.0402734] File name collision, renamed to 'SFX_FB_Effect_Stun_Activate_DUPL_1'
+[2026-12-06 22:18:50.0456633] File name collision, renamed to 'T_Random_53_DUPL_1'
+[2026-12-06 22:18:50.0473193] File name collision, renamed to 'Lu_RadialGradient_DUPL_1'
+[2026-12-06 22:18:50.0473887] File name collision, renamed to 'DroidSansMono_DUPL_1'
+[2026-12-06 22:18:50.0474283] File name collision, renamed to 'UI_Battle_NoAP_DUPL_1'
+[2026-12-06 22:18:50.0474334] File name collision, renamed to 'UI_Battle_Select_Enemy_02_DUPL_1'
+[2026-12-06 22:18:50.0474680] File name collision, renamed to 'SluggishMovement_DUPL_1'
+[2026-12-06 22:18:50.0475561] File name collision, renamed to 'SFX_GPE_ExpeditionJournal_Close_DUPL_1'
+[2026-12-06 22:18:50.0476282] File name collision, renamed to 'Lu_RadialGradient_DUPL_2'
+[2026-12-06 22:18:50.0476747] File name collision, renamed to 'SluggishRotation_DUPL_1'
+[2026-12-06 22:18:50.0477577] File name collision, renamed to 'SFX_CHAR_Common_Torch_LP_DUPL_1'
+[2026-12-06 22:18:50.0477713] File name collision, renamed to 'UI_Battle_Start_DUPL_1'
+[2026-12-06 22:18:50.0477782] File name collision, renamed to 'UI_Battle_Target_Enemy_Start_DUPL_1'
+[2026-12-06 22:18:50.0478199] File name collision, renamed to 'T_Noise_DUPL_1'
+[2026-12-06 22:18:50.0479930] File name collision, renamed to 'SFX_GPE_SeaCliff_ArmRingLight_Minuteur_DUPL_1'
+[2026-12-06 22:18:50.0480227] File name collision, renamed to 'ResponsiveMovement_DUPL_1'
+[2026-12-06 22:18:50.0480987] File name collision, renamed to 'NormalRotation_DUPL_1'
+[2026-12-06 22:18:50.0540878] Could not generate function 'Function /Game/jRPGTemplate/Blueprints/Basics/FL_jRPG_CustomFunctionLibrary.FL_jRPG_CustomFunctionLibrary_C:CompareItemQuality' because: EnumProperty ComparisonMethod does not have a valid Enum value
+[2026-12-06 22:18:50.0577536] Could not generate function 'Function /Game/Gameplay/GenericFunctionLibrary.GenericFunctionLibrary_C:CompareIntegers' because: EnumProperty Comparison does not have a valid Enum value
+[2026-12-06 22:18:50.0578910] Could not generate function 'Function /Game/Gameplay/GenericFunctionLibrary.GenericFunctionLibrary_C:CompareFloats' because: EnumProperty Comparison does not have a valid Enum value
+[2026-12-06 22:18:50.1026797] File name collision, renamed to 'T_34dissolve_DUPL_1'
+[2026-12-06 22:18:50.1038115] File name collision, renamed to 'AMB_PAD_Lumiere_Dock_DUPL_1'
+[2026-12-06 22:18:50.1063824] File name collision, renamed to 'SFX_CHAR_CharacterSwitch_DUPL_1'
+[2026-12-06 22:18:50.1124448] File name collision, renamed to 'SFX_FB_Effect_Powerfull_Activate_DUPL_1'
+[2026-12-06 22:18:50.1141687] File name collision, renamed to 'DitherTemporalAA_DUPL_1'
+[2026-12-06 22:18:50.1141957] File name collision, renamed to 'Good64x64TilingNoiseHighFreq_DUPL_1'
+[2026-12-06 22:18:50.1142675] File name collision, renamed to 'T_Iris_A_M_DUPL_1'
+[2026-12-06 22:18:50.1142905] File name collision, renamed to 'ScreenAlignedPixelToPixelUVs_DUPL_2'
+[2026-12-06 22:18:50.1145583] File name collision, renamed to 'T_Iris_A_H_DUPL_1'
+[2026-12-06 22:18:50.1145631] File name collision, renamed to 'T_Iris_A_H_DUPL_2'
+[2026-12-06 22:18:50.1146214] File name collision, renamed to 'FaceCavity_MAIN_DUPL_1'
+[2026-12-06 22:18:50.1146600] File name collision, renamed to 'FaceRoughness_Scalp_DUPL_1'
+[2026-12-06 22:18:50.1146686] File name collision, renamed to 'M_EyeLash_HigherLODs_Inst_DUPL_1'
+[2026-12-06 22:18:50.1146732] File name collision, renamed to 'M_EyelashLowerLODs_Inst_DUPL_1'
+[2026-12-06 22:18:50.1146776] File name collision, renamed to 'FaceFoundationBlusherMask_DUPL_1'
+[2026-12-06 22:18:50.1146840] File name collision, renamed to 'M_EyelashLowerLODs_Inst_DUPL_2'
+[2026-12-06 22:18:50.1146885] File name collision, renamed to 'T_Iris_A_M_DUPL_2'
+[2026-12-06 22:18:50.1146952] File name collision, renamed to 'M_EyeLash_HigherLODs_Inst_DUPL_2'
+[2026-12-06 22:18:50.1147494] File name collision, renamed to 'FaceEyeLipstickMask_DUPL_1'
+[2026-12-06 22:18:50.1147559] File name collision, renamed to 'MI_EyeRefractive_Inst_L_DUPL_1'
+[2026-12-06 22:18:50.1147603] File name collision, renamed to 'MI_EyeRefractive_Inst_R_DUPL_1'
+[2026-12-06 22:18:50.1147707] File name collision, renamed to 'FaceCavity_MAIN_DUPL_2'
+[2026-12-06 22:18:50.1147751] File name collision, renamed to 'MI_HeadSynthesized_Baked_DUPL_1'
+[2026-12-06 22:18:50.1147892] File name collision, renamed to 'M_TeethCharacterCreator_Inst_DUPL_1'
+[2026-12-06 22:18:50.1147940] File name collision, renamed to 'M_TeethCharacterCreator_Inst_DUPL_2'
+[2026-12-06 22:18:50.1150864] File name collision, renamed to 'MI_EyeRefractive_Inst_L_DUPL_2'
+[2026-12-06 22:18:50.1211753] File name collision, renamed to 'gustave_body_Normal_DUPL_1'
+[2026-12-06 22:18:50.1212077] File name collision, renamed to 'MI_EyeRefractive_Inst_L_DUPL_3'
+[2026-12-06 22:18:50.1212137] File name collision, renamed to 'M_TeethCharacterCreator_Inst_DUPL_3'
+[2026-12-06 22:18:50.1212184] File name collision, renamed to 'MI_HeadSynthesized_Baked_DUPL_2'
+[2026-12-06 22:18:50.1212280] File name collision, renamed to 'M_EyeLash_HigherLODs_Inst_DUPL_3'
+[2026-12-06 22:18:50.1212350] File name collision, renamed to 'M_EyelashLowerLODs_Inst_DUPL_3'
+[2026-12-06 22:18:50.1212396] File name collision, renamed to 'T_FlatNormal_DUPL_1'
+[2026-12-06 22:18:50.1212485] File name collision, renamed to 'FaceRoughness_Scalp_DUPL_2'
+[2026-12-06 22:18:50.1212551] File name collision, renamed to 'head_normal_map_alan_1_DUPL_1'
+[2026-12-06 22:18:50.1212601] File name collision, renamed to 'FaceBaseColor_Anim_3_Alan_DUPL_1'
+[2026-12-06 22:18:50.1212696] File name collision, renamed to 'head_normal_map_alan_3_DUPL_1'
+[2026-12-06 22:18:50.1212742] File name collision, renamed to 'head_normal_map_alan_2_DUPL_1'
+[2026-12-06 22:18:50.1212785] File name collision, renamed to 'FaceBaseColor_Anim_2_Alan_DUPL_1'
+[2026-12-06 22:18:50.1212915] File name collision, renamed to 'FaceBaseColor_Anim_1_Alan_DUPL_1'
+[2026-12-06 22:18:50.1212960] File name collision, renamed to 'FaceFoundationBlusherMask_DUPL_2'
+[2026-12-06 22:18:50.1222259] File name collision, renamed to 'T_Black_Linear_DUPL_1'
+[2026-12-06 22:18:50.1244002] File name collision, renamed to 'female_body_roughness_map_DUPL_1'
+[2026-12-06 22:18:50.1244962] File name collision, renamed to 'FaceBaseColor_Anim__Alan_DUPL_1'
+[2026-12-06 22:18:50.1245013] File name collision, renamed to 'head_normal_map_alan__DUPL_1'
+[2026-12-06 22:18:50.1245858] File name collision, renamed to 'M_EyeLash_HigherLODs_Inst_DUPL_4'
+[2026-12-06 22:18:50.1245909] File name collision, renamed to 'M_EyelashLowerLODs_Inst_DUPL_4'
+[2026-12-06 22:18:50.1245997] File name collision, renamed to 'FaceBaseColor_Anim_1_Alan_DUPL_2'
+[2026-12-06 22:18:50.1246093] File name collision, renamed to 'MI_EyeRefractive_Inst_R_DUPL_2'
+[2026-12-06 22:18:50.1246209] File name collision, renamed to 'FaceBaseColor_Anim_3_Alan_DUPL_2'
+[2026-12-06 22:18:50.1246256] File name collision, renamed to 'FaceBaseColor_Anim_2_Alan_DUPL_2'
+[2026-12-06 22:18:50.1246322] File name collision, renamed to 'head_normal_map_alan_1_DUPL_2'
+[2026-12-06 22:18:50.1246368] File name collision, renamed to 'FaceEyeLipstickMask_DUPL_2'
+[2026-12-06 22:18:50.1246420] File name collision, renamed to 'FaceCavity_MAIN_DUPL_3'
+[2026-12-06 22:18:50.1246463] File name collision, renamed to 'head_normal_map_alan_3_DUPL_2'
+[2026-12-06 22:18:50.1246507] File name collision, renamed to 'head_normal_map_alan_2_DUPL_2'
+[2026-12-06 22:18:50.1246550] File name collision, renamed to 'head_normal_map_alan__DUPL_2'
+[2026-12-06 22:18:50.1246597] File name collision, renamed to 'FaceFoundationBlusherMask_DUPL_3'
+[2026-12-06 22:18:50.1247224] File name collision, renamed to 'FaceBaseColor_Anim__Alan_DUPL_2'
+[2026-12-06 22:18:50.1249115] File name collision, renamed to 'M_TeethCharacterCreator_Inst_DUPL_4'
+[2026-12-06 22:18:50.1249167] File name collision, renamed to 'MI_HeadSynthesized_Baked_DUPL_3'
+[2026-12-06 22:18:50.1264308] File name collision, renamed to 'HDA_LumiereCity_24457_25482_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1264380] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1268857] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1268918] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1268972] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1269026] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1269076] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1269164] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1269222] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1269285] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1269337] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1269434] File name collision, renamed to 'HDA_LumiereCity_3_483_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1269804] File name collision, renamed to 'HDA_LumiereCity_24225_24921_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1269934] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1270127] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1270178] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1270280] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1270376] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1270448] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1270496] File name collision, renamed to 'HDA_LumiereCity_24225_24482_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1270544] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1270592] File name collision, renamed to 'HDA_LumiereCity_24225_24482_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1270687] File name collision, renamed to 'HDA_LumiereCity_24225_24482_0_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1270788] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1271837] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1271892] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1271946] File name collision, renamed to 'HDA_LumiereCity_24225_24921_0_rendered_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1271999] File name collision, renamed to 'HDA_LumiereCity_24225_24921_0_rendered_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1272048] File name collision, renamed to 'HDA_LumiereCity_24225_24921_0_rendered_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1272102] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1272150] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1272202] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1272532] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_2'
+[2026-12-06 22:18:50.1272607] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1272659] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_2'
+[2026-12-06 22:18:50.1272714] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_2'
+[2026-12-06 22:18:50.1272807] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1272856] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_3'
+[2026-12-06 22:18:50.1272961] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1273035] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_3'
+[2026-12-06 22:18:50.1273085] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1273137] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_2'
+[2026-12-06 22:18:50.1273185] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_4'
+[2026-12-06 22:18:50.1273234] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_4'
+[2026-12-06 22:18:50.1273311] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1273363] File name collision, renamed to 'HDA_LumiereCity_3_1034_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1273413] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1273466] File name collision, renamed to 'HDA_LumiereCity_24444_25469_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1273515] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1273564] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_3'
+[2026-12-06 22:18:50.1273615] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_3'
+[2026-12-06 22:18:50.1273663] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_4'
+[2026-12-06 22:18:50.1273712] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_5'
+[2026-12-06 22:18:50.1273760] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_4'
+[2026-12-06 22:18:50.1273884] File name collision, renamed to 'HDA_LumiereCity_24444_25475_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1273932] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1274216] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1274290] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1274389] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1274463] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1274514] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_2'
+[2026-12-06 22:18:50.1274601] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_2'
+[2026-12-06 22:18:50.1274687] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_3'
+[2026-12-06 22:18:50.1274759] File name collision, renamed to 'HDA_LumiereCity_3_1071_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1274809] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_3'
+[2026-12-06 22:18:50.1274858] File name collision, renamed to 'HDA_LumiereCity_3_1071_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1274909] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_4'
+[2026-12-06 22:18:50.1274958] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_5'
+[2026-12-06 22:18:50.1275065] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_4'
+[2026-12-06 22:18:50.1284177] File name collision, renamed to 'SM_Sphere_DUPL_1'
+[2026-12-06 22:18:50.1286364] File name collision, renamed to 'AMB_PAD_Lumiere_Main_DUPL_1'
+[2026-12-06 22:18:50.1291625] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_6'
+[2026-12-06 22:18:50.1291692] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_7'
+[2026-12-06 22:18:50.1291750] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1291926] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_8'
+[2026-12-06 22:18:50.1292010] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_6'
+[2026-12-06 22:18:50.1292061] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_9'
+[2026-12-06 22:18:50.1292139] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_10'
+[2026-12-06 22:18:50.1292477] File name collision, renamed to 'HDA_LumiereCity_3_483_0_rendered_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1292563] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1292647] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_6'
+[2026-12-06 22:18:50.1292700] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_7'
+[2026-12-06 22:18:50.1292750] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_8'
+[2026-12-06 22:18:50.1292803] File name collision, renamed to 'HDA_LumiereCity_24225_24921_0_rendered_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1292857] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_9'
+[2026-12-06 22:18:50.1292911] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1293005] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_5'
+[2026-12-06 22:18:50.1293081] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_6'
+[2026-12-06 22:18:50.1293132] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_6'
+[2026-12-06 22:18:50.1293182] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_6'
+[2026-12-06 22:18:50.1293235] File name collision, renamed to 'HDA_LumiereCity_24444_25469_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1293310] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1293362] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_5'
+[2026-12-06 22:18:50.1293412] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_7'
+[2026-12-06 22:18:50.1293549] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_7'
+[2026-12-06 22:18:50.1293602] File name collision, renamed to 'HDA_LumiereCity_48885_49910_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1293653] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_7'
+[2026-12-06 22:18:50.1293792] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_8'
+[2026-12-06 22:18:50.1294098] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_6'
+[2026-12-06 22:18:50.1294154] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_5'
+[2026-12-06 22:18:50.1294236] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_8'
+[2026-12-06 22:18:50.1294316] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_6'
+[2026-12-06 22:18:50.1294394] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_8'
+[2026-12-06 22:18:50.1294502] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1294601] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_9'
+[2026-12-06 22:18:50.1294729] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_6'
+[2026-12-06 22:18:50.1294870] File name collision, renamed to 'HDA_LumiereCity_48885_49910_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1294948] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_9'
+[2026-12-06 22:18:50.1295017] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_6'
+[2026-12-06 22:18:50.1295068] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_7'
+[2026-12-06 22:18:50.1295689] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1295794] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_5'
+[2026-12-06 22:18:50.1295871] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_6'
+[2026-12-06 22:18:50.1295949] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_7'
+[2026-12-06 22:18:50.1296034] File name collision, renamed to 'HDA_LumiereCity_24225_24482_0_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1296087] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_6'
+[2026-12-06 22:18:50.1296176] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_6'
+[2026-12-06 22:18:50.1296228] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_7'
+[2026-12-06 22:18:50.1296278] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_8'
+[2026-12-06 22:18:50.1296355] File name collision, renamed to 'HDA_LumiereCity_48885_49953_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1296469] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_8'
+[2026-12-06 22:18:50.1296605] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_9'
+[2026-12-06 22:18:50.1296724] File name collision, renamed to 'HDA_LumiereCity_3_1071_0_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1297072] File name collision, renamed to 'HDA_LumiereCity_24444_25512_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1305732] File name collision, renamed to 'HDA_LumiereCity_24264_117_4_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1306899] File name collision, renamed to 'HDA_LumiereCity_24264_117_18_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307006] File name collision, renamed to 'HDA_LumiereCity_24264_117_14_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307056] File name collision, renamed to 'HDA_LumiereCity_24264_117_2_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307164] File name collision, renamed to 'HDA_LumiereCity_24264_117_22_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307213] File name collision, renamed to 'HDA_LumiereCity_24264_117_10_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307286] File name collision, renamed to 'HDA_LumiereCity_24264_117_20_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307365] File name collision, renamed to 'HDA_LumiereCity_24264_117_16_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307698] File name collision, renamed to 'HDA_LumiereCity_24264_117_8_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307831] File name collision, renamed to 'HDA_LumiereCity_24264_117_6_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1307909] File name collision, renamed to 'HDA_LumiereCity_24264_117_12_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1308073] File name collision, renamed to 'HDA_LumiereCity_24264_117_24_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1308447] File name collision, renamed to 'HDA_LumiereCity_24264_123_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1308718] File name collision, renamed to 'HDA_LumiereCity_24444_25469_0_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1309200] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_8'
+[2026-12-06 22:18:50.1309284] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_9'
+[2026-12-06 22:18:50.1309337] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_10'
+[2026-12-06 22:18:50.1309390] File name collision, renamed to 'HDA_LumiereCity_24457_25482_0_collision_geo_DUPL_2'
+[2026-12-06 22:18:50.1309444] File name collision, renamed to 'HDA_LumiereCity_24264_116_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1309494] File name collision, renamed to 'HDA_LumiereCity_24264_124_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1309572] File name collision, renamed to 'HDA_LumiereCity_24264_833_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1309994] File name collision, renamed to 'HDA_LumiereCity_24264_117_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1310157] File name collision, renamed to 'HDA_LumiereCity_24264_1054_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1310207] File name collision, renamed to 'HDA_LumiereCity_24264_244_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1312289] File name collision, renamed to 'AMB_SP_Lumiere_Sea_Waterlap_Heavy_LP_DUPL_1'
+[2026-12-06 22:18:50.1313433] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_7'
+[2026-12-06 22:18:50.1313498] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_11'
+[2026-12-06 22:18:50.1313587] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_10'
+[2026-12-06 22:18:50.1313646] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_10'
+[2026-12-06 22:18:50.1313698] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_11'
+[2026-12-06 22:18:50.1313756] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_10'
+[2026-12-06 22:18:50.1313812] File name collision, renamed to 'HDA_LumiereCity_24444_25469_0_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1313900] File name collision, renamed to 'HDA_LumiereCity_73335_74403_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1313952] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_7'
+[2026-12-06 22:18:50.1314009] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_7'
+[2026-12-06 22:18:50.1314095] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_10'
+[2026-12-06 22:18:50.1314148] File name collision, renamed to 'HDA_LumiereCity_24225_24921_0_rendered_collision_geo_DUPL_6'
+[2026-12-06 22:18:50.1314204] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_7'
+[2026-12-06 22:18:50.1314307] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_7'
+[2026-12-06 22:18:50.1314359] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_9'
+[2026-12-06 22:18:50.1316969] File name collision, renamed to 'HDA_LumiereCity_3_484_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1318005] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_12'
+[2026-12-06 22:18:50.1318540] File name collision, renamed to 'HDA_LumiereCity_73326_74394_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1320008] File name collision, renamed to 'HDA_LumiereCity_3_139_0_rendered_collision_geo_DUPL_12'
+[2026-12-06 22:18:50.1320190] File name collision, renamed to 'HDA_LumiereCity_3_132_0_main_geo_DUPL_10'
+[2026-12-06 22:18:50.1320339] File name collision, renamed to 'HDA_LumiereCity_3_140_0_main_geo_DUPL_11'
+[2026-12-06 22:18:50.1320483] File name collision, renamed to 'HDA_LumiereCity_3_133_0_main_geo_DUPL_11'
+[2026-12-06 22:18:50.1320789] File name collision, renamed to 'HDA_LumiereCity_3_849_0_collision_geo_DUPL_11'
+[2026-12-06 22:18:50.1320873] File name collision, renamed to 'HDA_LumiereCity_3_260_0_collision_geo_DUPL_9'
+[2026-12-06 22:18:50.1320932] File name collision, renamed to 'HDA_LumiereCity_3_699_0_rendered_collision_geo_DUPL_11'
+[2026-12-06 22:18:50.1331218] File name collision, renamed to 'HDA_LumiereCity_48501_48615_22_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1331363] File name collision, renamed to 'HDA_LumiereCity_48501_48615_26_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1331458] File name collision, renamed to 'HDA_LumiereCity_48501_48615_12_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1331570] File name collision, renamed to 'HDA_LumiereCity_48501_48615_16_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1331658] File name collision, renamed to 'HDA_LumiereCity_48501_48615_20_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1331743] File name collision, renamed to 'HDA_LumiereCity_48501_48615_18_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1331828] File name collision, renamed to 'HDA_LumiereCity_48501_48615_14_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1331915] File name collision, renamed to 'HDA_LumiereCity_48501_48615_10_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1331999] File name collision, renamed to 'HDA_LumiereCity_48501_48615_8_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1332091] File name collision, renamed to 'HDA_LumiereCity_48501_48621_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1332186] File name collision, renamed to 'HDA_LumiereCity_48501_48615_2_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1332272] File name collision, renamed to 'HDA_LumiereCity_48501_48615_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1332395] File name collision, renamed to 'HDA_LumiereCity_48501_48615_6_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1333037] File name collision, renamed to 'HDA_LumiereCity_48501_48615_4_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1333187] File name collision, renamed to 'HDA_LumiereCity_48501_49331_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1333316] File name collision, renamed to 'HDA_LumiereCity_48501_48614_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1333442] File name collision, renamed to 'HDA_LumiereCity_48501_48615_24_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1333531] File name collision, renamed to 'HDA_LumiereCity_48501_49552_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1333622] File name collision, renamed to 'HDA_LumiereCity_48501_48622_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1333711] File name collision, renamed to 'HDA_LumiereCity_48501_48742_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1336460] File name collision, renamed to 'AMB_PAD_Lumiere_Street_DUPL_1'
+[2026-12-06 22:18:50.1344405] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_8'
+[2026-12-06 22:18:50.1344544] File name collision, renamed to 'HDA_LumiereCity_3_1071_0_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1344659] File name collision, renamed to 'HDA_LumiereCity_24225_24482_0_collision_geo_DUPL_5'
+[2026-12-06 22:18:50.1344766] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_8'
+[2026-12-06 22:18:50.1344870] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_8'
+[2026-12-06 22:18:50.1344971] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_8'
+[2026-12-06 22:18:50.1345078] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_13'
+[2026-12-06 22:18:50.1345217] File name collision, renamed to 'HDA_LumiereCity_24225_24921_0_rendered_collision_geo_DUPL_7'
+[2026-12-06 22:18:50.1345321] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_8'
+[2026-12-06 22:18:50.1365243] File name collision, renamed to 'FaceEyeLipstickMask_DUPL_3'
+[2026-12-06 22:18:50.1365586] File name collision, renamed to 'FaceRoughness_MAIN_DUPL_1'
+[2026-12-06 22:18:50.1367651] File name collision, renamed to 'gustave_body_Normal_DUPL_2'
+[2026-12-06 22:18:50.1367837] File name collision, renamed to 'gustave_body_BaseColor_DUPL_1'
+[2026-12-06 22:18:50.1368026] File name collision, renamed to 'M_BodySynthesized_DUPL_1'
+[2026-12-06 22:18:50.1369831] File name collision, renamed to 'M_EyelashLowerLODs_Inst_DUPL_5'
+[2026-12-06 22:18:50.1371404] File name collision, renamed to 'MI_EyeRefractive_Inst_R_DUPL_3'
+[2026-12-06 22:18:50.1372209] File name collision, renamed to 'M_EyelashLowerLODs_Inst_DUPL_6'
+[2026-12-06 22:18:50.1372262] File name collision, renamed to 'M_EyeLash_HigherLODs_Inst_DUPL_5'
+[2026-12-06 22:18:50.1377775] File name collision, renamed to 'female_body_cavity_map_DUPL_1'
+[2026-12-06 22:18:50.1384899] File name collision, renamed to 'T_Iris_A_M_DUPL_3'
+[2026-12-06 22:18:50.1384979] File name collision, renamed to 'T_Iris_A_H_DUPL_3'
+[2026-12-06 22:18:50.1389934] File name collision, renamed to 'HDA_LumiereCity_3_833_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1389993] File name collision, renamed to 'HDA_LumiereCity_3_124_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1390044] File name collision, renamed to 'HDA_LumiereCity_3_116_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1390129] File name collision, renamed to 'HDA_LumiereCity_3_683_0_rendered_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1390243] File name collision, renamed to 'HDA_LumiereCity_3_117_0_main_geo_DUPL_1'
+[2026-12-06 22:18:50.1390294] File name collision, renamed to 'HDA_LumiereCity_3_1054_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1391497] File name collision, renamed to 'HDA_LumiereCity_3_244_0_collision_geo_DUPL_1'
+[2026-12-06 22:18:50.1391553] File name collision, renamed to 'HDA_LumiereCity_3_117_0_main_geo_DUPL_2'
+[2026-12-06 22:18:50.1396696] File name collision, renamed to 'MI_rock_Smooth_lumiere_Walls_02_DUPL_1'
+[2026-12-06 22:18:50.1402621] File name collision, renamed to 'TX_WoodTrim_01a_NRM_DUPL_1'
+[2026-12-06 22:18:50.1406188] File name collision, renamed to 'MI_EyeRefractive_Inst_L_DUPL_4'
+[2026-12-06 22:18:50.1415828] File name collision, renamed to 'White_Linear_DUPL_1'
+[2026-12-06 22:18:50.1428729] File name collision, renamed to 'M_BodySynthesized_DUPL_2'
+[2026-12-06 22:18:50.1437933] File name collision, renamed to 'Armband_OcclusionRoughnessMetallic_DUPL_1'
+[2026-12-06 22:18:50.1449544] File name collision, renamed to 'Armband_BaseColor_DUPL_1'
+[2026-12-06 22:18:50.1462523] File name collision, renamed to 'TX_Cabinet_02a_NRM_DUPL_1'
+[2026-12-06 22:18:50.1462650] File name collision, renamed to 'MI_Cabinent_02a_DUPL_1'
+[2026-12-06 22:18:50.1463044] File name collision, renamed to 'SM_Cabinet_02a_DUPL_1'
+[2026-12-06 22:18:50.1493556] File name collision, renamed to 'Eyelashes_L_SlightCurl_DUPL_1'
+[2026-12-06 22:18:50.1493835] File name collision, renamed to 'Eyebrows_M_Thick_DUPL_1'
+[2026-12-06 22:18:50.1495917] File name collision, renamed to 'HDA_LumiereCity_24225_25071_0_collision_geo_DUPL_9'
+[2026-12-06 22:18:50.1496579] File name collision, renamed to 'HDA_LumiereCity_24225_24354_0_main_geo_DUPL_9'
+[2026-12-06 22:18:50.1496640] File name collision, renamed to 'HDA_LumiereCity_24225_24362_0_main_geo_DUPL_9'
+[2026-12-06 22:18:50.1496810] File name collision, renamed to 'HDA_LumiereCity_24225_24355_0_main_geo_DUPL_9'
+[2026-12-06 22:18:50.1496922] File name collision, renamed to 'HDA_LumiereCity_24225_24361_0_rendered_collision_geo_DUPL_9'
+[2026-12-06 22:18:50.1501471] File name collision, renamed to 'AMB_SP_Lumiere_Crowd_Restaurant_DUPL_1'
+[2026-12-06 22:18:50.1513075] File name collision, renamed to 'T_SmokeSubUV_8X8_02_D_DUPL_1'
+[2026-12-06 22:18:50.1513166] File name collision, renamed to 'T_TilingClouds_01_M_DUPL_1'
+[2026-12-06 22:18:50.1513218] File name collision, renamed to 'P_ChimneySMoke_DUPL_1'
+[2026-12-06 22:18:50.1513269] File name collision, renamed to 'M_Snow_Blowing_unLitDistanceFade_DUPL_1'
+[2026-12-06 22:18:50.1530888] File name collision, renamed to 'AMB_SP_SeaCliff_Mill_DUPL_1'
+[2026-12-06 22:18:50.1534301] File name collision, renamed to 'DefaultTextMaterialOpaque_DUPL_1'
+[2026-12-06 22:18:50.1548921] File name collision, renamed to 'FaceBaseColor_Anim__Alan_DUPL_3'
+[2026-12-06 22:18:50.1548995] File name collision, renamed to 'head_normal_map_alan_3_DUPL_3'
+[2026-12-06 22:18:50.1549046] File name collision, renamed to 'FaceRoughness_Scalp_DUPL_3'
+[2026-12-06 22:18:50.1549136] File name collision, renamed to 'FaceBaseColor_Anim_3_Alan_DUPL_3'
+[2026-12-06 22:18:50.1549186] File name collision, renamed to 'FaceBaseColor_Anim_1_Alan_DUPL_3'
+[2026-12-06 22:18:50.1549233] File name collision, renamed to 'head_normal_map_alan_2_DUPL_3'
+[2026-12-06 22:18:50.1549284] File name collision, renamed to 'head_normal_map_alan__DUPL_3'
+[2026-12-06 22:18:50.1549331] File name collision, renamed to 'FaceEyeLipstickMask_DUPL_4'
+[2026-12-06 22:18:50.1550992] File name collision, renamed to 'MI_HeadSynthesized_Baked_DUPL_4'
+[2026-12-06 22:18:50.1551043] File name collision, renamed to 'FaceBaseColor_Anim_2_Alan_DUPL_3'
+[2026-12-06 22:18:50.1551326] File name collision, renamed to 'head_normal_map_alan_1_DUPL_3'
+[2026-12-06 22:18:50.1551382] File name collision, renamed to 'FaceFoundationBlusherMask_DUPL_4'
+[2026-12-06 22:18:50.1551454] File name collision, renamed to 'FaceCavity_MAIN_DUPL_4'
+[2026-12-06 22:18:50.1551503] File name collision, renamed to 'M_EyeLash_HigherLODs_Inst_DUPL_6'
+[2026-12-06 22:18:50.1551576] File name collision, renamed to 'M_EyelashLowerLODs_Inst_DUPL_7'
+[2026-12-06 22:18:50.1551623] File name collision, renamed to 'MI_EyeRefractive_Inst_L_DUPL_5'
+[2026-12-06 22:18:50.1551670] File name collision, renamed to 'M_TeethCharacterCreator_Inst_DUPL_5'
+[2026-12-06 22:18:50.1558753] File name collision, renamed to 'Expression_Neutral_DUPL_1'
+[2026-12-06 22:18:50.1558864] File name collision, renamed to 'Lucien_Glasses_DUPL_1'
+[2026-12-06 22:18:50.1596419] File name collision, renamed to 'HDA_LumiereCity_24457_25482_0_collision_geo_DUPL_3'
+[2026-12-06 22:18:50.1596621] File name collision, renamed to 'HDA_LumiereCity_3_1028_0_collision_geo_DUPL_14'
+[2026-12-06 22:18:50.1596976] File name collision, renamed to 'HDA_LumiereCity_24457_25482_0_collision_geo_DUPL_4'
+[2026-12-06 22:18:50.1606221] File name collision, renamed to 'Eyebrows_M_Thick_f_head_Archetype_Binding_DUPL_1'
+[2026-12-06 22:18:50.1606568] File name collision, renamed to 'Eyelashes_L_SlightCurl_card_DUPL_1'
+[2026-12-06 22:18:50.1606678] File name collision, renamed to 'MI_EyeRefractive_Inst_L_DUPL_6'
+[2026-12-06 22:18:50.1636139] File name collision, renamed to 'vertex_animation_textures1_rot_DUPL_1'
+[2026-12-06 22:18:50.1636278] File name collision, renamed to 'vertex_animation_textures1_pos_DUPL_1'
+[2026-12-06 22:18:50.1640857] Creating all files...
+[2026-12-06 22:18:51.3688715] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:51.3689368] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_29_Sophie.VO_DS_1_1_Cyril_29_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:18:51.3689824] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:51.3690016] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:18:51.3690218] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:51.3690534] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:18:51.4065746] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[2.9805994478105e-11]
+[2026-12-06 22:18:51.8686378] Unloading all forcefully loaded assets
+[2026-12-06 22:18:51.8686711] SDK generated in 1.958898 seconds.
+[2026-12-06 22:18:52.3492708] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:52.3493807] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_30_Cyril.VO_DS_1_1_Cyril_30_Cyril on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:18:52.3494576] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:52.3494909] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[true]
+[2026-12-06 22:18:52.3495202] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:52.3495681] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:18:52.3841139] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.10608811676502]
+[2026-12-06 22:18:52.9307696] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:54.2900364] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:18:54.2901060] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:54.2901450] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.75, 0]
+[2026-12-06 22:18:54.2901758] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:54.2902059] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.75, 0]
+[2026-12-06 22:18:54.2907712] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:54.2909030] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:55.7110248] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:55.7111262] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_27_Cyril.VO_DS_1_1_Cyril_27_Cyril on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:18:55.7111899] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:55.7112192] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[true]
+[2026-12-06 22:18:55.7112466] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:55.7112908] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:18:55.7129635] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.00062249437905848]
+[2026-12-06 22:18:56.4797869] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:56.4798808] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_28_Sophie.VO_DS_1_1_Cyril_28_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:18:56.4847584] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:56.4848015] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:18:56.4848375] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:56.4849057] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:18:56.5205175] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.0057856226339936]
+[2026-12-06 22:18:57.2570544] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:57.2571988] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_29_Sophie.VO_DS_1_1_Cyril_29_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:18:57.2572855] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:57.2573268] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:18:57.2573629] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:57.2574261] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:18:57.2887008] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.066062480211258]
+[2026-12-06 22:18:57.9545863] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:57.9546856] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_30_Cyril.VO_DS_1_1_Cyril_30_Cyril on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:18:57.9547504] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:57.9547830] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[true]
+[2026-12-06 22:18:57.9548111] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:18:57.9548569] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:18:57.9954583] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.14024804532528]
+[2026-12-06 22:18:58.5489414] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:58.6968713] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:18:58.6969387] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:18:58.6969735] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.75, 0]
+[2026-12-06 22:18:58.6970033] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:58.6970330] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.75, 0]
+[2026-12-06 22:18:58.6975795] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:18:58.6977000] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:17.7112415] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:17.7113156] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_27_Cyril.VO_DS_1_1_Cyril_27_Cyril on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:19:17.7113612] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:17.7113816] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[true]
+[2026-12-06 22:19:17.7114018] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:19:17.7114337] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:19:17.7127636] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.00046392105286941]
+[2026-12-06 22:19:18.6167240] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:18.6168175] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_28_Sophie.VO_DS_1_1_Cyril_28_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:19:18.6168668] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:18.6168865] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:19:18.6169062] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:19:18.6169383] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:19:18.6529099] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.00056643033167347]
+[2026-12-06 22:19:19.3954491] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:19.3955426] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_29_Sophie.VO_DS_1_1_Cyril_29_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:19:19.3956002] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:19.3956277] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:19:19.3956526] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:19:19.3956942] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:19:19.4314418] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.066062480211258]
+[2026-12-06 22:19:20.4241080] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:20.4242745] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_30_Cyril.VO_DS_1_1_Cyril_30_Cyril on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:19:20.4284156] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:20.4284850] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[true]
+[2026-12-06 22:19:20.4285431] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:19:20.4286420] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:19:20.4590720] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.036862853914499]
+[2026-12-06 22:19:20.9939717] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:21.3012383] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:19:21.3013844] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:21.3016228] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.75, 0]
+[2026-12-06 22:19:21.3017551] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:21.3018386] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.75, 0]
+[2026-12-06 22:19:21.3030566] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:21.3033425] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:22.0327248] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:22.0328244] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_27_Cyril.VO_DS_1_1_Cyril_27_Cyril on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:19:22.0328838] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:22.0329112] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[true]
+[2026-12-06 22:19:22.0329367] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:19:22.0329790] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:19:22.0346515] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.00046392105286941]
+[2026-12-06 22:19:23.1732892] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.0085138399153948]
+[2026-12-06 22:19:24.1724103] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:25.5381040] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:25.5383647] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_28_Sophie.VO_DS_1_1_Cyril_28_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:19:25.5424802] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:25.5425276] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:19:25.5425728] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:19:25.5426519] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:19:25.5712839] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.0082306424155831]
+[2026-12-06 22:19:26.7163224] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.15606954693794]
+[2026-12-06 22:19:27.2297620] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:27.2299078] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_29_Sophie.VO_DS_1_1_Cyril_29_Sophie on BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321
+[2026-12-06 22:19:27.2299973] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:27.2300387] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[true]
+[2026-12-06 22:19:27.2300776] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:19:27.2301523] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.2, 0]
+[2026-12-06 22:19:27.2589982] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0.01557675935328]
+[2026-12-06 22:19:28.3512159] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:28.3514222] [Lua] [BFARecon] VO play SoundWave /Game/Audio/WAV/VO/Dialog_Sequences/Lumiere/VO_DS_1_1_Cyril_30_Cyril.VO_DS_1_1_Cyril_30_Cyril on BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427
+[2026-12-06 22:19:28.3515605] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:28.3516315] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[true]
+[2026-12-06 22:19:28.3516958] [Lua] [BFARecon] Dialogue.UpdateSpeakerTalkingAnimation args=[UserDefinedStruct /Game/Gameplay/DialogueSystem/FRichDialogueLine.FRichDialogueLine]
+[2026-12-06 22:19:28.3517961] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:19:28.3839203] [Lua] [BFARecon] NPC.UpdateEnvelopeVolume owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0.021649178117514]
+[2026-12-06 22:19:28.9335837] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:29.1690239] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.2, 0]
+[2026-12-06 22:19:29.1691334] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:19:29.1691894] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[0, 0.75, 0]
+[2026-12-06 22:19:29.1692384] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:29.1692861] [Lua] [BFARecon] NPC.SetFacialExpression owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[0, 0.75, 0]
+[2026-12-06 22:19:29.1700896] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_jRPG_Character_World_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2.Level_Lumiere_Main_V2:PersistentLevel.BP_jRPG_Character_World_C_2147479321 args=[false]
+[2026-12-06 22:19:29.1702659] [Lua] [BFARecon] NPC.SetIsTalking owner=BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C /Game/Levels/Lumiere/Level_Lumiere_Main_V2/_Generated_/8L5I1TAMLF0D4I1P15GEKO5BU.Level_Lumiere_Main_V2:PersistentLevel.BP_JRPG_NPC_Dialog_NPC_Lumiere_Cyril_C_UAID_581122C6E7A5CA0902_1629756427 args=[false]
+[2026-12-06 22:20:14.7175413] Event loop end
