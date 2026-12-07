@@ -1,0 +1,26 @@
+Better Facial Animations - Expedition 33
+
+This mod is free software under the GNU General Public License, version 3 or later
+(https://www.gnu.org/licenses/gpl-3.0.html), like Better Facial Animations for Skyrim, which this is a port of.
+Its source is published with it.
+
+The eye contact (src/gaze_director.hpp, and the gaze beats in the data) is the gaze director of Better Facial
+Animations for Skyrim, by the same author, under the same licence.
+
+The animation data (data/*.bfa) is output of two NVIDIA models run on the game's voice lines. No model and no
+game asset is included.
+  - NVIDIA Audio2Face-3D v3.0 (the animation), https://huggingface.co/nvidia/Audio2Face-3D-v3.0
+    Licensed by NVIDIA Corporation under the NVIDIA Open Model License.
+  - NVIDIA Audio2Emotion v2.2 (the emotion fed to Audio2Face), https://huggingface.co/nvidia/Audio2Emotion-v2.2
+    Licensed by NVIDIA Corporation under the License Agreement for NVIDIA Audio2Emotion Model for Use with
+    Audio2Face Project.
+NVIDIA claims no ownership of model outputs.
+
+dlls/main.dll is built against, and contains inline code from:
+  - UE4SS 4.0.0, https://github.com/UE4SS-RE/RE-UE4SS, MIT licence, Copyright (c) 2022 Narknon
+  - {fmt} 11.2.0, https://github.com/fmtlib/fmt, MIT licence, Copyright (c) 2012 - present, Victor Zverovich and
+    {fmt} contributors
+  - Microsoft's C++ standard library, https://github.com/microsoft/STL, Apache License v2.0 with LLVM Exception
+
+Clair Obscur: Expedition 33 and its voice performances belong to Sandfall Interactive and Kepler Interactive.
+This mod is not affiliated with or endorsed by them or by NVIDIA.

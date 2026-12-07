@@ -1,0 +1,202 @@
+// Reads a language pack (data/<lang>.bfa) written by proto/pack.py. The format is described at the top of pack.py.
+//
+// A pack holds, per voice line, the ARKit channels of the baked face as keys to interpolate between and the
+// line's gaze beats, and one table that turns channel values into the CTRL_expressions_* curves a MetaHuman face
+// reads.
+#pragma once
+
+#include <algorithm>
+#include <cstdint>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <memory>
+#include <string>
+#include <string_view>
+#include <unordered_map>
+#include <vector>
+
+#include "gaze_director.hpp"
+
+namespace bfa
+{
+    constexpr std::string_view TONGUE = "CTRL_expressions_tongue"; // how the tongue's curves are named
+    constexpr float BEAT_TICKS = 100;                              // beat times are stored in these parts of a second
+
+    struct Channel
+    {
+        int number{};
+        std::vector<uint16_t> frames; // rising
+        std::vector<uint8_t> values;  // 0-255 = 0.0-1.0, one per frame
+
+        float at(float frame) const
+        {
+            auto next = std::upper_bound(frames.begin(), frames.end(), frame);
+            if (next == frames.begin()) return values.front() / 255.0f;
+            if (next == frames.end()) return values.back() / 255.0f;
+            auto i = next - frames.begin();
+            float before = values[i - 1] / 255.0f, after = values[i] / 255.0f;
+            return before + (after - before) * (frame - frames[i - 1]) / float(frames[i] - frames[i - 1]);
+        }
+    };
+
+    struct Line
+    {
+        float seconds{};        // all of it: the speech, then a tail in which the face settles
+        float speech_seconds{}; // where the speech ends
+        bool tongue{};          // some channel moves the tongue; a line without leaves the tongue to the game
+        std::vector<Channel> channels;
+        std::vector<GazeBeat> beats; // moments the speaker's eyes may leave the listener, in order
+    };
+
+    class Pack
+    {
+      public:
+        std::vector<std::string> curves; // names of the curves sample() fills, in its order
+
+        // Null when the file is missing or is not a pack.
+        static std::unique_ptr<Pack> open(const std::filesystem::path& path)
+        {
+            auto pack = std::unique_ptr<Pack>(new Pack);
+            pack->file.open(path, std::ios::binary);
+            return pack->file && pack->read_header() ? std::move(pack) : nullptr;
+        }
+
+        size_t lines() const { return index.size(); }
+
+        // The line stored under this key, or null. A key is the sound's path under Content, lower case.
+        std::unique_ptr<Line> line(const std::string& key)
+        {
+            auto found = index.find(key);
+            if (found == index.end()) return nullptr;
+            std::vector<uint8_t> block(found->second.size);
+            file.clear();
+            file.seekg(data_start + found->second.offset);
+            if (!file.read(reinterpret_cast<char*>(block.data()), block.size())) return nullptr;
+
+            Reader in{block.data(), block.data() + block.size()};
+            auto line = std::make_unique<Line>();
+            line->seconds = in.u16() / float(frames_per_second);
+            line->speech_seconds = in.u16() / float(frames_per_second);
+            line->channels.resize(in.u8());
+            for (auto& channel : line->channels)
+            {
+                channel.number = in.u8();
+                size_t keys = in.u16();
+                if (channel.number >= int(table.size()) || keys == 0 || !in.has(3 * keys)) return nullptr;
+                line->tongue = line->tongue || moves_tongue[channel.number];
+                for (size_t i = 0; i < keys; ++i)
+                {
+                    channel.frames.push_back(in.u16());
+                    channel.values.push_back(in.u8());
+                }
+            }
+            line->beats.resize(in.u8());
+            for (auto& beat : line->beats)
+            {
+                beat.time = in.u16() / BEAT_TICKS;
+                beat.resume = in.u16() / BEAT_TICKS;
+                beat.phrase_end = in.u16() / BEAT_TICKS;
+                beat.kind = GazeBeatKind(in.u8());
+                for (float& mood : beat.moods) mood = in.u8() / 255.0f;
+            }
+            return in.ok ? std::move(line) : nullptr;
+        }
+
+        // The line's curve values at a time from its start; out has one float per name in curves.
+        void sample(const Line& line, float seconds, float* out) const
+        {
+            std::fill(out, out + curves.size(), 0.0f);
+            float frame = std::clamp(seconds, 0.0f, line.seconds) * frames_per_second;
+            for (auto& channel : line.channels)
+            {
+                float value = channel.at(frame);
+                for (auto& [curve, weight] : table[channel.number]) out[curve] += weight * value;
+            }
+        }
+
+      private:
+        struct Reader
+        {
+            const uint8_t* at;
+            const uint8_t* end;
+            bool ok = true;
+
+            bool has(size_t bytes)
+            {
+                if (size_t(end - at) < bytes) ok = false;
+                return ok;
+            }
+            template <typename T> T number()
+            {
+                T value{};
+                if (has(sizeof(T)))
+                {
+                    std::memcpy(&value, at, sizeof(T));
+                    at += sizeof(T);
+                }
+                return value;
+            }
+            uint8_t u8() { return number<uint8_t>(); }
+            uint16_t u16() { return number<uint16_t>(); }
+            uint32_t u32() { return number<uint32_t>(); }
+            std::string text(size_t size)
+            {
+                if (!has(size)) return {};
+                at += size;
+                return std::string(reinterpret_cast<const char*>(at - size), size);
+            }
+        };
+        struct Block
+        {
+            uint32_t offset, size;
+        };
+
+        std::ifstream file;
+        int frames_per_second{};
+        std::vector<std::vector<std::pair<uint16_t, float>>> table; // per channel: (curve, weight)
+        std::vector<bool> moves_tongue;                             // per channel
+        std::unordered_map<std::string, Block> index;
+        std::streamoff data_start{};
+
+        bool read_header()
+        {
+            uint8_t fixed[18];
+            if (!file.read(reinterpret_cast<char*>(fixed), sizeof(fixed)) || std::memcmp(fixed, "BFA4", 4) != 0) return false;
+            Reader head{fixed + 4, fixed + sizeof(fixed)};
+            frames_per_second = head.u16();
+            size_t channel_count = head.u16(), curve_count = head.u16(), line_count = head.u32(), index_size = head.u32();
+
+            // Channel names, curve names and the table are small; read generously, then the index after them.
+            std::vector<uint8_t> bytes(64 * 1024 + index_size);
+            file.read(reinterpret_cast<char*>(bytes.data()), bytes.size());
+            Reader in{bytes.data(), bytes.data() + file.gcount()};
+            for (size_t i = 0; i < channel_count; ++i) in.text(in.u8()); // ARKit pose names, for people
+            for (size_t i = 0; i < curve_count; ++i) curves.push_back(in.text(in.u8()));
+            table.resize(channel_count);
+            for (auto& entries : table)
+            {
+                entries.resize(in.u8());
+                for (auto& [curve, weight] : entries)
+                {
+                    curve = in.u16();
+                    weight = in.number<float>();
+                    if (curve >= curve_count) return false;
+                }
+                moves_tongue.push_back(std::any_of(entries.begin(), entries.end(),
+                                                   [&](auto& entry) { return curves[entry.first].starts_with(TONGUE); }));
+            }
+            const uint8_t* index_end = in.at + index_size;
+            if (!in.has(index_size)) return false;
+            while (in.ok && in.at < index_end)
+            {
+                std::string key = in.text(in.u16());
+                Block block{in.u32(), in.u32()};
+                index.emplace(std::move(key), block);
+            }
+            data_start = std::streamoff(sizeof(fixed) + (index_end - bytes.data()));
+            file.clear();
+            return in.ok && frames_per_second > 0 && index.size() == line_count;
+        }
+    };
+}
