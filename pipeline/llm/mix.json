@@ -1,0 +1,86 @@
+{
+  "_about": "How llm_variant.py mixes the LLM's script-aware emotion with Audio2Emotion's per line. One preset is baked per run (--preset). Keys starting with _ are notes.",
+  "presets": {
+    "balanced": {
+      "_about": "Additive: Audio2Emotion at full strength, minus the channels the LLM says it misreads (damp), plus the LLM's reading lifted to Audio2Emotion's scale (llm_scale 1.5, with the prompt's 0.5 = clearly visible). Whole game, DeepSeek answers: strongest channel 0.72 a frame (release 0.85), a second channel 0.36 (release 0.09).",
+      "blend": "additive",
+      "audio_weight": 1.0,
+      "llm_scale": 1.5,
+      "damp": 0.8,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 1.0
+    },
+    "script": {
+      "_about": "Almost all LLM: the audio only adds its rise and fall around the LLM's levels.",
+      "llm_weight": 1.0,
+      "follow_trust": 0.0,
+      "damp": 1.0,
+      "audio_motion": 0.5,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.3,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 1.0,
+      "blend": "motion"
+    },
+    "audio": {
+      "_about": "Mostly the shipped audio emotion, with the LLM's cheekiness, amazement and grief added (channels Audio2Emotion cannot produce) and its flagged misreads damped.",
+      "llm_weight": 0.35,
+      "follow_trust": 0.3,
+      "damp": 0.6,
+      "intensity": 1.0,
+      "llm_gain": {
+        "cheekiness": 1.6,
+        "amazement": 1.4,
+        "grief": 1.4
+      },
+      "audio_gain": {},
+      "min_confidence": 0.5,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 1.0,
+      "blend": "average"
+    },
+    "balanced-average": {
+      "_about": "The first balanced bake (Dec 8): a weighted average of the two, which muted the face (strongest channel 0.30 a frame against the release's 0.85).",
+      "llm_weight": 0.65,
+      "follow_trust": 0.6,
+      "damp": 0.8,
+      "audio_motion_only": false,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 1.0,
+      "blend": "average"
+    },
+    "balanced-cap75": {
+      "_about": "balanced (additive) with every channel capped at 0.75: 25% under the 1.0 that Maxime's festival conversation reaches on 36% of its frames.",
+      "blend": "additive",
+      "audio_weight": 1.0,
+      "llm_scale": 1.5,
+      "damp": 0.8,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 0.75
+    }
+  }
+}
