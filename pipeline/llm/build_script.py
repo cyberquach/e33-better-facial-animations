@@ -3,8 +3,12 @@
   python3 -I build_script.py <en-US.json> <script.txt>
 """
 import json
+import pathlib
 import re
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from keys import split_key  # noqa: E402
 
 d = json.load(open(sys.argv[1]))
 out = []
@@ -40,12 +44,11 @@ out.append("Each block is one conversation. Conversation ids: Camp* = at the exp
 for ns in sorted(k for k in d if k.startswith("ST_DS_")):
     convs = {}
     for k, v in d[ns].items():
-        m = re.match(r"^(\d+)_(.+?)_([A-Za-z]+)(?:_ALT\d+)?$", k)
-        if not m:
+        if not split_key(k):
             convs.setdefault("misc", []).append((0, "?", v))
             continue
-        n, conv, who = m.groups()
-        convs.setdefault(conv, []).append((int(n), who, v))
+        n, conv, who = split_key(k)
+        convs.setdefault(conv, []).append((n, who, v))
     out.append(f"\n# {ns[3:]}")
     for conv in sorted(convs):
         out.append(f"\n## {conv}")

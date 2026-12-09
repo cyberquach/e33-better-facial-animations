@@ -1,10 +1,10 @@
 """Experimental bake: lines whose emotion mixes the LLM's script-aware reading (overtone_run.py) with Audio2Emotion's.
 
-For every English line the LLM directed, the line's emotion track (10 Audio2Face channels at 30 fps) is rebuilt as a
+For every line the LLM directed (English runs, and --fr-runs for the French script's own reading), the line's emotion track (10 Audio2Face channels at 30 fps) is rebuilt as a
 mix of the two (settings: mix.json, one preset per run), Audio2Face-3D V3 runs again on the audio with that track,
 and the face is solved to ARKit again, as emotion_variants.py does for its variants. Mouth closure (lips.py's lip_gap
 and upper_lip) is read again from the new skin; the tongue, jaw/eye outputs and gaze beats stay as baked. Every other
-line, and French, is the bake unchanged (hard links).
+line is the bake unchanged (hard links).
 
   source ../../venv-gpu/bin/gpu-env
   ../../venv-gpu/bin/python llm_variant.py ../../bake ../../bake-llm-<preset> ../../llm/run_intro --preset balanced --gpu
@@ -189,21 +189,25 @@ def main():
     ap.add_argument("--tail", type=float, default=1.0)
     ap.add_argument("--gpu", action="store_true")
     ap.add_argument("--files", default="", help="regex: bake only the LLM's lines whose file path matches")
+    ap.add_argument("--fr-runs", type=pathlib.Path, nargs="*", default=[],
+                    help="the LLM's runs on the French script (overtone_run.py --lines lines_fr.json ...), for fr-FR")
     a = ap.parse_args()
     t_start = time.time()
     s = json.loads(a.settings.read_text())["presets"][a.preset]
 
     # the LLM's lines, by baked file
-    lines = {}
-    for run in a.runs:
-        for f in glob.glob(str(run / "*" / "*.json")):
-            d = json.loads(pathlib.Path(f).read_text())
-            files = d["_meta"]["files"]
-            for ln in d["lines"]:
-                for rel in files.get(ln.get("id"), []):
-                    if re.search(a.files, rel):
-                        lines[rel] = ln
-    beats = json.loads((a.bake / "en" / "beats.json").read_text())
+    lines, beats = {}, {}  # per language: the French lines have the reading of the French script
+    for lang, runs in (("en", a.runs), ("fr-FR", a.fr_runs)):
+        lines[lang] = {}
+        for run in runs:
+            for f in glob.glob(str(run / "*" / "*.json")):
+                d = json.loads(pathlib.Path(f).read_text())
+                files = d["_meta"]["files"]
+                for ln in d["lines"]:
+                    for rel in files.get(ln.get("id"), []):
+                        if re.search(a.files, rel):
+                            lines[lang][rel] = ln
+        beats[lang] = json.loads((a.bake / lang / "beats.json").read_text()) if lines[lang] else {}
 
     # the rest of the bake, linked
     for lang in ("en", "fr-FR"):
@@ -211,7 +215,7 @@ def main():
         for src in src_root.rglob("*.npz"):
             rel = str(src.relative_to(src_root))[:-4]
             dst = out_root / (rel + ".npz")
-            if dst.exists() or (lang == "en" and rel in lines):
+            if dst.exists() or rel in lines[lang]:
                 continue
             dst.parent.mkdir(parents=True, exist_ok=True)
             os.link(src, dst)
@@ -222,9 +226,9 @@ def main():
     (a.out / "mix.json").write_text(json.dumps({"preset": a.preset, **s}, indent=1))
 
     by_face, skipped = {0: [], 1: []}, 0
-    for rel, ln in lines.items():
-        src = a.bake / "en" / (rel + ".npz")
-        out = a.out / "en" / (rel + ".npz")
+    for lang, rel, ln in ((lang, rel, ln) for lang in lines for rel, ln in lines[lang].items()):
+        src = a.bake / lang / (rel + ".npz")
+        out = a.out / lang / (rel + ".npz")
         if not src.exists():
             continue
         if out.exists() and out.stat().st_ino != src.stat().st_ino:
@@ -236,8 +240,8 @@ def main():
                 os.link(src, out)
             continue
         face = json.loads(str(np.load(src)["meta"]))["face"]
-        by_face[EV.FACES.index(face)].append((src, a.wav / "en" / (rel + ".wav"), out, ln,
-                                              beats.get(rel.lower(), []), s))
+        by_face[EV.FACES.index(face)].append((src, a.wav / lang / (rel + ".wav"), out, ln,
+                                              beats[lang].get(rel.lower(), []), s))
     n = sum(map(len, by_face.values()))
     print(f"{n} lines to bake with preset {a.preset}, {skipped} below min_confidence kept as baked "
           f"[{time.time() - t_start:.0f}s]", flush=True)

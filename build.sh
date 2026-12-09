@@ -6,6 +6,9 @@
 #
 #   ./build.sh [folder for the zips]      default: build/
 #
+# BAKE: the bake to pack, if not bake/. CLOSURES_FROM: the first bake, when BAKE is some of its lines baked again
+# with other emotion (pipeline/llm). 4.0 is BAKE=bake-llm-balanced-cap75 CLOSURES_FROM=bake.
+#
 # Needs what player/build.sh names at its top, and Python with numpy and pytest (PYTHON, default python3).
 # The DLL links against UE4SS_DLL; unless that is set, it is the one in the UE4SS 4.0.0 release zip that the
 # all-in-one zip is made from (downloads/ue4ss/UE4SS_v4.0.0.zip).
@@ -27,14 +30,18 @@ echo "== 1/3  the DLL"
 "$root/player/build.sh"
 
 echo "== 2/3  the face data"
-if [ -d "$root/bake" ]; then
-    "$python" "$root/pipeline/pack.py" --bake "$root/bake" --out "$mod/data"
+bake=${BAKE:-$root/bake}
+of=(--bake "$bake")
+[ -z "${CLOSURES_FROM:-}" ] || of+=(--closures-from "$CLOSURES_FROM")
+if [ -d "$bake" ]; then
+    "$python" "$root/pipeline/pack.py" "${of[@]}" --out "$mod/data"
 else
-    echo "no bake/ here: keeping the packs in $mod/data"
+    echo "no $bake here: keeping the packs in $mod/data"
+    of=()
 fi
 
 echo "== 3/3  the tests, then the zips"
-"$python" "$root/player/release.py" --out "$out"
+"$python" "$root/player/release.py" --out "$out" "${of[@]}"
 
 . "$root/game.sh"
 game=$(find_game)

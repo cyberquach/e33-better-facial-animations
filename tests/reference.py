@@ -262,7 +262,7 @@ def expected_weights(weights, model, face, lifted=False):
     return weights
 
 
-def expected_curves(npz_path, curves, tongue_mapping):
+def expected_curves(npz_path, curves, tongue_mapping, first_path=None):
     """Curve values straight from the bake: ARKit weights through the game's pose asset, with pack.py's gains."""
     asset = json.loads(MAPPING.read_text())
     rows = {pose.lower(): np.asarray(row) for pose, row in zip(asset["poses"], asset["values"])}
@@ -272,7 +272,11 @@ def expected_curves(npz_path, curves, tongue_mapping):
         face = json.loads(str(baked["meta"]))["face"]
         weights = balanced(baked["arkit"].astype(np.float64), face)
         tongue = tongue_map.values(baked, tongue_mapping)
-        model = model_lips(baked, face)
+        if first_path is None:
+            model = model_lips(baked, face)
+        else:
+            with np.load(first_path) as first:
+                model = model_lips(baked, face, first)
     weights = expected_weights(weights, model, face)
     values = np.zeros((len(weights), len(curves)))
     for i, curve in enumerate(tongue_map.CURVES if tongue is not None else []):

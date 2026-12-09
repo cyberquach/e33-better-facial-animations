@@ -96,8 +96,9 @@ def check_packs():
                 fail(f"data/{lang}.bfa is not a {PACK_MAGIC.decode()} pack: run pipeline/pack.py")
 
 
-def check_tests():
-    if subprocess.run([sys.executable, "-m", "pytest", "-q", str(ROOT / "tests"), "--packs", str(MOD / "data")]).returncode:
+def check_tests(bake, closures_from):
+    of = (["--bake", str(bake)] if bake else []) + (["--closures-from", str(closures_from)] if closures_from else [])
+    if subprocess.run([sys.executable, "-m", "pytest", "-q", str(ROOT / "tests"), "--packs", str(MOD / "data"), *of]).returncode:
         fail("the tests fail")
 
 
@@ -154,6 +155,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=pathlib.Path, default=ROOT / "release")
     ap.add_argument("--allow-stale", action="store_true", help="package a DLL older than its sources")
+    ap.add_argument("--bake", type=pathlib.Path, help="the bake the packs were made from, if not bake/ (for the tests)")
+    ap.add_argument("--closures-from", type=pathlib.Path, help="the first bake, if the packs were made with pack.py --closures-from")
     ap.add_argument("--ue4ss", type=pathlib.Path, default=UE4SS_ZIP, help="the UE4SS 4.0.0 release zip")
     a = ap.parse_args()
 
@@ -163,7 +166,7 @@ def main():
     check_config()
     check_dll(a.allow_stale)
     check_packs()
-    check_tests()
+    check_tests(a.bake, a.closures_from)
 
     ver = version()
     a.out.mkdir(parents=True, exist_ok=True)

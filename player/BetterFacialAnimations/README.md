@@ -8,6 +8,9 @@ and French dialogue line (14,059 of them) was run through NVIDIA Audio2Face-3D a
 played on the speaker's MetaHuman face when the line starts. Nothing is computed while you play.
 
 - The whole face follows the voice: jaw, lips, tongue, cheeks, brows.
+- In dialogue, the emotion on a face also follows what is being said: a language model read the game's script
+  line by line, the English script for the English voices and the French script for the French ones, and its
+  reading is mixed with the emotion heard in the voice.
 - After a line the mouth goes back to neutral and the eyes and brows keep the emotion heard in the voice for a
   moment, instead of going back to the game's silent "talking" loop.
 - The tongue follows the words on lines that were baked with tongue motion; on the others it stays the game's own.
@@ -103,6 +106,7 @@ later (`LICENSE.txt`); see `NOTICE.txt` for the parts that come from others.
 
 - [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) by the RE-UE4SS team, which loads this mod into the game and is
   included in the all-in-one download under its MIT licence.
-- NVIDIA Audio2Face-3D and Audio2Emotion, which made the animation data.
+- NVIDIA Audio2Face-3D and Audio2Emotion, which made the animation data. The reading of the English and French scripts that
+  the emotion is mixed with was made with DeepSeek.
 
 Licences and the full list are in `NOTICE.txt`.

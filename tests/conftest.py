@@ -27,6 +27,7 @@ import tongue_map  # noqa: E402
 def pytest_addoption(parser):
     parser.addoption("--bake", type=pathlib.Path, default=ROOT / "bake", help="the real bake to check packs against")
     parser.addoption("--packs", type=pathlib.Path, default=ROOT / "player/BetterFacialAnimations/data", help="the packs made from it")
+    parser.addoption("--closures-from", type=pathlib.Path, help="the first bake, when the packs were made with pack.py --closures-from")
     parser.addoption("--languages", default="en,fr-FR")
     parser.addoption("--tongue-map", type=pathlib.Path, default=tongue_map.FIT, help="the tongue fit the packs were made with")
 
@@ -39,6 +40,14 @@ class Packed:
     languages: list
     tongue_mapping: dict
     made_up: bool
+    first: pathlib.Path = None  # the first bake, for packs made with pack.py --closures-from
+
+    def first_of(self, npz):
+        """The file of the same line in the first bake, if this line was baked again."""
+        if self.first is None:
+            return None
+        path = self.first / npz.resolve().relative_to(self.bake.resolve())
+        return path if path.exists() and not path.samefile(npz) else None
 
 
 @pytest.fixture(scope="session")
@@ -161,4 +170,4 @@ def packed(request):
                if not path.exists()]
     if missing:
         pytest.skip(f"no real bake here: {', '.join(missing)} missing")
-    return Packed(option("--bake"), option("--packs"), languages, tongue_map.load(option("--tongue-map")), False)
+    return Packed(option("--bake"), option("--packs"), languages, tongue_map.load(option("--tongue-map")), False, option("--closures-from"))

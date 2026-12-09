@@ -38,6 +38,9 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "llm"  # game-derived data: not in git
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from keys import split_key  # noqa: E402
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
 ap.add_argument("--only", default="", help="regex on '<namespace>/<conversation>'")
@@ -281,9 +284,9 @@ def run_conv(conv):
     # the conversation as the script has it (all speakers), with the baked lines marked to direct
     ctx = []
     for k, v in loc[ns].items():
-        m = re.match(r"^(\d+)_(.+?)_([A-Za-z]+)$", k)
-        if m and m.group(2) == cid:
-            ctx.append((int(m.group(1)), k, m.group(3), v))
+        m = None if re.search(r"_ALT\d+$", k) else split_key(k)
+        if m and m[1] == cid:
+            ctx.append((m[0], k, m[2], v))
     ctx.sort()
     directed, req_lines = [], []
     shared = {nn for nn, n in collections.Counter(c[0] for c in ctx).items() if n > 1}

@@ -37,7 +37,7 @@ def test_pack_holds_the_bake(packed):
             assert reference.same_beats(got_beats, beats.get(key.lower(), [])), key
             assert tongue == reference.expected_tongue(npz, packed.tongue_mapping), key
             assert speech == reference.expected_speech_frames(npz), key
-            want = reference.expected_curves(npz, pack.curves, packed.tongue_mapping)
+            want = reference.expected_curves(npz, pack.curves, packed.tongue_mapping, packed.first_of(npz))
             assert got.shape == want.shape, key
             worst = max(worst, float(np.abs(got - want).max()))
             with_tongue += tongue
@@ -68,11 +68,16 @@ def test_lips_follow(packed):
         together = [i for i, curve in enumerate(pack.curves) if "mouthLipsTogether" in curve]
         assert len(together) == 4
         for key in spread(keys_of(packed, lang), 6):
+            first_path = packed.first_of(packed.bake / lang / f"{key}.npz")
             with np.load(packed.bake / lang / f"{key}.npz") as baked:
                 if "lip_gap" not in baked.files:
                     continue
                 face = json.loads(str(baked["meta"]))["face"]
-                model = reference.model_lips(baked, face)
+                if first_path is None:
+                    model = reference.model_lips(baked, face)
+                else:
+                    with np.load(first_path) as first:
+                        model = reference.model_lips(baked, face, first)
                 weights = packer.balanced(baked["arkit"].astype(np.float64), face)
             opening, highest = reference.lip_limits(model, face)
             rig = reference.Rig(face)
@@ -140,7 +145,7 @@ def test_player_reads_the_pack(packed, native):
             assert int(tongue) == reference.expected_tongue(npz, packed.tongue_mapping), key
             assert int(speech) == reference.expected_speech_frames(npz), key
             got = np.array([row.split() for row in out[at:at + int(frames)]], dtype=float)
-            want = reference.expected_curves(npz, curves, packed.tongue_mapping)
+            want = reference.expected_curves(npz, curves, packed.tongue_mapping, packed.first_of(npz))
             assert got.shape == want.shape, (key, got.shape, want.shape)
             worst = max(worst, float(np.abs(got - want).max()))
             at += int(frames)

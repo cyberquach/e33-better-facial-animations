@@ -11,31 +11,43 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from keys import split_key  # noqa: E402
+
 bake, loc_p, out_p = sys.argv[1:]
 loc = json.load(open(loc_p))
-by_nn_spk = collections.defaultdict(list)
+by_nn = collections.defaultdict(list)  # number -> (table, conversation, speaker, key, text)
 for ns, kv in loc.items():
     for k, v in kv.items():
-        m = re.match(r"^(\d+)_(.+)_([A-Za-z]+)$", k)
+        m = None if re.search(r"_ALT\d+$", k) else split_key(k)
         if m:
-            by_nn_spk[(int(m.group(1)), m.group(3).lower())].append((ns, m.group(2), k, v))
+            by_nn[m[0]].append((ns, m[1], m[2], k, v))
 
 lines, unmatched = [], collections.Counter()
 for p in sorted(pathlib.Path(bake).rglob("*.npz")):
     stem = re.sub(r"(_ALT\d+)?(_\d+)?$", "", p.stem) if re.search(r"_[A-Za-z]+_\d+$", p.stem) else p.stem
     stem = re.sub(r"_ALT\d+$", "", stem)
-    m = re.match(r"^(.*)_(\d+)_([A-Za-z]+)$", stem)
     best = None
-    if m:
-        prefix, nn, spk = m.group(1), int(m.group(2)), m.group(3).lower()
-        for ns, conv, k, v in by_nn_spk.get((nn, spk), []):
-            if prefix.lower().endswith(conv.lower()) and (best is None or len(conv) > len(best[1])):
-                best = (ns, conv, k, v)
+    m = re.match(r"^(.*)_([A-Z]?)(\d+)_([A-Za-z]+)$", stem)
+    if m:  # ..._<Conversation>_[A]<nn>_<Speaker>
+        prefix, branch, nn, spk = m.group(1).lower(), m.group(2), int(m.group(3)), m.group(4)
+        for ns, conv, who, k, v in by_nn.get(nn, []):
+            named = conv[:-1] if branch and conv.endswith(branch) else conv
+            if (not k.startswith("ST_D_") and who.lower() == spk.lower() and bool(branch) == (named != conv)
+                    and prefix.endswith(named.lower()) and (best is None or len(conv) > len(best[1]))):
+                best = (ns, conv, k, v, nn, spk)
+    if not best and p.stem.startswith("VO_DS_"):  # a text-box dialogue's line: ..._<Conversation>_<nn>[_<Speaker>]
+        m = re.match(r"^(.*?)_(\d+)(?:_([A-Za-z]+))?$", stem)
+        fits = [(ns, conv, k, v, nn, m.group(3) or who) for nn in ([int(m.group(2))] if m else [])
+                for ns, conv, who, k, v in by_nn.get(nn, [])
+                if k.startswith("ST_D_") and ("_" + m.group(1).lower()).endswith("_" + conv.lower())]
+        longest = max((len(f[1]) for f in fits), default=0)
+        fits = [f for f in fits if len(f[1]) == longest]
+        best = fits[0] if len(fits) == 1 else None
     rel = str(p.relative_to(bake))[:-4]
     if best:
-        ns, conv, k, v = best
-        lines.append({"file": rel, "ns": ns, "conv": f"{ns}/{conv}", "key": k, "nn": int(m.group(2)),
-                      "speaker": m.group(3), "text": v})
+        ns, conv, k, v, nn, spk = best
+        lines.append({"file": rel, "ns": ns, "conv": f"{ns}/{conv}", "key": k, "nn": nn, "speaker": spk, "text": v})
     else:
         unmatched[str(p.parent.relative_to(bake)).split("/")[-1]] += 1
 

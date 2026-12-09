@@ -324,6 +324,7 @@ namespace
             std::erase_if(gazers, [&](Gazer& gazer) { return !gazer.mesh.Get() || time > gazer.engaged_until + CONVERSATION; });
             for (auto& gazer : gazers)
                 gazer.seen = read_bone(gazer, 0, gazer.eyes[0]) && read_bone(gazer, 1, gazer.eyes[1]) && read_bone(gazer, 2, gazer.head);
+            find_listeners(time);
             camera_seen = read_camera(camera);
             for (auto& gazer : gazers) aim(gazer, time, step);
             if (config.gaze_calibrate) calibrate(time);
@@ -401,6 +402,7 @@ namespace
         std::vector<Gazer> gazers;
         bool gaze_off{};       // eye contact could not be set up
         bool gaze_checked{}, gaze_described{}, bones_reported{};
+        double listeners_sought_at = -1e9;
         FObjectProperty* face_animation{}; // a mesh's AnimScriptInstance; null if this game has none such
         UFunction* get_camera_manager{}; // null: the camera cannot be found here, and the eyes go as if there were none
         UFunction* camera_location{};
@@ -712,29 +714,62 @@ namespace
             known->director.Seed(uint32_t(reinterpret_cast<uintptr_t>(face.node) >> 4) ^ uint32_t(now() * 1000));
         }
 
-        // A line starts: the speaker looks at whoever spoke last, or at the player's character; they and everyone
-        // else who spoke a moment ago look at the speaker.
-        void join_conversation(AActor* speaker, const FoundFace& face, const bfa::Line& line, double time)
+        // The player's character, made one whose eyes can be aimed and looked at if its face is there. Adds to
+        // gazers: pointers into it are void after this.
+        AActor* add_players_gazer(AActor* someone)
         {
-            if (!gaze_ready()) return;
             struct
             {
                 UObject* world_of;
                 int32_t player{};
                 AActor* pawn{};
-            } call{speaker};
+            } call{someone};
             statics->ProcessEvent(get_player_pawn, &call);
-            AActor* pawn = call.pawn;
-
-            add_gazer(speaker, face);
             FoundFace pawn_face;
             std::wstring problem;
-            if (pawn && pawn != speaker && find_face(pawn, pawn_face, problem))
+            if (call.pawn && call.pawn != someone && find_face(call.pawn, pawn_face, problem))
             {
-                add_gazer(pawn, pawn_face);
+                add_gazer(call.pawn, pawn_face);
                 std::scoped_lock lock(mutex);
                 face_for(pawn_face);
             }
+            return call.pawn;
+        }
+
+        // A speaker that found nobody to look at when its line started looks at the player's character as soon as
+        // that has a face: the game can have it ready a moment after the first line of a conversation starts.
+        void find_listeners(double time)
+        {
+            if (time < listeners_sought_at + 0.25) return;
+            listeners_sought_at = time;
+            for (size_t i = 0; i < gazers.size(); ++i)
+            {
+                if (gazers[i].target || !gazers[i].line.id || time > gazers[i].spoke_until) continue;
+                AActor* speaker = static_cast<AActor*>(gazers[i].actor.Get());
+                if (!speaker) continue;
+                AActor* pawn = add_players_gazer(speaker);
+                for (auto& other : gazers)
+                {
+                    if (!pawn || other.actor.Get() != pawn || pawn == speaker) continue;
+                    gazers[i].target = other.node;
+                    other.target = gazers[i].node;
+                    other.engaged_until = std::max(other.engaged_until, gazers[i].engaged_until);
+                    debug(L"eye contact: {} looks at {}, who was not there when the line started", name_of(gazers[i]), name_of(other));
+                }
+            }
+        }
+
+        // A line starts: the speaker looks at whoever spoke last, or at the player's character; they and everyone
+        // else who spoke a moment ago look at the speaker. Someone who was not in the conversation until now
+        // starts one, with the player's character: whoever spoke last is then someone the player talked to before
+        // (at camp, the last one of the party), and not who this line is for.
+        void join_conversation(AActor* speaker, const FoundFace& face, const bfa::Line& line, double time)
+        {
+            if (!gaze_ready()) return;
+            const bool joined = std::any_of(gazers.begin(), gazers.end(),
+                                            [&](Gazer& each) { return each.actor.Get() == speaker && time < each.engaged_until; });
+            add_gazer(speaker, face);
+            AActor* pawn = add_players_gazer(speaker);
 
             Gazer* speaking = gazer_of(face.node);
             Gazer* partner{};
@@ -750,7 +785,7 @@ namespace
                 other.engaged_until = time + line.speech_seconds + GAZE_STAYS;
             }
             if (!speaking) return;
-            if (!partner) partner = players;
+            if (!partner || (!joined && players)) partner = players;
             speaking->target = partner ? partner->node : nullptr;
             speaking->spoke_until = time + line.speech_seconds;
             speaking->engaged_until = speaking->spoke_until + GAZE_STAYS;
@@ -954,7 +989,7 @@ namespace
         BetterFacialAnimations()
         {
             ModName = STR("BetterFacialAnimations");
-            ModVersion = STR("3.0.1");
+            ModVersion = STR("4.0");
             ModDescription = STR("Pre-baked Audio2Face animation on the faces of speaking characters");
             ModAuthors = STR("cyberquach");
         }

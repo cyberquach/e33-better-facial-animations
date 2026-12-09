@@ -17,6 +17,13 @@ python3 -I pak_locres.py "<game>/Sandfall/Content/Paks/pakchunk0-Windows.pak" Lo
     ../../tools/retoc/retoc_cli-x86_64-unknown-linux-gnu/liboo2corelinux64.so.9 ../../llm/en-US.json
 python3 -I build_script.py ../../llm/en-US.json ../../llm/script2.txt
 python3 -I map_lines.py ../../bake/en ../../llm/en-US.json ../../llm/lines.json
+# French has its own text, script and line map, and the LLM reads it in French (system_v2_fr.txt):
+#   pak_locres.py ... Localization/Game/fr-FR/Game.locres ... ../../llm/fr-FR.json
+#   build_script.py ../../llm/fr-FR.json ../../llm/script_fr.txt
+#   map_lines.py ../../bake/fr-FR ../../llm/fr-FR.json ../../llm/lines_fr.json
+#   overtone_run.py --out ../../llm/run_fr --bake ../../bake/fr-FR --lines ../../llm/lines_fr.json \
+#       --locres ../../llm/fr-FR.json --script ../../llm/script_fr.txt --system system_v2_fr.txt
+# and step 3 takes it as llm_variant.py ... --fr-runs ../../llm/run_fr, then pack.py without --lang.
 
 # 2. The LLM's reading (resumable; the server needs --slot-save-path)
 python3 -I overtone_run.py --out ../../llm/run_intro --effort low --files '/VO_[A-Z]+_1_[01]_'
