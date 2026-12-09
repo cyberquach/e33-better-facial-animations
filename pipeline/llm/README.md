@@ -24,10 +24,13 @@ python3 -I overtone_run.py --out ../../llm/run_intro --effort low --files '/VO_[
 # 3. Bake and pack a variant (preset from mix.json), then switch to it
 source ../../venv-gpu/bin/gpu-env
 ../../venv-gpu/bin/python llm_variant.py ../../bake ../../bake-llm-balanced ../../llm/run_intro --preset balanced --gpu
-python3 ../pack.py --bake ../../bake-llm-balanced --out ../../variants/llm-balanced --lang en   # the system python, as build.sh: the venv's older numpy packs 2640 lines differently
+python3 ../pack.py --bake ../../bake-llm-balanced --out ../../variants/llm-balanced --lang en --closures-from ../../bake   # the system python, as build.sh: the venv's older numpy packs 2640 lines differently
 cp ../../player/BetterFacialAnimations/data/fr-FR.bfa ../../variants/llm-balanced/
 ../../variant.sh llm-balanced
 ```
+
+`--closures-from` keeps the lip closures of the first bake: with more emotion than Audio2Emotion gives, Audio2Face
+leaves its own lips apart on some m, b and p (see "Lips where Audio2Face has them" in pack.py).
 
 ## Speed
 

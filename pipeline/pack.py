@@ -1,7 +1,7 @@
 """Pack the baked facial animation (bake/<lang>/**/*.npz) into the files the in-game player reads.
 
   python pack.py [--bake ../bake] [--out ../player/BetterFacialAnimations/data] [--lang en fr-FR] [--jobs N]
-                 [--tongue-map tongue_map.json]
+                 [--tongue-map tongue_map.json] [--closures-from ../bake]
 
 The pack holds the whole face as the bake has it: ARKit-52 weights per voice line, plus one table that turns them
 into the MetaHuman CTRL_expressions_* curves the game's faces read. A line's frames cover the speech and, after it,
@@ -11,8 +11,9 @@ the stored values stay 0..1 (ARKit weights) while the curves it produces are fre
   1. Channels are the ARKit poses that move anywhere in the bake (eye look, jaw and mouth sideways and tongue
      never do). The game's pose asset has no row for mouthClose, "lips together while the jaw is open"; here it
      drives mouthLipsTogether{UL,UR,DL,DR}, by as much as it takes to bring the lips of the game's faces as near
-     each other as Audio2Face's own are (see "Lips where Audio2Face has them"). A line baked without lip_gap
-     (lips.py) keeps the solve's mouthClose, limited to jawOpen.
+     each other as Audio2Face's own are, and the poses that lift the upper lip give way where it would rise
+     further than Audio2Face's (see "Lips where Audio2Face has them"). A line baked without lip_gap (lips.py)
+     keeps the solve's mouthClose, limited to jawOpen.
   2. The table is the game's own ARKit pose asset (recon/mapping/mh_arkit_mapping_pose.json): per channel, the
      CTRL curves it moves and by how much, times the curve's curve_gain(). A curve's value is the sum over
      channels of weight x channel value.
@@ -98,44 +99,72 @@ def curve_gain(curve):
 CAP_KNEE, CAP = 0.45, 0.67
 
 
-# Lips where Audio2Face has them. Audio2Face-3D animates NVIDIA's own heads; the ARKit weights are a fit to those, and
-# on the game's MetaHuman faces the same weights leave the lips a few millimetres further apart: where Audio2Face's
-# lips are 1 to 2 mm apart, the game's were 3 to 4 (the jaw parts a MetaHuman's lips more, and only
-# mouthLipsTogether* brings them back together over an open jaw; the ARKit solve never asks for it, because on
-# NVIDIA's heads the pose hardly moves the lips). On m, b and p that is an open mouth. So the lips are not left to
-# the weights: every frame, the opening between the game face's lips is worked out from its own rig (lip_rig.py)
-# and brought down to the opening between Audio2Face's (lips.py's lip_gap), both in units of what a full jawOpen
-# parts the lips by:
+# Lips where Audio2Face has them. Audio2Face-3D animates NVIDIA's own heads; the ARKit weights are a fit to those,
+# and the game's pose asset hands each weight to a MetaHuman control one for one. The poses are not the same shapes.
+# At full weight, on the male face, mouthUpperUp lifts the edge of a MetaHuman's upper lip 10 mm and NVIDIA's 2;
+# mouthShrugUpper 10 and 5; a smile, towards the corners, 12 and 5.5; mouthPress lifts it 5 where NVIDIA's hardly
+# moves (and comes down on the female head). The jaw parts a MetaHuman's lips more, and only mouthLipsTogether*
+# brings them back together over an open jaw; the solve never asks for it, because on NVIDIA's heads the pose hardly
+# moves the lips. Left to the weights, the game's upper lip rose twice as far as Audio2Face's on the male face (4.1
+# against 2.2 mm over speech, 6.0 against 3.2 in a happy line), and its lips stood apart on m, b and p.
 #
-#   1. mouthClose, here the channel that drives mouthLipsTogether{UL,UR,DL,DR}, takes back as much of the jaw's
-#      parting as it takes: none where the lips are no further apart than Audio2Face's, all of it where
-#      Audio2Face's touch.
-#   2. What is left then comes from poses that part the lips of a MetaHuman and not NVIDIA's (EASED); those are
-#      scaled down by as much as it takes. mouthShrugUpper lifts a MetaHuman's upper lip 2 mm off the lower one;
-#      the solve gives Mark's m/b/p 0.18 of mouthUpperUp against 0.7 of mouthRollUpper, which cancel on NVIDIA's
-#      shapes and not here.
+# So the lips are not left to the weights. Every frame, where the game face's lips are is worked out from its own
+# rig (lip_rig.py), at the edges of the lips, where they meet, at five places across the mouth; where Audio2Face's
+# own are is read from the line's skin at the same places (lips.py); and the weights give way until the game's are
+# no higher and no further apart. All of it is in units of what a full jawOpen parts the middle of the lips by.
 #
-# Nothing switches: both steps are continuous in the lip opening, so the game's lips move as Audio2Face's do, frame
-# for frame, and are shut exactly when and as long as its are. Lips that Audio2Face leaves less far apart than the
-# weights do are left alone (the mouth's soft cap is one reason they would be).
+#   1. The upper lip rises nowhere further than Audio2Face's does at its highest place (plus LIFT_ROOM). What
+#      lifts a MetaHuman's lip more than NVIDIA's (LIFTING) is scaled down by as much as it takes; only when that
+#      is not enough, the smile is (SMILE: mouthCornerPull is the smile itself, so it goes last).
+#   2. mouthClose, here the channel that drives mouthLipsTogether{UL,UR,DL,DR}, takes back as much of the jaw's
+#      parting of the middle of the lips as it takes: none where they are no further apart than Audio2Face's, all
+#      of it where Audio2Face's touch.
+#   3. What is left then comes from poses that part the lips of a MetaHuman and not NVIDIA's (PARTING); those are
+#      scaled down by as much as it takes, at every place. Away from the middle the lips may be as far apart as
+#      the middle's are, so this holds the sides at closures and leaves open vowels alone.
 #
-#   TOUCH       the lip_gap at which the head's lips part, seen in its mesh: they lie pressed at rest, and Claire's
-#               still touch at 0.05. The opening to follow is lip_gap beyond that.
-#   JAW_SHARE   mouthClose is worked out against at least this much parting by the jaw (0.3 mm), so that it fades
-#               out over a shut jaw, where it closes nothing, rather than flicker.
+# Nothing switches: every step is continuous in where the lips are, and a step that cannot bring them all the way
+# (its poses at nothing still leave them too high or too far apart) goes as far as it can do some good and no
+# further. Lips that Audio2Face leaves less far apart than the weights do are left alone.
 #
-# Measured on 290 lines: the game's lips are further apart than Audio2Face's by 0.03 mm on average (2.5 mm on the
-# Claire face and 0.9 mm on Mark following the solve alone), and at the start of words in m, b and p (faster-whisper
-# word times) they come within half a millimetre on 85% of Claire's and 92% of Mark's, which is Audio2Face's own 86%
-# and 92%; following the solve it was 12% and 49%. The rest are closures Audio2Face itself stops about a millimetre
-# short. An earlier version (2.8) shut the lips outright whenever Audio2Face's were near, and finished such
-# closures; the lips then moved up to 15 mm in a frame where Audio2Face's move 5, which showed as a snap.
-TOUCH = {"Claire": 0.05, "Mark": 0.01}
+#   TOUCH       the lip_gap at which the head's lips part, seen in its mesh, in the middle and away from it: they
+#               lie pressed at rest, and Claire's still touch at 0.05. The opening to follow is lip_gap beyond that.
+#   JAW_SHARE   mouthClose fades out where it could take back less than this much (0.3 mm), over a shut jaw,
+#               where it closes nothing, rather than flicker.
+#               The rise is measured straight up: a smile pulls a MetaHuman's lip back as it lifts it, and it
+#               bares the teeth as much.
+#   LIFT_ROOM   how much further than Audio2Face's the upper lip may rise (0.6 mm): the two heads' lips are not
+#               the same shape.
+#
+# Until 3.1 the lips were followed at their pivots (the joints 7 mm inside each lip) in the middle of the mouth
+# alone, with step 2 and a shorter list for step 3. A pivot does not move when a lip rolls about it and moves more
+# than the edge when the lips press, so lips the pack took for 0.7 mm apart had edges 1.6 mm apart: where
+# Audio2Face's lips touched, the male face's were over a millimetre apart on 15% of frames, and on 40% in lines
+# rebaked with stronger emotion (pipeline/llm). Nothing held the upper lip but the player's cap on
+# mouthUpperLipRaise, which is not what lifts it most (mouthShrugUpper's jawChinRaiseU is).
+#
+# A line rebaked with other emotion (emotion_variants.py, llm/llm_variant.py) can lose closures the first bake had:
+# fed more emotion than Audio2Emotion ever gives (its channels sum to 1 at most), Audio2Face leaves its own lips
+# apart on up to a fifth of them. --closures-from names the first bake; a line that differs from its line there is
+# then packed with the smaller of the two openings where the first bake's lips were shut, and with its own from
+# where they were CLOSURE (3 mm) open, frame by frame.
+#
+# An earlier version (2.8) shut the lips outright whenever Audio2Face's were near, and finished such closures; the
+# lips then moved up to 15 mm in a frame where Audio2Face's move 5, which showed as a snap.
+PLACES = ("C", "L", "R", "LO", "RO")  # lip_rig.py's and lips.py's: the middle, half way to each corner, 0.7 of the way
+TOUCH = {"Claire": (0.05, 0.035, 0.035, 0.035, 0.035), "Mark": (0.01, 0.0, 0.0, 0.0, 0.0)}
 JAW_SHARE = 0.01
-EASE_STEPS = 8  # halvings in step 2: to 1/256 of a pose's weight, the pack's own step
-EASED = ("mouthLowerDownLeft", "mouthLowerDownRight", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthFunnel",
-         "mouthShrugUpper")
+LIFT_ROOM = 0.02
+CLOSURE = 0.1
+EASE_STEPS = 8  # halvings when a step scales poses down: to 1/256 of a pose's weight, the pack's own step
+LIFTING = ("mouthShrugUpper", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthPressLeft", "mouthPressRight",
+           "mouthDimpleLeft", "mouthDimpleRight")
+SMILE = ("mouthSmileLeft", "mouthSmileRight")
+PARTING = ("mouthLowerDownLeft", "mouthLowerDownRight", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthFunnel",
+           "mouthShrugUpper", "mouthStretchLeft", "mouthStretchRight", "mouthPucker", "mouthRollLower",
+           "mouthRollUpper")
 LIP_RIG = HERE / "lip_rig.npz"
+LIP_ROWS = HERE / "lip_rows.npz"
 
 TONGUE = "tongue:"  # prefix of the tongue channels' names
 # The tongue moves by tongue channels alone, which is how the player tells a line with tongue motion from one
@@ -199,8 +228,9 @@ def rotations(degrees):
 
 
 class Lips:
-    """Where ARKit weights leave the lips of the game's faces: the opening between the middle of the upper and of
-    the lower lip, by the face's rig (lip_rig.py), in units of what a full jawOpen parts them by."""
+    """Where ARKit weights leave the lips of the game's faces, by the face's rig (lip_rig.py): at each of PLACES
+    the opening between the edges of the upper and of the lower lip and how far the upper one has risen, in units
+    of what a full jawOpen parts the middle of the lips by."""
 
     def __init__(self, face):
         with np.load(LIP_RIG) as file:
@@ -224,36 +254,50 @@ class Lips:
         self.psd_controls = np.array([[c for c, _ in terms[i]] + [len(column)] * (most - len(terms[i])) for i in self.live])
         self.psd_weights = np.array([[w for _, w in terms[i]] + [1.0] * (most - len(terms[i])) for i in self.live])
         self.offsets = np.hstack([rig["joints"][:, :len(column)], rig["joints"][:, len(column):][:, self.live]]).T
-        self.chains = [rig[name].astype(int) for name in ("upper", "lower")]
+        self.chains = [[tuple(int(joint) for joint in chain if joint >= 0) for chain in rig[name]] for name in ("upper", "lower")]
+        assert len(self.chains[0]) == len(PLACES), "lip_rig.npz is not of this pack.py: write it again (lip_rig.py)"
         self.rest = self.joints(np.zeros((1, len(ARKIT))))
         open_jaw = np.zeros((1, len(ARKIT)))
         open_jaw[0, JAW_OPEN_COLUMN] = 1.0
-        parted = np.subtract(*[moved - rest for moved, rest in zip(self.joints(open_jaw), self.rest)][::-1])[0]
+        parted = np.subtract(*[moved - rest for moved, rest in zip(self.joints(open_jaw), self.rest)][::-1])[0, 0]
         self.full = np.linalg.norm(parted)
-        self.apart = parted / self.full  # the way the lower lip leaves the upper
+        self.apart = parted / self.full  # the way the lower lip leaves the upper, in the middle of the mouth
+        self.up = np.zeros(3)  # straight up: against the axis the jaw mostly drops along
+        self.up[np.abs(parted).argmax()] = -np.sign(parted[np.abs(parted).argmax()])
 
     def joints(self, weights):
-        """The upper and the lower lip joint's place per frame, (frames, 3) each, in centimetres."""
+        """The upper and the lower lip's edge per frame and place, (frames, places, 3) each, in centimetres."""
         rig = self.rig
         controls = np.hstack([weights @ self.curves, np.ones((len(weights), 1))])
         psd = np.clip((controls[:, self.psd_controls] * self.psd_weights).prod(axis=2), 0.0, 1.0)
         offsets = (np.hstack([controls[:, :-1], psd]) @ self.offsets).reshape(len(controls), len(self.rig["translate"]), 9)
-        places = []
-        for chain in self.chains:
-            place, turn = None, None
-            for joint in chain:
+        placed = {}  # a chain so far -> where it ends and how it is turned there (the chains share their beginnings)
+
+        def end(chain):
+            if chain not in placed:
+                joint = chain[-1]
                 step = rig["translate"][joint] + offsets[:, joint, :3]
                 turned = rig["orient"][joint] @ rotations(offsets[:, joint, 3:6])
-                if place is None:
-                    place, turn = step, turned
+                if len(chain) == 1:
+                    placed[chain] = step, turned
                 else:
-                    place, turn = place + np.einsum("nij,nj->ni", turn, step), turn @ turned
-            places.append(place)
-        return places
+                    place, turn = end(chain[:-1])
+                    placed[chain] = place + np.einsum("nij,nj->ni", turn, step), turn @ turned
+            return placed[chain]
+
+        return [np.stack([end(chain)[0] for chain in chains], axis=1) for chains in self.chains]
+
+    def lips(self, weights):
+        """(gap, lift), (frames, places) each: the opening between the lips' edges, and the upper one's rise,
+        straight up."""
+        upper, lower = (moved - rest for moved, rest in zip(self.joints(weights), self.rest))
+        return (lower - upper) @ self.apart / self.full, upper @ self.up / self.full
 
     def gap(self, weights):
-        upper, lower = (moved - rest for moved, rest in zip(self.joints(weights), self.rest))
-        return (lower - upper) @ self.apart / self.full
+        return self.lips(weights)[0]
+
+    def lift(self, weights):
+        return self.lips(weights)[1]
 
 
 def lips(face):
@@ -262,38 +306,100 @@ def lips(face):
     return LIPS[face]
 
 
-def lips_followed(weights, lip_gap, face):
-    """ARKit weights [frames x 52] that leave the game face's lips no further apart than Audio2Face's are (see
-    "Lips where Audio2Face has them"). mouthClose becomes the lips-together channel."""
+def model_lips(baked, face):
+    """Audio2Face's own lips in a bake file: (lip_gap, rise of the upper lip), (frames, places) each, as lips.py
+    reads them; the rise is None where the file does not say. From the line's skin where it has that (and lips.py
+    has written lip_rows.npz); else the middle's lip_gap and upper_lip stand for every place."""
+    frames = len(baked["arkit"])
+    if "coeff" in baked.files and len(baked["coeff"]) == frames and LIP_ROWS.exists():
+        if face not in LIP_ROW:
+            with np.load(LIP_ROWS) as rows:
+                LIP_ROW[face] = rows[face].astype(np.float64)
+        rows = LIP_ROW[face]
+        assert len(rows) == len(PLACES), "lip_rows.npz is not of this pack.py: write it again (lips.py --rows)"
+        read = (baked["coeff"].astype(np.float64) @ rows.reshape(-1, rows.shape[2]).T).reshape(frames, len(PLACES), 2)
+        return read[:, :, 0], read[:, :, 1]
+    gap = np.repeat(baked["lip_gap"].astype(np.float64)[:, None], len(PLACES), axis=1)
+    lift = -np.repeat(baked["upper_lip"].astype(np.float64)[:, None], len(PLACES), axis=1) if "upper_lip" in baked.files else None
+    return gap, lift
+
+
+def give_way(weights, columns, measure, most):
+    """Scales the poses `columns` down, frame by frame, by as much as it takes to bring measure(weights), (frames,
+    places), to `most` or under at every place: the largest share of them, to 1/256, that does. Where they cannot
+    bring it there, to as near as they can: what is left with them at nothing counts as reached."""
+    over = np.flatnonzero((measure(weights) > most).any(axis=1))
+    if not len(over):
+        return
+    without = weights[over]
+    without[:, columns] = 0.0
+    most = np.maximum(most[over], measure(without))
+    low, high = np.zeros(len(over)), np.ones(len(over))
+    for _ in range(EASE_STEPS):  # the poses work on each other: halve the range rather than draw a line
+        middle = (low + high) / 2
+        tried = weights[over]
+        tried[:, columns] *= middle[:, None]
+        reached = (measure(tried) <= most).all(axis=1)
+        low, high = np.where(reached, middle, low), np.where(reached, high, middle)
+    weights[np.ix_(over, columns)] *= low[:, None]
+
+
+def lips_followed(weights, lip_gap, lift, face):
+    """ARKit weights [frames x 52] that leave the game face's lips no further apart than Audio2Face's are and its
+    upper lip no higher (see "Lips where Audio2Face has them"). lip_gap, lift: model_lips(); with no lift the
+    upper lip is left to the weights. mouthClose becomes the lips-together channel."""
     rig = lips(face)
     weights = np.array(weights, np.float64)
-    opening = np.maximum(np.asarray(lip_gap, np.float64) - TOUCH[face], 0.0)
-    weights[:, MOUTH_CLOSE_COLUMN] = 1.0
-    together = rig.gap(weights)
     weights[:, MOUTH_CLOSE_COLUMN] = 0.0
-    loose = rig.gap(weights)
-    weights[:, MOUTH_CLOSE_COLUMN] = np.clip((loose - opening) / np.maximum(loose - together, JAW_SHARE), 0.0, 1.0)
-    wide = np.flatnonzero(rig.gap(weights) > opening)  # the jaw's share is taken back and the lips are still too far apart
-    low, high = np.zeros(len(wide)), np.ones(len(wide))
-    for _ in range(EASE_STEPS):  # the eased poses work on each other: halve the range rather than draw a line
+    if lift is not None:
+        most = np.repeat(np.maximum(lift.max(axis=1), 0.0)[:, None] + LIFT_ROOM, len(PLACES), axis=1)
+        give_way(weights, LIFTING_COLUMNS, rig.lift, most)
+        give_way(weights, SMILE_COLUMNS, rig.lift, most)
+    opening = np.maximum(np.asarray(lip_gap, np.float64) - TOUCH[face], 0.0)
+    opening = np.maximum(opening, opening[:, :1])  # the sides: no further apart than the middle, or than they are
+    weights[:, MOUTH_CLOSE_COLUMN] = 1.0
+    together = rig.gap(weights)[:, 0]
+    weights[:, MOUTH_CLOSE_COLUMN] = 0.0
+    loose = rig.gap(weights)[:, 0]
+    wide = np.flatnonzero(loose > opening[:, 0])
+    low, high = np.zeros(len(wide)), np.ones(len(wide))  # the least of it that brings the middle of the lips there
+    for _ in range(EASE_STEPS):  # what it takes back is not in proportion: over an open jaw the first half does most
         middle = (low + high) / 2
-        eased = weights[wide]
-        eased[:, EASED_COLUMNS] *= middle[:, None]
-        near = rig.gap(eased) <= opening[wide]
-        low, high = np.where(near, middle, low), np.where(near, high, middle)
-    weights[np.ix_(wide, EASED_COLUMNS)] *= low[:, None]
+        tried = weights[wide]
+        tried[:, MOUTH_CLOSE_COLUMN] = middle
+        near = rig.gap(tried)[:, 0] <= opening[wide, 0]
+        low, high = np.where(near, low, middle), np.where(near, middle, high)
+    weights[wide, MOUTH_CLOSE_COLUMN] = high * np.clip((loose - together)[wide] / JAW_SHARE, 0.0, 1.0)
+    give_way(weights, PARTING_COLUMNS, rig.gap, opening)  # the jaw's share is taken back; what is still too far apart
     return weights
 
 
-def tuned(baked):
-    """A bake file's ARKit weights as the pack has them: balanced(), then lips_followed()."""
+def tuned(baked, first=None):
+    """A bake file's ARKit weights as the pack has them: balanced(), then lips_followed(). first: the same line in
+    the first bake, for a line baked again (--closures-from); its lips' openings count where they are smaller."""
     face = json.loads(str(baked["meta"]))["face"]
     weights = balanced(baked["arkit"].astype(np.float32), face)
     if "lip_gap" in baked.files:
-        return lips_followed(weights, baked["lip_gap"], face).astype(np.float32)
+        lip_gap, lift = model_lips(baked, face)
+        if first is not None and "lip_gap" in first.files and len(first["arkit"]) == len(weights):
+            before = model_lips(first, face)[0]
+            # all of the first bake's where its lips touched, none of it from CLOSURE of opening on: its vowels
+            # are not this bake's
+            near = 1.0 - np.clip((before[:, :1] - TOUCH[face][0]) / CLOSURE, 0.0, 1.0)
+            lip_gap = np.minimum(lip_gap, lip_gap + (before - lip_gap) * near)
+        return lips_followed(weights, lip_gap, lift, face).astype(np.float32)
     # baked before lips.py: what the solve gave for mouthClose, which is close to nothing
     weights[:, MOUTH_CLOSE_COLUMN] = np.minimum(weights[:, MOUTH_CLOSE_COLUMN], weights[:, JAW_OPEN_COLUMN])
     return weights
+
+
+def first_bake_of(npz_path):
+    """The file of the same line in the bake --closures-from names, if this line differs from it."""
+    if CLOSURES_FROM is None:
+        return None
+    bake, first = CLOSURES_FROM
+    path = first / npz_path.resolve().relative_to(bake)
+    return path if path.exists() and not path.samefile(npz_path) else None
 
 
 def load_line(npz_path):
@@ -301,9 +407,14 @@ def load_line(npz_path):
 
     The tuned() ARKit weights, then the tongue curves (zero when the line has none).
     """
+    first_path = first_bake_of(npz_path)
     with np.load(npz_path) as baked:
         meta = json.loads(str(baked["meta"]))
-        weights = tuned(baked)
+        if first_path is None:
+            weights = tuned(baked)
+        else:
+            with np.load(first_path) as first:
+                weights = tuned(baked, first)
         tongue = tongue_map.values(baked, TONGUE_MAPPING)
     if tongue is None:
         tongue = np.zeros((len(weights), len(tongue_map.CURVES)), np.float32)
@@ -365,11 +476,12 @@ def short_names(names):
     return b"".join(struct.pack("<B", len(name)) + name.encode() for name in names)
 
 
-def use_tongue_mapping(mapping):
+def use_tongue_mapping(mapping, closures_from=None):
     """In the main process and in every worker: a worker does not get it by itself unless it is forked, and since
-    Python 3.14 it is not."""
-    global TONGUE_MAPPING
+    Python 3.14 it is not. closures_from: (the bake being packed, the first bake), see first_bake_of()."""
+    global TONGUE_MAPPING, CLOSURES_FROM
     TONGUE_MAPPING = mapping
+    CLOSURES_FROM = closures_from
 
 
 def pack_language(bake_dir, out_path, jobs):
@@ -379,7 +491,7 @@ def pack_language(bake_dir, out_path, jobs):
     names = channel_names()
     beats_path = bake_dir / "beats.json"
     beats = json.loads(beats_path.read_text()) if beats_path.exists() else {}
-    with multiprocessing.Pool(jobs, initializer=use_tongue_mapping, initargs=(TONGUE_MAPPING,)) as pool:
+    with multiprocessing.Pool(jobs, initializer=use_tongue_mapping, initargs=(TONGUE_MAPPING, CLOSURES_FROM)) as pool:
         moving_per_line = np.array(pool.map(moving_columns, paths, chunksize=64))
         moving = moving_per_line.any(axis=0)
         columns = [i for i in range(len(names)) if moving[i]]
@@ -415,8 +527,12 @@ def main():
     parser.add_argument("--lang", nargs="+", default=["en", "fr-FR"])
     parser.add_argument("--jobs", type=int, default=None)
     parser.add_argument("--tongue-map", type=pathlib.Path, default=tongue_map.FIT)
+    parser.add_argument("--closures-from", type=pathlib.Path,
+                        help="the first bake, when --bake is one of its lines baked again with other emotion: such a "
+                             "line's lips are never further apart than they were in the first bake")
     args = parser.parse_args()
-    use_tongue_mapping(tongue_map.load(args.tongue_map))
+    closures_from = (args.bake.resolve(), args.closures_from.resolve()) if args.closures_from else None
+    use_tongue_mapping(tongue_map.load(args.tongue_map), closures_from)
     if TONGUE_MAPPING is None:
         print(f"no tongue mapping ({args.tongue_map}): every line gets the game's tongue")
     for lang in args.lang:
@@ -424,10 +540,12 @@ def main():
 
 
 TONGUE_MAPPING = None  # see use_tongue_mapping()
+CLOSURES_FROM = None
 MOUTH_CLOSE_COLUMN = ARKIT.index("mouthClose")
 JAW_OPEN_COLUMN = ARKIT.index("jawOpen")
-EASED_COLUMNS = [ARKIT.index(name) for name in EASED]
+LIFTING_COLUMNS, SMILE_COLUMNS, PARTING_COLUMNS = ([ARKIT.index(name) for name in names] for names in (LIFTING, SMILE, PARTING))
 LIPS = {}  # face -> Lips, made when first needed (in every worker)
+LIP_ROW = {}  # face -> its rows of lip_rows.npz, likewise
 CAPPED_COLUMNS = [i for i, name in enumerate(ARKIT) if name.startswith(("jaw", "mouth"))]
 # One eyelid stuck half shut: on the Claire face (every female speaker) the bake's eyeSquintLeft
 # averages 0.30 against eyeSquintRight 0.06, and reaches 1.0 alone on strong lines; Mark's are even. Claire's squint

@@ -1,19 +1,25 @@
 """What the game's faces do with their lips, as far as the packer needs it: pipeline/lip_rig.npz.
 
 Audio2Face-3D animates NVIDIA's own heads, and the bake's ARKit weights are a fit to those. On the game's MetaHuman
-faces the same weights leave the lips somewhere else: a few millimetres apart where Audio2Face's touch. To put them
-where Audio2Face has them, pack.py has to know where a set of CTRL_expressions_* curves leaves a MetaHuman's lips.
-That is in the face's rig: every face mesh of the game (Sandfall/Content/MetaHumans/<Name>/Face/<name>_FaceMesh)
-carries its MetaHuman DNA, whose behaviour part says how the controls move the face's joints. This reads it and
-keeps the little that moves the two joints in the middle of the lips (FACIAL_C_LipUpper, FACIAL_C_LipLower): their
-chains of parent joints, and for those the rest pose and the matrix from controls to joint offsets, with the
-correctives ("psd": products of controls, such as jawOpen x mouthLipsTogether) that feed it.
+faces the same weights leave the lips somewhere else: apart where Audio2Face's touch, and the upper lip higher. To
+put them where Audio2Face has them, pack.py has to know where a set of CTRL_expressions_* curves leaves a
+MetaHuman's lips. That is in the face's rig: every face mesh of the game
+(Sandfall/Content/MetaHumans/<Name>/Face/<name>_FaceMesh) carries its MetaHuman DNA, whose behaviour part says how
+the controls move the face's joints. This reads it and keeps the little that moves the edges of the lips, where they
+meet, at five places across the mouth (PLACES): for each place the upper and the lower lip's edge joint, their chains
+of parent joints, and for those the rest pose and the matrix from controls to joint offsets, with the correctives
+("psd": products of controls, such as jawOpen x mouthLipsTogether) that feed it.
+
+The edge joints are FACIAL_*_Lip*2: at rest an upper and a lower one lie within 0.3 mm of each other. Their parents
+(FACIAL_C_LipUpper, ...) are the lips' pivots, 7 mm from the edge inside each lip; the pack was fitted on those
+until 3.1, and they do not see what turns a lip about its pivot (the rolls) and overrate what moves the pivots
+together (the presses): pivots 0.7 mm apart had edges 1.6 mm apart.
 
   tools/retoc/.../retoc to-legacy --filter /Lune_FaceMesh <game>/Sandfall/Content/Paks <folder>     (and /verso_FaceMesh)
   python lip_rig.py --claire <folder>/.../Lune_FaceMesh.uexp --mark <folder>/.../verso_FaceMesh.uexp
 
 One face stands for each Audio2Face head (Claire: every female speaker, Mark: every male one). Measured on Sciel's,
-Gustave's and Renoir's rigs, lips fitted on Lune's or Verso's land within 0.2 mm of where they do there.
+Gustave's and Renoir's rigs, lips fitted on Lune's or Verso's land within 0.2 mm of where they do there (pivots).
 
 The file, per head (arrays are named <head>_<name>):
   controls   (c,)        the CTRL_expressions_* curves that matter, as the pack names them
@@ -24,7 +30,8 @@ The file, per head (arrays are named <head>_<name>):
                          as offsets from rest, from the controls followed by the correctives
   translate  (j, 3)      a joint's place at rest, in its parent
   orient     (j, 3, 3)   and its rotation there; a joint's rotation is orient x the offset's
-  upper, lower           the joints (rows of the above) from the root to the upper and to the lower lip
+  upper, lower  (places, n)  per place of PLACES the joints (rows of the above) from the root to the upper and to
+                         the lower lip's edge; a shorter chain is filled up with -1
 """
 import argparse
 import pathlib
@@ -34,7 +41,12 @@ import numpy as np
 
 OUT = pathlib.Path(__file__).resolve().parent / "lip_rig.npz"
 PREFIX, RAW_PREFIX = "CTRL_expressions_", "CTRL_expressions."
-LIPS = ("FACIAL_C_LipUpper", "FACIAL_C_LipLower")
+# Where across the mouth the lips are followed, and the upper and the lower lip's edge joint there: the middle, half
+# way to each corner and 0.7 of the way (lips.py reads Audio2Face's heads at the same places, PLACES there).
+PLACES = {"C": ("FACIAL_C_LipUpper2", "FACIAL_C_LipLower2"),
+          "L": ("FACIAL_L_LipUpper2", "FACIAL_L_LipLower2"), "R": ("FACIAL_R_LipUpper2", "FACIAL_R_LipLower2"),
+          "LO": ("FACIAL_L_LipUpperOuter2", "FACIAL_L_LipLowerOuter2"),
+          "RO": ("FACIAL_R_LipUpperOuter2", "FACIAL_R_LipLowerOuter2")}
 
 
 class Reader:
@@ -120,8 +132,8 @@ def rotation(degrees):
 
 def lip_rig(dna):
     """The arrays described at the top, for one face."""
-    chains = []
-    for name in LIPS:
+    chains = []  # upper then lower, place by place
+    for name in (joint for pair in PLACES.values() for joint in pair):
         chain = [dna["joints"].index(name)]
         while dna["parents"][chain[-1]] != chain[-1]:
             chain.append(int(dna["parents"][chain[-1]]))
@@ -150,9 +162,14 @@ def lip_rig(dna):
         "joints": inputs[:, columns].astype(np.float32),
         "translate": dna["translate"][kept].astype(np.float32),
         "orient": rotation(dna["rotate"][kept]).astype(np.float32),
-        "upper": np.array([row[joint] for joint in chains[0]]),
-        "lower": np.array([row[joint] for joint in chains[1]]),
+        "upper": filled([[row[joint] for joint in chain] for chain in chains[0::2]]),
+        "lower": filled([[row[joint] for joint in chain] for chain in chains[1::2]]),
     }
+
+
+def filled(chains):
+    """Chains of different lengths as one array, the shorter ones filled up with -1."""
+    return np.array([chain + [-1] * (max(map(len, chains)) - len(chain)) for chain in chains])
 
 
 def main():

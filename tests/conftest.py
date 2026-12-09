@@ -121,7 +121,8 @@ def write_made_up_bake(folder, mapping, lines=ENGLISH_LINES):
             beat = seconds * 9
             least = np.array([-0.03, 0.06, 0.125, 0.2])[(beat // np.pi).astype(int) % 4]
             arrays["lip_gap"] = (least + 1.5 * np.maximum(np.sin(beat) ** 2 - 0.15, 0)).astype(np.float16)
-            arrays["upper_lip"] = (0.1 * np.cos(beat) ** 2).astype(np.float16)
+            # its upper lip comes down as they meet and rises as they part (upper_lip counts downwards)
+            arrays["upper_lip"] = (0.1 * np.cos(beat) ** 2 - 0.3 * np.sin(beat) ** 2).astype(np.float16)
         if tongue:
             fit = mapping[face]
             reach = 3 * max(fit["scale"])

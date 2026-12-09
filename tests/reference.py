@@ -1,7 +1,7 @@
 """What a pack should hold, worked out from the bake another way than the packer and the player do: a reader written
 from the format description alone, and the curves, beats, speech length and tongue computed straight from the bake
 with the game's pose asset and the tongue mapping. Only the packer's tuning (soft cap, squint, gains, and how the lips
-are brought to Audio2Face's opening; where the rig leaves the lips is worked out here again) is shared.
+are brought to where Audio2Face has them; where the rig leaves the lips is worked out here again) is shared.
 """
 import json
 import pathlib
@@ -10,7 +10,8 @@ import struct
 import numpy as np
 
 import tongue_map
-from pack import ARKIT, EASE_STEPS, EASED, JAW_SHARE, LIP_RIG, TOUCH, balanced, curve_gain
+from pack import (ARKIT, CLOSURE, EASE_STEPS, JAW_SHARE, LIFT_ROOM, LIFTING, LIP_RIG, LIP_ROWS, PARTING, PLACES, SMILE, TOUCH,
+                  balanced, curve_gain)
 
 MAPPING = pathlib.Path(__file__).resolve().parents[1] / "recon/mapping/mh_arkit_mapping_pose.json"
 STILL = 0.02  # pack.py leaves out channels that never exceed this
@@ -108,7 +109,8 @@ def turn(x, y, z):
 
 
 class Rig:
-    """The game face's lips by its rig (pipeline/lip_rig.npz, described in lip_rig.py), one frame at a time."""
+    """The game face's lips by its rig (pipeline/lip_rig.npz, described in lip_rig.py), one frame at a time: the
+    edges of the upper and of the lower lip at each of PLACES."""
 
     def __init__(self, face):
         with np.load(LIP_RIG) as file:
@@ -116,32 +118,42 @@ class Rig:
         self.controls = [str(control) for control in self.rig["controls"]]
         self.rest = self.lip_joints({})
         open_jaw = self.lip_joints({"CTRL_expressions_jawOpen": 1.0})
-        self.parted = (open_jaw[1] - self.rest[1]) - (open_jaw[0] - self.rest[0])
+        self.parted = (open_jaw[1][0] - self.rest[1][0]) - (open_jaw[0][0] - self.rest[0][0])  # in the middle
+        self.up = np.zeros(3)  # against the axis the jaw mostly drops along
+        self.up[np.abs(self.parted).argmax()] = -np.sign(self.parted[np.abs(self.parted).argmax()])
 
     def lip_joints(self, curves):
-        """The upper and the lower lip joint's place, for {curve: value}."""
+        """The upper and the lower lip's edge at every place, (places, 3) each, for {curve: value}."""
         rig = self.rig
-        values = [float(curves.get(control, 0.0)) for control in self.controls]
-        products = [1.0] * int(rig["psd_count"])
-        for number, control, weight in rig["psd"]:
-            products[int(number)] *= values[int(control)] * float(weight)
-        inputs = np.array(values + [min(max(product, 0.0), 1.0) for product in products])
-        offsets = rig["joints"].astype(np.float64) @ inputs
-        places = []
-        for chain in (rig["upper"], rig["lower"]):
-            place, frame = np.zeros(3), np.eye(3)
-            for joint in chain:
-                moved = offsets[joint * 9:joint * 9 + 6]
-                place = place + frame @ (rig["translate"][joint] + moved[:3])
-                frame = frame @ rig["orient"][joint] @ turn(*moved[3:])
-            places.append(place)
-        return places
+        values = np.array([float(curves.get(control, 0.0)) for control in self.controls])
+        products = np.ones(int(rig["psd_count"]))
+        np.multiply.at(products, rig["psd"][:, 0].astype(int), values[rig["psd"][:, 1].astype(int)] * rig["psd"][:, 2])
+        offsets = rig["joints"].astype(np.float64) @ np.concatenate([values, np.clip(products, 0.0, 1.0)])
+        lips = []
+        for chains in (rig["upper"], rig["lower"]):
+            places = []
+            for chain in chains:
+                place, frame = np.zeros(3), np.eye(3)
+                for joint in chain[chain >= 0]:
+                    moved = offsets[joint * 9:joint * 9 + 6]
+                    place = place + frame @ (rig["translate"][joint] + moved[:3])
+                    frame = frame @ rig["orient"][joint] @ turn(*moved[3:])
+                places.append(place)
+            lips.append(np.array(places))
+        return lips
+
+    def lips(self, curves):
+        """Per place the opening between the lips and how far the upper one has risen (straight up), both in units
+        of what a full jawOpen parts the middle of the lips by."""
+        upper, lower = (moved - rest for moved, rest in zip(self.lip_joints(curves), self.rest))
+        length = np.linalg.norm(self.parted)
+        return (lower - upper) @ self.parted / length ** 2, upper @ self.up / length
 
     def gap(self, curves):
-        """The opening between the lips, in units of what a full jawOpen parts them by."""
-        upper, lower = self.lip_joints(curves)
-        length = np.linalg.norm(self.parted)
-        return float(((lower - self.rest[1]) - (upper - self.rest[0])) @ self.parted / length ** 2)
+        return self.lips(curves)[0]
+
+    def lift(self, curves):
+        return self.lips(curves)[1]
 
 
 class Poses:
@@ -163,37 +175,90 @@ class Poses:
         return out
 
 
-def expected_weights(weights, lip_gap, face):
-    """The balanced ARKit weights with the lips seen to (pack.py, "Lips where Audio2Face has them"): with lips.py's
-    lip_gap, mouthClose takes back as much of the jaw's parting of the game face's lips as brings them to
-    Audio2Face's opening, and the EASED poses give way for what is left; without it (a bake older than lips.py),
-    mouthClose is the solve's, limited to jawOpen."""
+def model_lips(baked, face, first=None):
+    """Audio2Face's own lips in a bake file, per frame and place: (lip_gap, rise of the upper lip or None), or None
+    for a bake older than lips.py. From the skin coefficients by lips.py's rows where the file has them, else the
+    middle's lip_gap and upper_lip (which counts downwards) at every place. first: the line's file in the first
+    bake (pack.py --closures-from): where its lips touched its lip_gap counts if smaller, fading out by CLOSURE."""
+    if "lip_gap" not in baked.files:
+        return None
+    frames = len(baked["arkit"])
+    if "coeff" in baked.files and len(baked["coeff"]) == frames and LIP_ROWS.exists():
+        with np.load(LIP_ROWS) as rows:
+            read = np.einsum("fk,prk->fpr", baked["coeff"].astype(np.float64), rows[face].astype(np.float64))
+        gap, lift = read[:, :, 0], read[:, :, 1]
+    else:
+        gap = np.tile(baked["lip_gap"].astype(np.float64)[:, None], len(PLACES))
+        lift = -np.tile(baked["upper_lip"].astype(np.float64)[:, None], len(PLACES)) if "upper_lip" in baked.files else None
+    if first is not None and "lip_gap" in first.files and len(first["arkit"]) == frames:
+        before = model_lips(first, face)[0]
+        shut = 1.0 - np.clip((before[:, :1] - TOUCH[face][0]) / CLOSURE, 0.0, 1.0)
+        gap = np.minimum(gap, gap + (before - gap) * shut)
+    return gap, lift
+
+
+def lip_limits(model, face):
+    """What the pack holds the game face's lips to, per frame and place: the largest opening (Audio2Face's past
+    where its lips touch; away from the middle the middle's if that is larger) and the highest the upper lip may
+    be (Audio2Face's highest place, at least its rest, and LIFT_ROOM; None when the bake does not say)."""
+    gap, lift = model
+    opening = np.maximum(gap - TOUCH[face], 0.0)
+    opening = np.maximum(opening, opening[:, :1])
+    highest = None if lift is None else np.tile((np.maximum(lift.max(axis=1), 0.0) + LIFT_ROOM)[:, None], len(PLACES))
+    return opening, highest
+
+
+def expected_weights(weights, model, face, lifted=False):
+    """The balanced ARKit weights with the lips seen to (pack.py, "Lips where Audio2Face has them"). model:
+    model_lips(). The LIFTING poses and then the smile give way until the upper lip is no higher than Audio2Face's;
+    mouthClose takes back as much of the jaw's parting of the middle of the lips as brings them to Audio2Face's
+    opening; the PARTING poses give way for what is left, at every place. Without a model (a bake older than
+    lips.py), mouthClose is the solve's, limited to jawOpen. lifted: stop after the upper lip (mouthClose at 0)."""
     weights = weights.copy()
     close = ARKIT.index("mouthClose")
-    if lip_gap is None:
+    if model is None:
         weights[:, close] = np.minimum(weights[:, close], weights[:, ARKIT.index("jawOpen")])
         return weights
     rig, poses = Rig(face), Poses()
-    eased = [ARKIT.index(pose) for pose in EASED]
+    lifting, smile, parting = ([ARKIT.index(pose) for pose in names] for names in (LIFTING, SMILE, PARTING))
+    openings, highest = lip_limits(model, face)
 
-    def gap(frame, **changed):
-        frame = frame.copy()
-        if "close" in changed:
-            frame[close] = changed["close"]
-        if "eased" in changed:
-            frame[eased] *= changed["eased"]
-        return rig.gap(poses.curves(frame))
+    def give_way(frame, columns, measure, most):
+        """The largest share of the poses, to 1/256, that leaves the measure at `most` or under at every place, or
+        as near as the poses can bring it."""
+        def measured(share):
+            tried = frame.copy()
+            tried[columns] *= share
+            return measure(poses.curves(tried))
+        if (measured(1.0) <= most).all():
+            return
+        most = np.maximum(most, measured(0.0))
+        share = 0.0
+        for step in range(1, EASE_STEPS + 1):
+            if (measured(share + 0.5 ** step) <= most).all():
+                share += 0.5 ** step
+        frame[columns] *= share
 
-    for frame, model_gap in zip(weights, lip_gap):
-        opening = max(model_gap - TOUCH[face], 0.0)
-        loose, together = gap(frame, close=0.0), gap(frame, close=1.0)
-        frame[close] = min(max((loose - opening) / max(loose - together, JAW_SHARE), 0.0), 1.0)
-        if gap(frame) > opening:  # the largest share of the eased poses, to 1/256, that leaves the lips near enough
-            share = 0.0
+    for number, frame in enumerate(weights):
+        frame[close] = 0.0
+        if highest is not None:
+            give_way(frame, lifting, rig.lift, highest[number])
+            give_way(frame, smile, rig.lift, highest[number])
+        if lifted:
+            continue
+        opening = openings[number]
+        loose = rig.gap(poses.curves(frame))[0]
+        frame[close] = 1.0
+        together = rig.gap(poses.curves(frame))[0]
+        frame[close] = 0.0
+        if loose > opening[0]:  # the least of it, to 1/256, that brings the middle there; all of it if none does
+            least = 1.0
             for step in range(1, EASE_STEPS + 1):
-                if gap(frame, eased=share + 0.5 ** step) <= opening:
-                    share += 0.5 ** step
-            frame[eased] *= share
+                frame[close] = least - 0.5 ** step
+                if rig.gap(poses.curves(frame))[0] <= opening[0]:
+                    least -= 0.5 ** step
+            frame[close] = least * min(max((loose - together) / JAW_SHARE, 0.0), 1.0)  # fading out over a shut jaw
+        give_way(frame, parting, rig.gap, opening)
     return weights
 
 
@@ -207,8 +272,8 @@ def expected_curves(npz_path, curves, tongue_mapping):
         face = json.loads(str(baked["meta"]))["face"]
         weights = balanced(baked["arkit"].astype(np.float64), face)
         tongue = tongue_map.values(baked, tongue_mapping)
-        lip_gap = baked["lip_gap"].astype(np.float64) if "lip_gap" in baked.files else None
-    weights = expected_weights(weights, lip_gap, face)
+        model = model_lips(baked, face)
+    weights = expected_weights(weights, model, face)
     values = np.zeros((len(weights), len(curves)))
     for i, curve in enumerate(tongue_map.CURVES if tongue is not None else []):
         if curve in curves:
