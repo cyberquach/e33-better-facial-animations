@@ -525,7 +525,8 @@ def main():
     parser.add_argument("--bake", type=pathlib.Path, default=ROOT / "bake")
     parser.add_argument("--out", type=pathlib.Path, default=ROOT / "player/BetterFacialAnimations/data")
     parser.add_argument("--lang", nargs="+", default=["en", "fr-FR"])
-    parser.add_argument("--jobs", type=int, default=None)
+    parser.add_argument("--jobs", type=int, default=min(6, os.cpu_count() or 1),
+                        help="workers; each holds about 1 GB")
     parser.add_argument("--tongue-map", type=pathlib.Path, default=tongue_map.FIT)
     parser.add_argument("--closures-from", type=pathlib.Path,
                         help="the first bake, when --bake is one of its lines baked again with other emotion: such a "
