@@ -77,8 +77,8 @@ whom in a conversation (`main.cpp`). That part is checked by playing.
 ./build.sh
 ```
 
-builds the DLL, packs the face data from the bake in `bake/` (or `BAKE`; 4.2 is
-`BAKE=bake-llm-authored-clear CLOSURES_FROM=bake ./build.sh`, the bake `pipeline/llm/` makes) (or keeps the packs that are there when there is no
+builds the DLL, packs the face data from the bake in `bake/` (or `BAKE`; 4.3 is
+`BAKE=bake-llm-authored-only CLOSURES_FROM=bake ./build.sh`, the bake `pipeline/llm/` makes) (or keeps the packs that are there when there is no
 bake), runs the tests and writes the two zips a player installs to `build/`: the mod alone, and the mod with
 UE4SS 4.0.0. It ends by saying how to install one from nothing. It refuses to make the zips while the tests fail or
 the config is not the release config. The version is `ModVersion` in `player/src/main.cpp`.

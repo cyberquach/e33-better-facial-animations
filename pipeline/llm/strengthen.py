@@ -1,25 +1,27 @@
-"""Makes the LLM's answers on the lines the game's animators posed stronger, without asking the LLM again.
+"""Sets how strong the LLM's answers are on the lines the game's animators posed, without asking the LLM again.
 
-    python3 -I strengthen.py <run> <out run> --authored ../../llm/authored.json [--mean 0.70] [--under 0.35]
+    python3 -I strengthen.py <run> <out run> --authored ../../llm/authored.json [--mean 0.70 | --median 0.50] [--under 0.35]
 
 Copies overtone_run.py's output folder <run> to <out run>. On every line with an expression of the animators' other
 than Neutral, all the LLM's weights ("overtone", each phrase's, "after") are multiplied by one gain and held at 1; the
-gain is the one that brings the mean of those lines' strongest channel to --mean (without --mean: no gain). Other
-lines are copied as they are.
+gain is the one that brings the mean of those lines' strongest channel to --mean, or their median to --median,
+up or down (without either: no gain). Other lines are copied as they are.
 
 A smile and a sorrow at the same strength cancel on the face. So on those lines the channels of the other kind than
 the strongest one (smiling: joy, cheekiness; dark: sadness, grief, fear, anger, disgust, pain) are also held to
 --under times the strongest, and are named in "damp_hard", which makes llm_variant.py keep only a little of
 Audio2Emotion's track on them.
 """
-import argparse, json, pathlib, re
+import argparse, json, pathlib, re, statistics
 
 CH = ("amazement", "anger", "cheekiness", "disgust", "fear", "grief", "joy", "outofbreath", "pain", "sadness")
 ap = argparse.ArgumentParser()
 ap.add_argument("run", type=pathlib.Path)
 ap.add_argument("out", type=pathlib.Path)
 ap.add_argument("--authored", type=pathlib.Path, required=True)
-ap.add_argument("--mean", type=float)
+target = ap.add_mutually_exclusive_group()
+target.add_argument("--mean", type=float)
+target.add_argument("--median", type=float)
 ap.add_argument("--under", type=float, default=0.35)
 a = ap.parse_args()
 
@@ -35,12 +37,13 @@ weights = lambda o: {c: v for c, v in o.items() if c in CH and isinstance(v, (in
 mine = [l for f, j in files.items() if isinstance(j, dict) for l in j.get("lines", [])
         if (f.relative_to(a.run).parts[0], l.get("id")) in posed and weights(l.get("overtone"))]
 peaks = [max(weights(l["overtone"]).values()) for l in mine]
-mean = lambda g: sum(min(1, p * g) for p in peaks) / len(peaks)
-low, high = 1.0, 20.0
-for _ in range(60 if a.mean else 0):
+middle, wanted = (statistics.median, a.median) if a.median else (statistics.mean, a.mean)
+level = lambda g: middle([min(1, p * g) for p in peaks])
+low, high = 0.0, 20.0
+for _ in range(60 if wanted else 0):
     mid = (low + high) / 2
-    low, high = (mid, high) if mean(mid) < a.mean else (low, mid)
-gain = high if a.mean and mean(1) < a.mean else 1.0
+    low, high = (mid, high) if level(mid) < wanted else (low, mid)
+gain = high if wanted else 1.0
 
 
 KINDS = ({"joy", "cheekiness"}, {"sadness", "grief", "fear", "anger", "disgust", "pain"})
@@ -69,5 +72,5 @@ for f, j in files.items():
     to = a.out / f.relative_to(a.run)
     to.parent.mkdir(parents=True, exist_ok=True)
     to.write_text(json.dumps(j, ensure_ascii=False, indent=1))
-print(f"{len(mine)} posed lines: strongest channel's mean {sum(peaks) / len(peaks):.3f} -> {mean(gain):.3f} "
+print(f"{len(mine)} posed lines: strongest channel's {middle.__name__} {level(1):.3f} -> {level(gain):.3f} "
       f"(gain {gain:.3f}, {sum(p * gain >= 1 for p in peaks)} lines at 1)")

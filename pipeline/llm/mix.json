@@ -112,6 +112,62 @@
       "use_after": true,
       "cap": 0.85,
       "cap_keeps_shape": true
+    },
+    "balanced-cap77": {
+      "_about": "balanced-cap85 with the cap at 0.77, and amazement's at 0.7: a fully shocked face looks comical in the game.",
+      "blend": "additive",
+      "audio_weight": 1.0,
+      "llm_scale": 1.5,
+      "damp": 0.5,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 0.77,
+      "cap_channel": {
+        "amazement": 0.7
+      }
+    },
+    "authored-cap77": {
+      "_about": "authored with the cap at 0.77, and amazement's at 0.7: a fully shocked face looks comical in the game.",
+      "blend": "additive",
+      "audio_weight": 1.0,
+      "llm_scale": 1.5,
+      "damp": 0.5,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 0.77,
+      "cap_keeps_shape": true,
+      "cap_channel": {
+        "amazement": 0.7
+      }
+    },
+    "authored-only": {
+      "_about": "The LLM's weights as they are, for the conversations it directed with the game's own animation direction: no Audio2Emotion added and no scale. The LLM was shown both the animators' pose and Audio2Emotion's reading, so adding the latter counts it twice. Caps as authored-cap77.",
+      "blend": "additive",
+      "audio_weight": 0.0,
+      "llm_scale": 1.0,
+      "damp": 0.5,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 0.77,
+      "cap_keeps_shape": true,
+      "cap_channel": {
+        "amazement": 0.7
+      }
     }
   }
 }

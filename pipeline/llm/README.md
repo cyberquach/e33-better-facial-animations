@@ -71,6 +71,29 @@ stronger (`llm-authored70`): too strong in the game.
 `balanced-cap85` with `cap_keeps_shape`: these answers have several strong channels on a line, and cutting each off
 at the cap would level them.
 
+### 4.3: the LLM alone in those conversations, and lower caps
+
+In game the 4.2 faces were too strong: Audio2Emotion's track was added to an LLM reading that had already been shown
+that track and the animators' pose, so most lines ended at the cap. For 4.3:
+
+```bash
+python3 -I strengthen.py ../../llm/run_ds_authored ../../llm/run_ds_authored_med50 --authored ../../llm/authored.json --median 0.5
+O=../../bake-llm-authored-med50-cap77                                # French: the same, on run_ds_authored_fr
+../../venv-gpu/bin/python llm_variant.py ../../bake $O ../../llm/run_ds_authored_med50 \
+    --fr-runs ../../llm/run_ds_authored_med50_fr --preset authored-cap77 --gpu
+../../venv-gpu/bin/python llm_variant.py ../../bake $O ../../llm/run_ds_flash --fr-runs ../../llm/run_ds_flash_fr \
+    --preset balanced-cap77 --cap-rest --gpu
+../../venv-gpu/bin/python llm_variant.py ../../bake ../../bake-llm-authored-only ../../llm/run_ds_authored_med50 \
+    --fr-runs ../../llm/run_ds_authored_med50_fr --over $O --preset authored-only --gpu
+```
+
+- `strengthen.py --median 0.5` scales the posed lines so that the median of their strongest channel is 0.5.
+- The `-cap77` presets hold every channel at 0.77 and amazement at 0.7 (`cap_channel`: a fully shocked face looked
+  comical). `--cap-rest` bakes again, capped, the lines no LLM directed whose Audio2Emotion track goes over the cap
+  (battle lines reached 0.98).
+- Preset `authored-only` is the LLM's weights as they are, with no Audio2Emotion added and no scale, for the
+  conversations directed with the animators' poses. The other conversations keep the additive mix.
+
 ## Speed
 
 The system message (instructions, the ~100k-token script, the answer format) is identical for every request.

@@ -25,7 +25,8 @@ THE MIX, per frame t and channel c (A = Audio2Emotion's track as baked, L = the 
           prompt scale, where 0.3 is "clearly visible", to Audio2Emotion's, whose top channel is ~0.85; average
           shrinks both and mutes the face. Presets without "blend" read audio_motion_only: true = motion.)
   clipped to 0..cap: each channel cut off at the cap, or with cap_keeps_shape a frame whose strongest channel is over
-  the cap scaled down as a whole, so several strong channels do not all end at the same level. A line the LLM is less than min_confidence sure of keeps A as baked.
+  the cap scaled down as a whole, so several strong channels do not all end at the same level. cap_channel
+  gives a channel a lower cap of its own. A line the LLM is less than min_confidence sure of keeps A as baked.
 """
 import os
 
@@ -130,10 +131,14 @@ def mix(line, audio, beats, speech_end, s):
     else:
         share = (1 - s["llm_weight"]) * (1 - s["follow_trust"]) + float(line.get("audio_trust", 0.5)) * s["follow_trust"]
         out = (1 - share) * L + share * A
-    out = np.maximum(out * s["intensity"], 0)
+    return capped(np.maximum(out * s["intensity"], 0), s)
+
+
+def capped(out, s):
     if s.get("cap_keeps_shape"):  # a frame over the cap shrinks as a whole: its channels keep their proportions
         out *= np.minimum(1, s["cap"] / np.maximum(out.max(1, keepdims=True), 1e-6))
-    return np.minimum(out, s["cap"]).astype(np.float32)
+    most = np.array([min(s["cap"], s.get("cap_channel", {}).get(c, s["cap"])) for c in CH], np.float32)
+    return np.minimum(out, most).astype(np.float32)
 
 
 # ---------------------------------------------------------------- workers
@@ -151,21 +156,21 @@ def _group(face_i, jobs):
             z = dict(np.load(src))
             meta = json.loads(str(z["meta"]))
             audio = z["emotion"].astype(np.float32)
-            emo = mix(line, audio, beats, meta.get("speech_seconds", meta["seconds"]), s)
+            emo = mix(line, audio, beats, meta.get("speech_seconds", meta["seconds"]), s) if line else capped(audio, s)
             coeff = EV.coeff_for(B.load_pcm(wav), emo, face_i)
-            loaded.append((src, z, meta, coeff, emo, out, audio))
+            loaded.append((src, z, meta, coeff, emo, out, audio, line))
         except Exception as e:  # noqa: BLE001
             results.append((str(src), f"{type(e).__name__}: {e}", None))
     if not loaded:
         return results
     solved = bake._W["solvers"][face_i].solve_coeff_many([x[3] for x in loaded])
-    for k, (src, z, meta, coeff, emo, out, audio) in enumerate(loaded):
+    for k, (src, z, meta, coeff, emo, out, audio, line) in enumerate(loaded):
         try:
             frames = len(z["arkit"])
             arkit = EV.fit(solved[k][0].astype(np.float32), frames)
             coeff = EV.fit(coeff.astype(np.float32), frames)
             lp = coeff.astype(np.float64) @ lips._L[meta["face"]].T
-            meta["variant"] = "llm"
+            meta["variant"] = "llm" if line else "capped"
             z.update(arkit=arkit.astype(np.float16), coeff=coeff, emotion=emo.astype(np.float16),
                      meta=np.array(json.dumps(meta)), **{n: v.astype(np.float16) for n, v in zip(lips.ARRAYS, lp.T)})
             z["emotion_audio"] = audio.astype(np.float16)
@@ -197,6 +202,9 @@ def main():
     ap.add_argument("--over", type=pathlib.Path,
                     help="a finished LLM bake: its lines are kept, and only the lines of the runs given here are "
                          "baked again (from <bake>, as always)")
+    ap.add_argument("--cap-rest", action="store_true",
+                    help="the preset's cap also for the lines with no LLM reading (or too unsure a one): those whose "
+                         "Audio2Emotion track goes over it are baked again with it capped")
     ap.add_argument("--fr-runs", type=pathlib.Path, nargs="*", default=[],
                     help="the LLM's runs on the French script (overtone_run.py --lines lines_fr.json ...), for fr-FR")
     a = ap.parse_args()
@@ -252,6 +260,22 @@ def main():
         face = json.loads(str(np.load(src)["meta"]))["face"]
         by_face[EV.FACES.index(face)].append((src, a.wav / lang / (rel + ".wav"), out, ln,
                                               beats[lang].get(rel.lower(), []), s))
+    if a.cap_rest:
+        directed, over = {job[2] for jobs in by_face.values() for job in jobs}, 0
+        for lang in lines:
+            for src in (a.bake / lang).rglob("*.npz"):
+                rel = str(src.relative_to(a.bake / lang))[:-4]
+                out = a.out / lang / (rel + ".npz")
+                if out in directed or not out.exists() or out.stat().st_ino != src.stat().st_ino:
+                    continue
+                with np.load(src) as z:
+                    audio = z["emotion"].astype(np.float32)
+                    if np.abs(capped(audio, s) - audio).max(initial=0) <= 1e-3:
+                        continue
+                    face = json.loads(str(z["meta"]))["face"]
+                by_face[EV.FACES.index(face)].append((src, a.wav / lang / (rel + ".wav"), out, None, [], s))
+                over += 1
+        print(f"{over} lines without the LLM go over the cap of {s['cap']}", flush=True)
     n = sum(map(len, by_face.values()))
     print(f"{n} lines to bake with preset {a.preset}, {skipped} below min_confidence kept as baked "
           f"[{time.time() - t_start:.0f}s]", flush=True)
