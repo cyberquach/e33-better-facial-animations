@@ -94,6 +94,35 @@ O=../../bake-llm-authored-med50-cap77                                # French: t
 - Preset `authored-only` is the LLM's weights as they are, with no Audio2Emotion added and no scale, for the
   conversations directed with the animators' poses. The other conversations keep the additive mix.
 
+### A second reading of one speaker (after 4.3, not in a release)
+
+Verso's 772 camp and relationship lines were read again, line by line, by a stronger model with the script, the
+animators' pose, Audio2Emotion's track and his pitch and loudness in front of it; 471 were corrected. Audio2Emotion
+hears his low, gritty voice as sadness on three lines in four, so `prosody.py` adds what still tells his deliveries
+apart: pitch and loudness per half second against his own usual level.
+
+```bash
+../../venv-gpu/bin/python -I prosody.py ../../llm/lines.json ../wav-all/en ../../llm/prosody_en.json --speaker Verso
+python3 -I review.py sheet ../../llm/run_ds_authored_med50 ../../llm/review/sheets --speaker Verso \
+    --tables ST_DS_Camp 'ST_DS_Rd*' --prosody ../../llm/prosody_en.json --lines ../../llm/lines.json
+# ... the reader writes ../../llm/review/corrections/<table>.json from the sheets ...
+python3 -I review.py apply ../../llm/run_ds_authored_med50 ../../llm/run_ds_authored_review_free ../../llm/review/corrections/*.json
+python3 -I review.py apply ../../llm/run_ds_authored_med50_fr ../../llm/run_ds_authored_review_free_fr \
+    ../../llm/review/corrections/*.json --other-language
+../../venv-gpu/bin/python llm_variant.py ../../bake ../../bake-llm-authored-review-free ../../llm/run_ds_authored_review_free \
+    --fr-runs ../../llm/run_ds_authored_review_free_fr --over ../../bake-llm-authored-only --preset authored-only \
+    --gpu --files '_Verso(_|$)'
+```
+
+- What the review changed most: stern and concerned poses that had become anger near 0.5 on gentle or playful lines,
+  amazement on plain questions and teases, smirks too strong for a low and flat delivery, and smile and sorrow at
+  like strength.
+- `llm-authored-review-free` has the corrections as written. `llm-authored-review` is the same with
+  `apply --pose-floor 1`, which keeps the animators' pose on the face in proportion to the strength they set (it
+  raised a channel on 280 of the 471 lines). The animators chose from a short list of fixed poses, so a reasoned
+  departure from one is not a fault; the floor is there to compare in game.
+- llm_variant.py keeps the lines its output folder already has: bake a changed run into a new folder.
+
 ## Speed
 
 The system message (instructions, the ~100k-token script, the answer format) is identical for every request.
