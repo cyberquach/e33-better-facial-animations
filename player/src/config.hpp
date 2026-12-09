@@ -19,7 +19,7 @@ namespace bfa
         bool enabled = true;
         float strength = 1.0f;                // scales the baked animation; 1.0 = as baked
         float linger = 1.0f;                  // seconds a line's last frame stays on the face before the game's face returns
-        float mouth_rest = MOUTH_REST;        // seconds the mouth takes to go neutral once the speech is over
+        float mouth_rest = MOUTH_REST;        // seconds the mouth takes to shut once the speech is over
         float upper_lip_max = UPPER_LIP_MAX;  // highest lift of the upper lip (soft cap)
         bool debug = false;                   // log every voice line and what was done with it
         bool gaze = true;                     // eye contact in conversations

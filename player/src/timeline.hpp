@@ -10,9 +10,12 @@
 //   - a face the game itself gives an expression once the speech is over (its animators' pose for a line with no
 //     voice, "…") gives way at once, over GIVE_WAY: that pose is theirs to show, and the linger would cover it
 //
-// The mouth does not keep the line's ending: from the end of the speech (or a skip) the jaw, mouth and tongue curves
-// go to 0, the face's neutral mouth, over "mouth_rest" seconds, while the eyes, brows and cheeks play the tail and
-// linger in the line's emotion. Held open or pulled into a grimace, a mouth that has stopped talking looks wrong.
+// The mouth shuts when the speech is over, and keeps the line's emotion: from the end of the speech (or a skip) the
+// curves that open it or shape a sound (opens_mouth: the jaw's drop and slide, the lips' lift, drop, funnel and
+// purse, the tongue) go to 0 over "mouth_rest" seconds. The ones that shape a shut mouth (its corners pulled or
+// turned down, dimples, pressed or rolled lips, the chin) play the tail and linger with the eyes, brows and cheeks:
+// a smile stays a smile, with the lips together. A mouth held open after its last word looks wrong, and so does
+// one that drops its expression (as all of it did up to 4.1) while the rest of the face keeps it.
 //
 // The upper lip's lift (mouthUpperLipRaiseL/R) is soft-capped at "upper_lip_max": a few lines, in some mixes of
 // emotion and speech, raise it far enough to bare the teeth. Lift up to UPPER_LIP_KNEE of the cap plays as baked;
@@ -32,7 +35,7 @@ namespace bfa
     // Seconds.
     constexpr float BLEND_IN = 0.1f, CROSSFADE = 0.1f, SKIP_EASE = 0.25f, BLEND_OUT = 1.0f, GIVE_WAY = 0.4f;
     constexpr float SKIP_MARGIN = 0.1f; // a sound stopped this close to the end of the speech was not skipped
-    constexpr float MOUTH_REST = 0.3f;  // seconds the mouth takes to go neutral after the speech (config: mouth_rest)
+    constexpr float MOUTH_REST = 0.3f;  // seconds the mouth takes to shut after the speech (config: mouth_rest)
     // Highest lift of the upper lip (config: upper_lip_max). The packs already stop at 0.67; this is a third less,
     // because at 0.67 some lines still bare the teeth.
     constexpr float UPPER_LIP_MAX = 0.45f;
@@ -48,11 +51,19 @@ namespace bfa
         return room > 0 ? knee + room * std::tanh((value - knee) / room) : knee;
     }
 
-    // The curves that make the mouth: they go neutral when the speech ends.
-    inline bool is_mouth(std::string_view curve)
+    // The curves that open the mouth or shape a sound: they go to 0 when the speech ends. The other mouth curves
+    // (CornerPull, CornerDepress, Dimple, Stretch, Press, LipsTogether, the lips' RollIn, jawChinRaise) shape a
+    // mouth that is shut, and stay.
+    inline bool opens_mouth(std::string_view curve)
     {
-        return curve.starts_with("CTRL_expressions_jaw") || curve.starts_with("CTRL_expressions_mouth") ||
-               curve.starts_with("CTRL_expressions_tongue");
+        constexpr std::string_view prefix = "CTRL_expressions_";
+        if (!curve.starts_with(prefix)) return false;
+        curve.remove_prefix(prefix.size());
+        for (std::string_view opening : {"jawOpen", "jawFwd", "jawLeft", "jawRight", "mouthUpperLipRaise", "mouthLowerLipDepress",
+                                         "mouthFunnel", "mouthLipsPurse", "mouthLipsTowards", "mouthLipsBlow", "mouthCheekBlow",
+                                         "mouthLeft", "mouthRight", "tongue"})
+            if (curve.starts_with(opening)) return true;
+        return false;
     }
 
     class Timeline
@@ -80,7 +91,7 @@ namespace bfa
                 lip.clear();
                 for (auto& curve : from_pack->curves)
                 {
-                    mouth.push_back(is_mouth(curve));
+                    mouth.push_back(opens_mouth(curve));
                     lip.push_back(is_upper_lip_raise(curve));
                 }
             }
@@ -131,7 +142,7 @@ namespace bfa
                 pack->sample(*line, float(time - started), target.data());
             for (size_t i = 0; i < target.size(); ++i)
                 if (lip[i]) target[i] = lip_capped(target[i], upper_lip_max);
-            if (time > mouth_from) // the speech is over: the mouth on its way to neutral, or there
+            if (time > mouth_from) // the speech is over: the mouth on its way shut, or there
             {
                 float left = mouth_rest > 0 ? std::clamp(1 - float(time - mouth_from) / mouth_rest, 0.0f, 1.0f) : 0.0f;
                 left = left * left * (3 - 2 * left);
@@ -167,8 +178,8 @@ namespace bfa
         std::unique_ptr<Line> line; // null between lines
         double started{}, advanced{};
         double resting_from{};      // when the line's last frame is reached and the linger begins
-        double mouth_from{};        // when the speech ended (or was skipped): the mouth goes neutral from there
-        std::vector<bool> mouth;    // per curve of the pack: part of the mouth
+        double mouth_from{};        // when the speech ended (or was skipped): the mouth shuts from there
+        std::vector<bool> mouth;    // per curve of the pack: opens the mouth
         std::vector<bool> lip;      // per curve of the pack: lifts the upper lip
         bool skipped{};
         bool gave_way{};            // the game put an expression of its own on the face after the speech

@@ -14,8 +14,8 @@ played on the speaker's MetaHuman face when the line starts. Nothing is computed
 - Where the game's own animators gave a line an expression (a smile, a hard brow, a look away), that direction
   leads the face: the reading of the line starts from it, and a pose they gave a moment with no voice is shown as
   they made it.
-- After a line the mouth goes back to neutral and the eyes and brows keep the emotion heard in the voice for a
-  moment, instead of going back to the game's silent "talking" loop.
+- After a line the mouth shuts and the face keeps the line's emotion for a moment, the mouth too (a smile stays a
+  smile, with the lips together), instead of going back to the game's silent "talking" loop.
 - The tongue follows the words on lines that were baked with tongue motion; on the others it stays the game's own.
 - Eye contact: the speaker and the player's character look at each other, and so does everyone who has just
   spoken. A speaker's eyes leave the listener now and then, as people's do: at a pause, when the emotion in the
@@ -66,7 +66,7 @@ that is not a number) leaves that setting at its default and is named in `ue4ss/
 | `enabled`  | `true`  | `false` turns the mod off without removing it.                        |
 | `strength` | `1.0`   | How far the face moves. Lower is subtler, higher is more pronounced.  |
 | `linger`   | `1.0`   | Seconds the face keeps a line's closing expression. `0` = no hold.    |
-| `mouth_rest` | `0.3` | Seconds the mouth takes to go neutral after the speech; the eyes and brows keep the expression. |
+| `mouth_rest` | `0.3` | Seconds the mouth takes to shut after the speech; it keeps the expression, as the eyes and brows do. |
 | `upper_lip_max` | `0.45` | Highest lift of the upper lip (0–1). Smaller lifts play as baked; big ones bend smoothly towards this, so no line bares the teeth. 0.67 = no extra limit. |
 | `gaze`     | `true`  | Eye contact in conversations. `false` leaves the eyes to the game.    |
 | `gaze_hold` | `1.0`  | 0 to 2: how firmly a speaker holds the listener's eye. `2` never looks away, `0` looks away twice as often. |

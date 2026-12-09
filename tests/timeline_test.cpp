@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <string>
 
 #include "timeline.hpp"
 
@@ -27,8 +28,8 @@ Values sampled(const bfa::Pack& pack, const bfa::Line& line, float seconds)
 }
 
 // What the face shows `at` seconds into the line, `since` seconds after its speech ended (or was skipped): the
-// line's sample (its last frame past its end), the upper lip's lift capped, with the mouth curves on their way to
-// neutral.
+// line's sample (its last frame past its end), the upper lip's lift capped, with the curves that open the mouth on
+// their way to 0.
 Values capped(const bfa::Pack& pack, Values values, float most = bfa::UPPER_LIP_MAX)
 {
     for (size_t i = 0; i < values.size(); ++i)
@@ -43,7 +44,7 @@ Values shown(const bfa::Pack& pack, const bfa::Line& line, float at, float since
     float left = mouth_rest > 0 ? std::clamp(1 - since / mouth_rest, 0.0f, 1.0f) : 0.0f;
     left = left * left * (3 - 2 * left);
     for (size_t i = 0; i < values.size(); ++i)
-        if (bfa::is_mouth(pack.curves[i])) values[i] *= left;
+        if (bfa::opens_mouth(pack.curves[i])) values[i] *= left;
     return values;
 }
 
@@ -54,7 +55,7 @@ int main(int, char** argv)
     auto first = pack->line(argv[2]), second = pack->line(argv[3]);
     CHECK(first && second && first->seconds > 1 && second->seconds > 1 && first->speech_seconds > 0.4);
     CHECK(first->speech_seconds > 0 && first->speech_seconds <= first->seconds);
-    const Values rest = shown(*pack, *first, first->seconds, 1e6f); // the last frame, mouth neutral
+    const Values rest = shown(*pack, *first, first->seconds, 1e6f); // the last frame, mouth shut
     const float speech = first->speech_seconds;
     bfa::Timeline face;
     double time = 100;
@@ -173,7 +174,7 @@ int main(int, char** argv)
         for (; face.advance(time, LINGER); time += STEP) CHECK(face.tongue == (has ? 0 : 1));
     }
 
-    // The mouth goes neutral after the speech; the rest of the face plays the tail and lingers in the emotion.
+    // The mouth shuts after the speech; the rest of the face, and what shapes a shut mouth, plays the tail and lingers.
     for (float mouth_rest : {bfa::MOUTH_REST, 0.0f, 1.0f})
     {
         time = 700;
@@ -187,10 +188,10 @@ int main(int, char** argv)
             const Values line = capped(*pack, sampled(*pack, *first, std::min(at, first->seconds)));
             for (size_t i = 0; i < line.size(); ++i)
             {
-                const bool mouth = bfa::is_mouth(pack->curves[i]);
+                const bool mouth = bfa::opens_mouth(pack->curves[i]);
                 // (half a step short of the speech's end: at the very step it ends, rounding decides which side it is)
                 if (!mouth || at <= speech - STEP / 2) CHECK(std::abs(face.values[i] - line[i]) < 1e-4f); // as baked
-                if (mouth && at >= speech + mouth_rest + STEP) CHECK(face.values[i] == 0);    // neutral
+                if (mouth && at >= speech + mouth_rest + STEP) CHECK(face.values[i] == 0);    // shut
                 if (!mouth && at > speech) most_kept = std::max(most_kept, std::abs(line[i]));
             }
         }
@@ -253,5 +254,14 @@ int main(int, char** argv)
     face.start(pack.get(), pack->line(argv[2]), time); // the next line lingers as usual
     for (; face.advance(time, LINGER); time += STEP) {}
     CHECK(std::abs(time - (gave_way + bfa::GIVE_WAY + first->seconds + LINGER + bfa::BLEND_OUT)) < 6 * STEP);
+
+    // Which mouth curves go to 0 after the speech: the ones that open it. A smile or a frown with the lips shut stays.
+    for (auto opening : {"jawOpen", "jawLeft", "mouthUpperLipRaiseL", "mouthLowerLipDepressR", "mouthFunnelDL", "mouthLipsPurseUR",
+                         "mouthLipsTowardsUL", "mouthLeft", "tongueOut", "tongueTipUp"})
+        CHECK(bfa::opens_mouth(std::string("CTRL_expressions_") + opening));
+    for (auto staying : {"mouthCornerPullL", "mouthCornerDepressR", "mouthDimpleL", "mouthStretchR", "mouthPressUL", "mouthLipsTogetherDR",
+                         "mouthUpperLipRollInL", "mouthLowerLipRollInR", "jawChinRaiseDL", "browDownL", "eyeBlinkL"})
+        CHECK(!bfa::opens_mouth(std::string("CTRL_expressions_") + staying));
+    CHECK(!bfa::opens_mouth("jawOpen"));
     return std::puts("ok"), 0;
 }

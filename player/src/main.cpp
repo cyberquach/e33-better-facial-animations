@@ -26,7 +26,7 @@
 //
 // A line over time
 //   A line is played to its end, its last frame (the face at rest in the emotion of the line) is held for the
-//   "linger" setting, and then the game's face comes back. The mouth goes neutral as soon as the speech is over
+//   "linger" setting, and then the game's face comes back. The mouth shuts as soon as the speech is over, keeping its smile or frown
 //   ("mouth_rest"). timeline.hpp has that part.
 //   The game's animators give some lines a pose of their own, also lines with no voice ("…"). When the game puts
 //   such a pose on a face whose line has finished speaking, the hold ends there and the face is the game's again
@@ -1045,7 +1045,7 @@ namespace
         BetterFacialAnimations()
         {
             ModName = STR("BetterFacialAnimations");
-            ModVersion = STR("4.1");
+            ModVersion = STR("4.2");
             ModDescription = STR("Pre-baked Audio2Face animation on the faces of speaking characters");
             ModAuthors = STR("cyberquach");
         }

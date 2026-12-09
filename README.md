@@ -13,8 +13,8 @@ played on the speaker's MetaHuman face when the line starts. Nothing is computed
 - In dialogue, the emotion on a face also follows what is being said: a language model read the game's script
   line by line, the English script for the English voices and the French script for the French ones, and its
   reading is mixed with the emotion heard in the voice (`pipeline/llm/`).
-- After a line the mouth goes back to neutral, and the eyes and brows keep the emotion heard in the voice for a
-  moment.
+- After a line the mouth shuts and the face keeps the line's emotion for a moment, the mouth too: a smile stays
+  a smile, with the lips together.
 - Eye contact: the speaker and the player's character look at each other, and a speaker's eyes leave the listener
   now and then, as people's do. A look the game's writers gave a line (down, to a side) is kept, and nobody
   looks into the camera.
@@ -77,7 +77,7 @@ whom in a conversation (`main.cpp`). That part is checked by playing.
 ./build.sh
 ```
 
-builds the DLL, packs the face data from the bake in `bake/` (or `BAKE`; 4.1 is
+builds the DLL, packs the face data from the bake in `bake/` (or `BAKE`; 4.2 is
 `BAKE=bake-llm-authored-clear CLOSURES_FROM=bake ./build.sh`, the bake `pipeline/llm/` makes) (or keeps the packs that are there when there is no
 bake), runs the tests and writes the two zips a player installs to `build/`: the mod alone, and the mod with
 UE4SS 4.0.0. It ends by saying how to install one from nothing. It refuses to make the zips while the tests fail or
