@@ -16,6 +16,10 @@ llama-server cannot roll its cache back to a shared prefix, so plain prompt cach
 
   python3 -I overtone_run.py --out DIR [--only REGEX] [--effort low|high|off] [--limit N]
 
+--authored FILE (authored.py's output) adds to each line the face the game's own animators set for it, as "game";
+use it with --system system_v3.txt (or system_v3_fr.txt), which tells the LLM how to read that. --authored-only
+keeps the run to the conversations that have such lines.
+
 Writes DIR/<namespace>/<conversation>.json (the model's answer plus request and timing data) and DIR/progress.log.
 Rerunning skips finished conversations.
 """
@@ -56,7 +60,11 @@ ap.add_argument("--bake", default=str(pathlib.Path.home() / "workspace/e33-bfa/b
 ap.add_argument("--lines", default=str(DATA / "lines.json"))
 ap.add_argument("--locres", default=str(DATA / "en-US.json"))
 ap.add_argument("--script", default=str(DATA / "script2.txt"))
-ap.add_argument("--system", default=str(HERE / "system_v2.txt"))
+ap.add_argument("--system", default=str(HERE / "system_v2.txt"),
+                help="system_v3.txt with --authored: it explains the game's own direction")
+ap.add_argument("--authored", default="", help="authored.py's output: lines get the face the game's animators set")
+ap.add_argument("--authored-only", action="store_true",
+                help="only conversations in which a directed line has such a face")
 ap.add_argument("--max-tokens", type=int, default=48000)
 a = ap.parse_args()
 
@@ -155,6 +163,9 @@ for cs in re.findall(r"^## Cutscene (\S+)\n((?:\d+ .*\n)+)", script, re.M):
 files_by_key = collections.defaultdict(list)
 for ln in lines:
     files_by_key[(ln["ns"], ln["key"])].append(ln["file"])
+authored = json.load(open(a.authored)) if a.authored else {}
+if authored and '"game"' not in system:
+    sys.exit("--authored needs a system prompt that explains the lines' \"game\" entry (--system system_v3.txt)")
 convs = collections.OrderedDict()
 for ln in sorted(lines, key=lambda l: (l["conv"], l["nn"])):
     convs.setdefault(ln["conv"], {})[(ln["ns"], ln["key"])] = ln
@@ -234,6 +245,8 @@ def check(ans, directed):
 
 
 todo = [c for c in convs if re.search(a.only, c)]
+if a.authored_only:
+    todo = [c for c in todo if any(k in authored.get(ns, {}) for ns, k in convs[c])]
 if a.limit:
     todo = todo[:a.limit]
 say(f"{len(todo)} conversations, {sum(len(convs[c]) for c in todo)} directed lines, effort {a.effort}, "
@@ -292,6 +305,9 @@ def run_conv(conv):
     shared = {nn for nn, n in collections.Counter(c[0] for c in ctx).items() if n > 1}
     for nn, k, spk, v in ctx:  # several speakers can share a number (battle barks): their ids add the speaker
         e = {"id": f"{cid}_{nn:02d}" + (f"_{spk}" if nn in shared else ""), "speaker": spk, "text": v}
+        game = authored.get(ns, {}).get(k)
+        if game:  # the face the game's animators gave the line, voiced or not
+            e["game"] = {f: game[f] for f in ("expression", "strength", "eyes") if f in game}
         if (ns, k) in convs[conv]:
             e.update(a2e_summary(files_by_key[(ns, k)][0]))
             e["direct"] = True

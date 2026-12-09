@@ -58,69 +58,74 @@ def test_lips_follow(packed):
     apart, the lips-together controls are off. Nothing switches: from frame to frame the opening changes no
     faster than Audio2Face's or the weights' own. (The game's pose asset has no pose that brings the lips
     together.)"""
-    allowed = 0.03  # of a full jawOpen's parting, about 1 mm: 8-bit steps and thinning over the channels that move the lips
     brought, shut, off, lowered, faces = 0, 0, 0, 0, set()
-    poses = reference.Poses()
-    close = packer.ARKIT.index("mouthClose")
-    columns = lambda names: [packer.ARKIT.index(pose) for pose in names]
-    for lang in packed.languages:
-        pack = reference.Pack(packed.packs / f"{lang}.bfa")
-        together = [i for i, curve in enumerate(pack.curves) if "mouthLipsTogether" in curve]
-        assert len(together) == 4
-        for key in spread(keys_of(packed, lang), 6):
-            first_path = packed.first_of(packed.bake / lang / f"{key}.npz")
-            with np.load(packed.bake / lang / f"{key}.npz") as baked:
-                if "lip_gap" not in baked.files:
-                    continue
-                face = json.loads(str(baked["meta"]))["face"]
-                if first_path is None:
-                    model = reference.model_lips(baked, face)
-                else:
-                    with np.load(first_path) as first:
-                        model = reference.model_lips(baked, face, first)
-                weights = packer.balanced(baked["arkit"].astype(np.float64), face)
-            opening, highest = reference.lip_limits(model, face)
-            rig = reference.Rig(face)
-            measured = lambda rows: [np.array(part) for part in zip(*[rig.lips(poses.curves(frame)) for frame in rows])]
-            got = pack.curves_of(key.lower())[0]
-            gap, lift = (np.array(part) for part in zip(*[rig.lips(dict(zip(pack.curves, frame))) for frame in got]))
-
-            weights[:, close] = 0.0
-            raised = measured(weights)[1]  # by the solve's weights alone
-            lowest = weights.copy()
-            lowest[:, columns(packer.LIFTING + packer.SMILE)] = 0.0
-            lowest = measured(lowest)[1]  # the lowest the pack can bring the upper lip
-            weights = reference.expected_weights(weights, model, face, lifted=True)  # with the upper lip seen to
-            if highest is not None:
-                # What comes after (the lips-together controls, the parting poses) brings the lip lower, but for
-                # mouthStretch and mouthPucker, which hold it down where other poses lift it and may be taken away
-                # (in speech they never are by enough to show: no frame of 31,000 measured went over).
-                held = [weights.copy() for _ in range(3)]
-                for rows, names in zip(held, (("mouthStretchLeft", "mouthStretchRight"), ("mouthPucker",),
-                                              ("mouthStretchLeft", "mouthStretchRight", "mouthPucker"))):
-                    rows[:, columns(names)] = 0.0
-                room = np.max([measured(rows)[1] for rows in held], axis=0)
-                assert (lift <= np.maximum(np.maximum(highest, lowest), room) + allowed).all(), key
-                lowered += int((raised > highest + allowed).any(axis=1).sum())
-
-            loose = measured(weights)[0]
-            # the nearest the pack can bring them: the lips-together controls as far on as the middle of the lips
-            # asks, and none of the parting poses
-            weights[:, close] = reference.expected_weights(weights, model, face)[:, close]
-            weights[:, columns(packer.PARTING)] = 0.0
-            least = measured(weights)[0]
-            wide = (loose > opening + allowed).any(axis=1)
-            assert (gap <= np.maximum(opening, np.maximum(least, 0.0)) + allowed)[wide].all(), key
-            assert (gap <= np.maximum(opening, loose) + allowed).all(), key
-            assert ((gap - opening).max(axis=1) >= -2 * allowed)[loose[:, 0] > opening[:, 0] + allowed].all(), key  # and no nearer
-            assert (got[(loose <= opening - allowed).all(axis=1)][:, together] <= reference.ALLOWED).all(), key
-            assert np.abs(np.diff(gap[:, 0])).max() <= max(np.abs(np.diff(opening[:, 0])).max(), np.abs(np.diff(loose[:, 0])).max()) + allowed, key
-            brought += int(wide.sum())
-            shut += int((wide & (opening[:, 0] == 0) & (gap <= allowed).all(axis=1)).sum())
-            off += int((loose <= opening - allowed).all(axis=1).sum())
-            faces.add(face)
+    jobs = [(packed.packs / f"{lang}.bfa", packed.bake / lang / f"{key}.npz", key, packed.first_of(packed.bake / lang / f"{key}.npz"))
+            for lang in packed.languages for key in spread(keys_of(packed, lang), 6)]
+    for counted in (lips_of_a_line(*job) for job in jobs):
+        if counted:
+            brought, shut, off, lowered = (was + more for was, more in zip((brought, shut, off, lowered), counted[:4]))
+            faces.add(counted[4])
     if packed.made_up or faces:
         assert brought and shut and off and lowered and faces == {"Claire", "Mark"}
+
+
+def lips_of_a_line(pack_path, npz, key, first_path):
+    """test_lips_follow on one line: None for a bake without lips, else (frames brought together, of those shut,
+    frames with the lips-together controls off, frames with the upper lip lowered, the face)."""
+    allowed = 0.03  # of a full jawOpen's parting, about 1 mm: 8-bit steps and thinning over the channels that move the lips
+    lowered = 0
+    close = packer.ARKIT.index("mouthClose")
+    columns = lambda names: [packer.ARKIT.index(pose) for pose in names]
+    pack = reference.Pack(pack_path)
+    together = [i for i, curve in enumerate(pack.curves) if "mouthLipsTogether" in curve]
+    assert len(together) == 4
+    with np.load(npz) as baked:
+        if "lip_gap" not in baked.files:
+            return None
+        face = json.loads(str(baked["meta"]))["face"]
+        if first_path is None:
+            model = reference.model_lips(baked, face)
+        else:
+            with np.load(first_path) as first:
+                model = reference.model_lips(baked, face, first)
+        weights = packer.balanced(baked["arkit"].astype(np.float64), face)
+    opening, highest = reference.lip_limits(model, face)
+    measured = lambda rows: reference.lips_of(rows, face)
+    got = pack.curves_of(key.lower())[0]
+    gap, lift = reference.lips_of(got, face, pack.curves)
+
+    weights[:, close] = 0.0
+    raised = measured(weights)[1]  # by the solve's weights alone
+    lowest = weights.copy()
+    lowest[:, columns(packer.LIFTING + packer.SMILE)] = 0.0
+    lowest = measured(lowest)[1]  # the lowest the pack can bring the upper lip
+    weights = reference.expected_weights(weights, model, face, lifted=True)  # with the upper lip seen to
+    if highest is not None:
+        # What comes after (the lips-together controls, the parting poses) brings the lip lower, but for
+        # mouthStretch and mouthPucker, which hold it down where other poses lift it and may be taken away
+        # (in speech they never are by enough to show: no frame of 31,000 measured went over).
+        held = [weights.copy() for _ in range(3)]
+        for rows, names in zip(held, (("mouthStretchLeft", "mouthStretchRight"), ("mouthPucker",),
+                                      ("mouthStretchLeft", "mouthStretchRight", "mouthPucker"))):
+            rows[:, columns(names)] = 0.0
+        room = np.max([measured(rows)[1] for rows in held], axis=0)
+        assert (lift <= np.maximum(np.maximum(highest, lowest), room) + allowed).all(), key
+        lowered += int((raised > highest + allowed).any(axis=1).sum())
+
+    loose = measured(weights)[0]
+    # the nearest the pack can bring them: the lips-together controls as far on as the middle of the lips
+    # asks, and none of the parting poses
+    weights[:, close] = reference.expected_weights(weights, model, face)[:, close]
+    weights[:, columns(packer.PARTING)] = 0.0
+    least = measured(weights)[0]
+    wide = (loose > opening + allowed).any(axis=1)
+    assert (gap <= np.maximum(opening, np.maximum(least, 0.0)) + allowed)[wide].all(), key
+    assert (gap <= np.maximum(opening, loose) + allowed).all(), key
+    assert ((gap - opening).max(axis=1) >= -2 * allowed)[loose[:, 0] > opening[:, 0] + allowed].all(), key  # and no nearer
+    assert (got[(loose <= opening - allowed).all(axis=1)][:, together] <= reference.ALLOWED).all(), key
+    assert np.abs(np.diff(gap[:, 0])).max() <= max(np.abs(np.diff(opening[:, 0])).max(), np.abs(np.diff(loose[:, 0])).max()) + allowed, key
+    return (int(wide.sum()), int((wide & (opening[:, 0] == 0) & (gap <= allowed).all(axis=1)).sum()),
+            int((loose <= opening - allowed).all(axis=1).sum()), lowered, face)
 
 
 def test_player_reads_the_pack(packed, native):

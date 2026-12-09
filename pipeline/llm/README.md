@@ -39,6 +39,38 @@ cp ../../player/BetterFacialAnimations/data/fr-FR.bfa ../../variants/llm-balance
 `--closures-from` keeps the lip closures of the first bake: with more emotion than Audio2Emotion gives, Audio2Face
 leaves its own lips apart on some m, b and p (see "Lips where Audio2Face has them" in pack.py).
 
+## The game's own direction
+
+The animators gave about 1,700 lines an expression, a strength and sometimes a look (see RECON.md, "The animators'
+own expressions"). `authored.py` reads them from the cooked dialogue blueprints, and the LLM gets them with each line
+as `"game"`; `system_v3.txt` (`system_v3_fr.txt`) tells it to work out what the animators were going for, to make
+their pose the top of its overtone, to go well above their numbers (they kept poses weak because the game's mouth
+animation could not carry a strong face) and to add its own detail under it.
+
+```bash
+../../tools/retoc/retoc_cli-x86_64-unknown-linux-gnu/retoc to-legacy --no-shaders --no-script-objects \
+    -f /Narrative/ "<game>/Sandfall/Content/Paks" <folder>          # about 40 MB
+python3 -I authored.py <folder> ../../llm/authored.json
+python3 -I overtone_run.py --provider deepseek --out ../../llm/run_ds_authored --system system_v3.txt \
+    --authored ../../llm/authored.json --authored-only              # French: as above, with system_v3_fr.txt
+python3 -I strengthen.py ../../llm/run_ds_authored ../../llm/run_ds_authored_clear --authored ../../llm/authored.json
+source ../../venv-gpu/bin/gpu-env                                   # French: the same, on run_ds_authored_fr
+../../venv-gpu/bin/python llm_variant.py ../../bake ../../bake-llm-authored-clear ../../llm/run_ds_authored_clear \
+    --fr-runs ../../llm/run_ds_authored_clear_fr --over ../../bake-llm-balanced-cap85 --preset authored --gpu
+python3 ../pack.py --bake ../../bake-llm-authored-clear --out ../../variants/llm-authored-clear --closures-from ../../bake
+```
+
+This is the 4.1 release's face data. `strengthen.py` asks no LLM: with the animators' pose on top and its own
+reading under it, the LLM often wrote a smile and a sorrow at nearly the same strength, and the two cancel on the
+face (the first try, `llm-authored`, looked muted). On the posed lines it holds the channels of the other kind than
+the strongest (smiling: joy, cheekiness; dark: the rest but amazement) to a third of it and names them in
+`damp_hard`, so only a quarter of Audio2Emotion's track stays on them. Its `--mean 0.70` also makes those lines
+stronger (`llm-authored70`): too strong in the game.
+
+`--over` keeps every line of a finished LLM bake and bakes only the given runs' lines again. Preset `authored` is
+`balanced-cap85` with `cap_keeps_shape`: these answers have several strong channels on a line, and cutting each off
+at the cap would level them.
+
 ## Speed
 
 The system message (instructions, the ~100k-token script, the answer format) is identical for every request.
@@ -58,6 +90,7 @@ See `llm_variant.py`'s docstring for the formula. Per preset:
 | `llm_weight` | average only: 0 = Audio2Emotion only (as shipped), 1 = the LLM only |
 | `follow_trust` | average only: how far each line's own `audio_trust` (from the LLM) replaces `llm_weight`: 0 ignores it, 1 uses it alone |
 | `damp` | how much of the audio channels the LLM flags as misread is removed (0 to 1) |
+| `damp_hard` | the same for the channels `strengthen.py` names in a line's `damp_hard` (default 0.75) |
 | `audio_motion` | blend `motion`: instead of mixing levels, the LLM sets the level and the audio only adds its rise and fall around its own average, scaled by `audio_motion` |
 | `intensity` | multiplies the final mix |
 | `llm_gain`, `audio_gain` | per-channel multipliers on either side, e.g. `{"cheekiness": 1.5}` |
@@ -66,3 +99,4 @@ See `llm_variant.py`'s docstring for the formula. Per preset:
 | `snap_to_pauses` | seconds: a phrase boundary this close to a pause in the voice moves into the pause |
 | `use_after` | after the speech, the face moves to the LLM's "after" expression (the mod holds it briefly) |
 | `cap` | ceiling for every channel |
+| `cap_keeps_shape` | a frame whose strongest channel is over the cap is scaled down as a whole, instead of each channel being cut off at it |

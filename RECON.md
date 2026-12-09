@@ -341,7 +341,9 @@ identical, worst difference 5e-05.
   never picks its own actor.
 - **The game's per-line expression**: every `S_Dialogue_AnimationParameters` literal in the cooked dialogue blueprints
   (bytecode `2f <struct> d8000000 24 00 24 <expr> 37 <strength> 24 00`) is Neutral 0.2: 9,933 lines in 1,268
-  blueprints, none other. There is no authored emotion to feed A2F.
+  blueprints, none other. ~~There is no authored emotion to feed A2F.~~ Wrong (2026-12-09): a literal is only a line
+  left at the defaults. Lines the animators touched are built by a "Make S_Dialogue_AnimationParameters" node, cooked
+  as one assignment per changed member: see "The animators' own expressions" below.
 - **Emotion vs articulation** (16 strong lines, mostly sadness 0.95, V3 with the baked emotion vs zero emotion):
   movement (std) of mouthClose 0.057 -> 0.024 with emotion, mouthFunnel 0.079 -> 0.048, jawOpen 0.113 -> 0.098,
   mouthLowerDown -25%; mean mouthRollUpper 0.09 -> 0.30 (upper lip rolled in throughout; timing corr 0.63).
@@ -492,3 +494,27 @@ identical, worst difference 5e-05.
   `the game's voices are in 'fr-FR'`, at the first voice line and whenever it changes.
 - Tests: `tests/language_test.cpp` on a made-up bake in two languages. Played in game by the user on 2026-12-07,
   voices in French, and released as v3.0.1.
+
+### The animators' own expressions (2026-12-09)
+
+- **Where**: 188 dialogue blueprints under `Narrative/` (camp talks, relationship scenes, some level dialogues)
+  build their lines from `K2Node_MakeStruct_S_Dialogue_AnimationParameters`. Cooked: `EX_Let` on
+  `EX_StructMemberContext` for each member the animator changed (`FacialExpression` byte, `FacialExpressionStrength`
+  double, `EyesLookAtDirection`, `HeadDirection`, `AnimationIdle`, the `Animation*Override` soft paths); untouched
+  members keep the struct's defaults (Neutral, 0.2). The line's `FRichDialogueLine` node names the parameters node
+  and the string-table key. `pipeline/llm/authored.py` reads it: 1,683 lines with an expression other than Neutral
+  or a look, 1,544 of them baked voice lines, in 144 conversations. Strengths: mostly 0.2 to 0.6; 1.0 on 9 lines.
+- **`E_Expressions_Metahuman` values** (from the cooked enum's names array and display map): 0 Neutral, 1 Amusement,
+  2 Anger, 3 Anxiety, 4 Aversion, 5 Concern, 6 Dejection, 7 Disdain, 8 Disgust, 9 Fear, 10 Grief, 11 Indignation,
+  12 Joy, 13 Laughter, 14 Melancholy, 15 Rage, 16 Revulsion, 17 Satisfaction, 18 Sterness, 19 Terror, 20 Concer,
+  21 Slight Shock, 22 Watching, 23 Sad, 24 Eyes Closed, 25 Confuse, 26 Crying, 27 Determination, 28 Eyes Open,
+  29 EyebrowsUp, 30 EyebrowsDown.
+- **Sciel's last relationship scene** (`BP_Dialogue_ScielCamp_Quest_7`, RdSc7Suicide): Concern 1.0 with eyes
+  down-left on "I tried to drown myself" and the swim (the hard brow that reads as anger at herself), Satisfaction
+  0.4 on "was in a bad place", Slight Shock 0.8 then Amusement 0.65 on a silent line at the end. The first LLM pass,
+  without this, read the ending as fear and grief.
+- **Used in two places**: the LLM gets it with each line (`overtone_run.py --authored`, `system_v3.txt`), and the
+  player lets a face go back to the game's own as soon as the game gives it an expression after its line has
+  finished speaking (`Timeline::give_way`; read once a frame from `FacialExpression` on the actor's
+  `*AnimationComponent`, which `SetFacialExpression` writes). The player part has not been run in the game yet.
+- Not looked at: the 271 lines with `AnimationFacialOverride` (a whole face animation for the line).

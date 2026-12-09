@@ -4,6 +4,8 @@ with the game's pose asset and the tongue mapping. Only the packer's tuning (sof
 are brought to where Audio2Face has them; where the rig leaves the lips is worked out here again) is shared.
 """
 import json
+import multiprocessing
+import os
 import pathlib
 import struct
 
@@ -219,9 +221,18 @@ def expected_weights(weights, model, face, lifted=False):
     if model is None:
         weights[:, close] = np.minimum(weights[:, close], weights[:, ARKIT.index("jawOpen")])
         return weights
+    # Frame by frame in Python, and each frame on its own: the frames are shared out over the cores.
+    gap, lift = model
+    parts = [slice(at, at + FRAMES_AT_ONCE) for at in range(0, len(weights), FRAMES_AT_ONCE)]
+    done = in_parallel(_expected_frames, [(weights[part], gap[part], None if lift is None else lift[part], face, lifted) for part in parts])
+    return np.concatenate(done) if done else weights
+
+
+def _expected_frames(weights, gap, lift, face, lifted):
+    close = ARKIT.index("mouthClose")
     rig, poses = Rig(face), Poses()
     lifting, smile, parting = ([ARKIT.index(pose) for pose in names] for names in (LIFTING, SMILE, PARTING))
-    openings, highest = lip_limits(model, face)
+    openings, highest = lip_limits((gap, lift), face)
 
     def give_way(frame, columns, measure, most):
         """The largest share of the poses, to 1/256, that leaves the measure at `most` or under at every place, or
@@ -262,8 +273,45 @@ def expected_weights(weights, model, face, lifted=False):
     return weights
 
 
+WORKERS = min(os.cpu_count() or 1, 16)
+FRAMES_AT_ONCE = 24
+_curves = {}  # expected_curves() results: the tests ask for the same lines more than once
+
+
+def in_parallel(function, jobs):
+    """[function(*job) for job in jobs], on several cores: these checks go frame by frame in Python."""
+    if len(jobs) < 2 or WORKERS < 2 or multiprocessing.current_process().daemon:
+        return [function(*job) for job in jobs]
+    with multiprocessing.get_context("fork").Pool(min(WORKERS, len(jobs))) as pool:
+        return pool.starmap(function, jobs, chunksize=1)
+
+
+def lips_of(rows, face, curves=None):
+    """Rig(face).lips() of each row, as (gaps, lifts): a row is ARKit weights, or with `curves` the values of those
+    curves. On several cores."""
+    parts = [rows[at:at + 4 * FRAMES_AT_ONCE] for at in range(0, len(rows), 4 * FRAMES_AT_ONCE)]
+    done = [each for part in in_parallel(_lips_of, [(part, face, curves) for part in parts]) for each in part]
+    return [np.array(part) for part in zip(*done)]
+
+
+def _lips_of(rows, face, curves):
+    rig, poses = Rig(face), Poses()
+    return [rig.lips(poses.curves(row) if curves is None else dict(zip(curves, row))) for row in rows]
+
+
+def _curves_key(npz_path, curves, first_path):
+    return str(npz_path), tuple(curves), None if first_path is None else str(first_path)
+
+
 def expected_curves(npz_path, curves, tongue_mapping, first_path=None):
     """Curve values straight from the bake: ARKit weights through the game's pose asset, with pack.py's gains."""
+    key = _curves_key(npz_path, curves, first_path)
+    if key not in _curves:
+        _curves[key] = _expected_curves(npz_path, curves, tongue_mapping, first_path)
+    return _curves[key]
+
+
+def _expected_curves(npz_path, curves, tongue_mapping, first_path=None):
     asset = json.loads(MAPPING.read_text())
     rows = {pose.lower(): np.asarray(row) for pose, row in zip(asset["poses"], asset["values"])}
     columns = [asset["curves"].index(curve) for curve in curves]

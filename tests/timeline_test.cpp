@@ -232,5 +232,26 @@ int main(int, char** argv)
     face.start(pack.get(), pack->line(argv[2]), time);
     for (; face.advance(time, 0); time += STEP) {}
     CHECK(std::abs(time - (500 + first->seconds + bfa::BLEND_OUT)) < 4 * STEP);
+
+    // The game gives the face an expression of its own. During the speech nothing changes (it is the line's own);
+    // after it, the face stops lingering and is the game's again within GIVE_WAY, without a jump in what it shows.
+    time = 900;
+    face = {};
+    face.start(pack.get(), pack->line(argv[2]), time);
+    for (; time < 900 + 0.5 * first->speech_seconds; time += STEP) face.advance(time, LINGER);
+    CHECK(!face.give_way(time));
+    for (; time < 900 + first->seconds + 0.25 * LINGER; time += STEP) CHECK(face.advance(time, LINGER) && (face.weight == 1 || time < 901));
+    CHECK(face.give_way(time) && !face.give_way(time));
+    const double gave_way = time;
+    for (float before = face.weight; face.advance(time, LINGER); time += STEP)
+    {
+        CHECK(face.weight <= before && before - face.weight < 4 * STEP / bfa::GIVE_WAY && apart(face.values, rest) == 0);
+        before = face.weight;
+    }
+    CHECK(std::abs(time - (gave_way + bfa::GIVE_WAY)) < 4 * STEP);
+    CHECK(time < 900 + first->seconds + LINGER); // sooner than the linger would have let go
+    face.start(pack.get(), pack->line(argv[2]), time); // the next line lingers as usual
+    for (; face.advance(time, LINGER); time += STEP) {}
+    CHECK(std::abs(time - (gave_way + bfa::GIVE_WAY + first->seconds + LINGER + bfa::BLEND_OUT)) < 6 * STEP);
     return std::puts("ok"), 0;
 }

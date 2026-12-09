@@ -11,6 +11,9 @@ played on the speaker's MetaHuman face when the line starts. Nothing is computed
 - In dialogue, the emotion on a face also follows what is being said: a language model read the game's script
   line by line, the English script for the English voices and the French script for the French ones, and its
   reading is mixed with the emotion heard in the voice.
+- Where the game's own animators gave a line an expression (a smile, a hard brow, a look away), that direction
+  leads the face: the reading of the line starts from it, and a pose they gave a moment with no voice is shown as
+  they made it.
 - After a line the mouth goes back to neutral and the eyes and brows keep the emotion heard in the voice for a
   moment, instead of going back to the game's silent "talking" loop.
 - The tongue follows the words on lines that were baked with tongue motion; on the others it stays the game's own.

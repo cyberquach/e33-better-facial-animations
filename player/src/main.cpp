@@ -28,6 +28,9 @@
 //   A line is played to its end, its last frame (the face at rest in the emotion of the line) is held for the
 //   "linger" setting, and then the game's face comes back. The mouth goes neutral as soon as the speech is over
 //   ("mouth_rest"). timeline.hpp has that part.
+//   The game's animators give some lines a pose of their own, also lines with no voice ("…"). When the game puts
+//   such a pose on a face whose line has finished speaking, the hold ends there and the face is the game's again
+//   (yield_to_expression; the eyes' tick does it, so it needs "gaze" on).
 //
 // Eye contact
 //   Those in a conversation look at each other: the speaker at whoever spoke before (else at the player's
@@ -222,6 +225,10 @@ namespace
         FWeakObjectPtr animation;   // the face's own animation instance (not the post-process one), and ...
         FByteProperty* eyes_look{}; // ... its EyesLook, if it has one: the direction the game gives the eyes
         uint8_t authored{};         // that direction now (bfa::authored_look); 0: none, the eyes are the mod's
+        FWeakObjectPtr expression_from;    // the actor's component that keeps the expression the game gives it ...
+        FByteProperty* expression_value{}; // ... in its FacialExpression (0: neutral); null if it has none such
+        bool expression_checked{};
+        uint8_t expression{};              // that expression now
         bool past_camera{};         // its eyes rest beside the one it looks at, whose head the camera is next to
         double spoke_until = -1e9;   // when its last line's speech ends
         double engaged_until = -1e9; // it is in a conversation until then
@@ -836,9 +843,58 @@ namespace
             return gazer.eyes_look ? *gazer.eyes_look->ContainerPtrToValuePtr<uint8_t>(animation) : uint8_t{};
         }
 
+        // The expression the game itself gives this face now (0: neutral, or not known). The dialogue sets it for a
+        // line, voiced or not, through the actor's animation component (SetFacialExpression), which keeps it in
+        // FacialExpression.
+        uint8_t read_expression(Gazer& gazer)
+        {
+            UObject* actor = gazer.actor.Get();
+            if (!actor) return 0;
+            if (!gazer.expression_checked)
+            {
+                gazer.expression_checked = true;
+                for (FProperty* property : actor->GetClassPrivate()->ForEachPropertyInChain())
+                {
+                    auto object = CastField<FObjectProperty>(property);
+                    UObject* component = object ? *object->ContainerPtrToValuePtr<UObject*>(actor) : nullptr;
+                    if (!component || component->GetClassPrivate()->GetName().find(STR("AnimationComponent")) == std::wstring::npos) continue;
+                    auto value = CastField<FByteProperty>(component->GetPropertyByNameInChain(STR("FacialExpression")));
+                    if (!value) continue;
+                    gazer.expression_from = component;
+                    gazer.expression_value = value;
+                    break;
+                }
+                debug(L"expression: {} {}", name_of(gazer),
+                      gazer.expression_value ? std::format(L"keeps the game's expression in its {}: a pose the game gives a line with no voice is shown at once",
+                                                           gazer.expression_from.Get()->GetClassPrivate()->GetName())
+                                             : std::wstring(L"has no animation component with a FacialExpression: the game's poses wait for the linger"));
+            }
+            UObject* component = gazer.expression_value ? gazer.expression_from.Get() : nullptr;
+            return component ? *gazer.expression_value->ContainerPtrToValuePtr<uint8_t>(component) : uint8_t{};
+        }
+
+        // A pose the game's animators give a face goes before a line that has finished speaking: the face stops
+        // holding the line's last expression and returns to the game's. (During the speech the pose is that line's
+        // own, and the baked line stands in for it.)
+        void yield_to_expression(Gazer& gazer, double time)
+        {
+            const uint8_t expression = read_expression(gazer);
+            if (expression == gazer.expression) return;
+            gazer.expression = expression;
+            if (!expression) return;
+            bool gave_way = false;
+            {
+                std::scoped_lock lock(mutex);
+                for (auto& face : faces)
+                    if (face.node == gazer.node) gave_way = face.timeline.give_way(time);
+            }
+            if (gave_way) debug(L"expression: the game gives {} a pose of its own (FacialExpression {}) after the line: the face is the game's again", name_of(gazer), expression);
+        }
+
         // Where this one's eyes go now, and how much of that shows.
         void aim(Gazer& gazer, double time, float step)
         {
+            yield_to_expression(gazer, time);
             Gazer* target = gazer_of(gazer.target);
             bool on = time < gazer.engaged_until && gazer.seen && target && target->seen && target->actor.Get() != gazer.actor.Get();
             // A look the game gives the line goes first: the eyes are the game's until it takes the look back.
@@ -989,7 +1045,7 @@ namespace
         BetterFacialAnimations()
         {
             ModName = STR("BetterFacialAnimations");
-            ModVersion = STR("4.0");
+            ModVersion = STR("4.1");
             ModDescription = STR("Pre-baked Audio2Face animation on the faces of speaking characters");
             ModAuthors = STR("cyberquach");
         }

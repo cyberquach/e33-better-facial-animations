@@ -24,7 +24,8 @@ THE MIX, per frame t and channel c (A = Audio2Emotion's track as baked, L = the 
           (additive keeps Audio2Emotion at full strength and lays the LLM on top: llm_scale lifts the LLM's soft
           prompt scale, where 0.3 is "clearly visible", to Audio2Emotion's, whose top channel is ~0.85; average
           shrinks both and mutes the face. Presets without "blend" read audio_motion_only: true = motion.)
-  clipped to 0..cap. A line the LLM is less than min_confidence sure of keeps A as baked.
+  clipped to 0..cap: each channel cut off at the cap, or with cap_keeps_shape a frame whose strongest channel is over
+  the cap scaled down as a whole, so several strong channels do not all end at the same level. A line the LLM is less than min_confidence sure of keeps A as baked.
 """
 import os
 
@@ -119,6 +120,7 @@ def mix(line, audio, beats, speech_end, s):
     A = audio * vec({c: 1 for c in CH}, s["audio_gain"])[None]
     damp = [CH.index(c) for c in line.get("damp") or [] if c in CH]
     A[:, damp] *= 1 - s["damp"]
+    A[:, [CH.index(c) for c in line.get("damp_hard") or [] if c in CH]] *= 1 - s.get("damp_hard", 0.75)  # strengthen.py
     blend = s.get("blend") or ("motion" if s.get("audio_motion_only") else "average")
     if blend == "additive":
         out = s.get("audio_weight", 1.0) * A + s.get("llm_scale", 1.0) * L
@@ -128,7 +130,10 @@ def mix(line, audio, beats, speech_end, s):
     else:
         share = (1 - s["llm_weight"]) * (1 - s["follow_trust"]) + float(line.get("audio_trust", 0.5)) * s["follow_trust"]
         out = (1 - share) * L + share * A
-    return np.clip(out * s["intensity"], 0, s["cap"]).astype(np.float32)
+    out = np.maximum(out * s["intensity"], 0)
+    if s.get("cap_keeps_shape"):  # a frame over the cap shrinks as a whole: its channels keep their proportions
+        out *= np.minimum(1, s["cap"] / np.maximum(out.max(1, keepdims=True), 1e-6))
+    return np.minimum(out, s["cap"]).astype(np.float32)
 
 
 # ---------------------------------------------------------------- workers
@@ -189,6 +194,9 @@ def main():
     ap.add_argument("--tail", type=float, default=1.0)
     ap.add_argument("--gpu", action="store_true")
     ap.add_argument("--files", default="", help="regex: bake only the LLM's lines whose file path matches")
+    ap.add_argument("--over", type=pathlib.Path,
+                    help="a finished LLM bake: its lines are kept, and only the lines of the runs given here are "
+                         "baked again (from <bake>, as always)")
     ap.add_argument("--fr-runs", type=pathlib.Path, nargs="*", default=[],
                     help="the LLM's runs on the French script (overtone_run.py --lines lines_fr.json ...), for fr-FR")
     a = ap.parse_args()
@@ -212,8 +220,9 @@ def main():
     # the rest of the bake, linked
     for lang in ("en", "fr-FR"):
         src_root, out_root = a.bake / lang, a.out / lang
-        for src in src_root.rglob("*.npz"):
-            rel = str(src.relative_to(src_root))[:-4]
+        kept_root = a.over / lang if a.over else src_root
+        for src in kept_root.rglob("*.npz"):
+            rel = str(src.relative_to(kept_root))[:-4]
             dst = out_root / (rel + ".npz")
             if dst.exists() or rel in lines[lang]:
                 continue
@@ -237,7 +246,8 @@ def main():
             skipped += 1
             if not out.exists():
                 out.parent.mkdir(parents=True, exist_ok=True)
-                os.link(src, out)
+                kept = a.over / lang / (rel + ".npz") if a.over else src
+                os.link(kept if kept.exists() else src, out)
             continue
         face = json.loads(str(np.load(src)["meta"]))["face"]
         by_face[EV.FACES.index(face)].append((src, a.wav / lang / (rel + ".wav"), out, ln,

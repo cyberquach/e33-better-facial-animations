@@ -7,6 +7,8 @@
 //   - a line on a face that still shows the previous one crossfades from wherever that is, over CROSSFADE
 //   - a line the player skips eases from wherever it is to its last frame over SKIP_EASE, and lingers from there
 //   - after the linger, the game's face comes back over BLEND_OUT
+//   - a face the game itself gives an expression once the speech is over (its animators' pose for a line with no
+//     voice, "…") gives way at once, over GIVE_WAY: that pose is theirs to show, and the linger would cover it
 //
 // The mouth does not keep the line's ending: from the end of the speech (or a skip) the jaw, mouth and tongue curves
 // go to 0, the face's neutral mouth, over "mouth_rest" seconds, while the eyes, brows and cheeks play the tail and
@@ -28,7 +30,7 @@
 namespace bfa
 {
     // Seconds.
-    constexpr float BLEND_IN = 0.1f, CROSSFADE = 0.1f, SKIP_EASE = 0.25f, BLEND_OUT = 1.0f;
+    constexpr float BLEND_IN = 0.1f, CROSSFADE = 0.1f, SKIP_EASE = 0.25f, BLEND_OUT = 1.0f, GIVE_WAY = 0.4f;
     constexpr float SKIP_MARGIN = 0.1f; // a sound stopped this close to the end of the speech was not skipped
     constexpr float MOUTH_REST = 0.3f;  // seconds the mouth takes to go neutral after the speech (config: mouth_rest)
     // Highest lift of the upper lip (config: upper_lip_max). The packs already stop at 0.67; this is a third less,
@@ -89,7 +91,7 @@ namespace bfa
             started = advanced = time;
             resting_from = time + line->seconds;
             mouth_from = time + line->speech_seconds;
-            skipped = false;
+            skipped = gave_way = false;
             target.resize(values.size());
             rest.resize(values.size());
             pack->sample(*line, line->seconds, rest.data());
@@ -105,6 +107,14 @@ namespace bfa
             resting_from = time + SKIP_EASE;
             mouth_from = std::min(mouth_from, time);
             return true;
+        }
+
+        // The game has given this face an expression of its own. Once the speech is over the face goes back to the
+        // game's from here (true); during the speech the line stays, since that expression is the line's own.
+        bool give_way(double time)
+        {
+            if (!line || gave_way || time < mouth_from) return false;
+            return gave_way = true;
         }
 
         // Moves values and weight to this time. False once the face is the game's own again.
@@ -142,9 +152,9 @@ namespace bfa
             tongue = line->tongue ? std::min(1.0f, tongue + tongue_step) : std::max(0.0f, tongue - tongue_step);
 
             // How much of it shows: all of it until the linger is over, then less and less.
-            if (time < resting_from + linger)
+            if (!gave_way && time < resting_from + linger)
                 weight = std::min(1.0f, weight + step / BLEND_IN);
-            else if ((weight -= step / BLEND_OUT) <= 0)
+            else if ((weight -= step / (gave_way ? GIVE_WAY : BLEND_OUT)) <= 0)
             {
                 weight = 0;
                 line.reset();
@@ -161,6 +171,7 @@ namespace bfa
         std::vector<bool> mouth;    // per curve of the pack: part of the mouth
         std::vector<bool> lip;      // per curve of the pack: lifts the upper lip
         bool skipped{};
+        bool gave_way{};            // the game put an expression of its own on the face after the speech
         std::vector<float> rest;    // the line's last frame
         std::vector<float> target;  // where the line itself is now
         std::vector<float> ease_from; // an ease in progress: the values when it began, ...
