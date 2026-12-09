@@ -81,6 +81,21 @@
       "snap_to_pauses": 0.35,
       "use_after": true,
       "cap": 0.75
+    },
+    "balanced-cap85": {
+      "_about": "balanced (additive) capped at 0.85, and the channels the LLM says the audio misreads keep half of Audio2Emotion's weight (damp 0.5) instead of a fifth: more of the voice in the result than balanced-cap75.",
+      "blend": "additive",
+      "audio_weight": 1.0,
+      "llm_scale": 1.5,
+      "damp": 0.5,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 0.85
     }
   }
 }

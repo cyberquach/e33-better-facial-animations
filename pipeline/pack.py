@@ -254,8 +254,23 @@ class Lips:
         self.psd_controls = np.array([[c for c, _ in terms[i]] + [len(column)] * (most - len(terms[i])) for i in self.live])
         self.psd_weights = np.array([[w for _, w in terms[i]] + [1.0] * (most - len(terms[i])) for i in self.live])
         self.offsets = np.hstack([rig["joints"][:, :len(column)], rig["joints"][:, len(column):][:, self.live]]).T
+        self.offsets = np.ascontiguousarray(  # of a joint's nine, the six that are read: its move and its turn
+            self.offsets.reshape(len(self.offsets), -1, 9)[:, :, :6].reshape(len(self.offsets), -1))
         self.chains = [[tuple(int(joint) for joint in chain if joint >= 0) for chain in rig[name]] for name in ("upper", "lower")]
         assert len(self.chains[0]) == len(PLACES), "lip_rig.npz is not of this pack.py: write it again (lip_rig.py)"
+        # The chains share their beginnings: every beginning is placed once, all of one length together.
+        chains = [chain for lip in self.chains for chain in lip]
+        self.used = sorted({joint for chain in chains for joint in chain})  # the joints the lips hang on
+        column_of = {joint: i for i, joint in enumerate(self.used)}
+        self.levels, self.ends, before = [], {}, {}
+        for length in range(1, max(map(len, chains)) + 1):
+            starts = sorted({chain[:length] for chain in chains if len(chain) >= length})
+            self.levels.append((np.array([column_of[start[-1]] for start in starts]),
+                                np.array([before[start[:-1]] for start in starts]) if length > 1 else None))
+            before = {start: i for i, start in enumerate(starts)}
+            for chain in chains:
+                if len(chain) == length:
+                    self.ends[chain] = (length - 1, before[chain])  # (which length, which of that length)
         self.rest = self.joints(np.zeros((1, len(ARKIT))))
         open_jaw = np.zeros((1, len(ARKIT)))
         open_jaw[0, JAW_OPEN_COLUMN] = 1.0
@@ -270,22 +285,21 @@ class Lips:
         rig = self.rig
         controls = np.hstack([weights @ self.curves, np.ones((len(weights), 1))])
         psd = np.clip((controls[:, self.psd_controls] * self.psd_weights).prod(axis=2), 0.0, 1.0)
-        offsets = (np.hstack([controls[:, :-1], psd]) @ self.offsets).reshape(len(controls), len(self.rig["translate"]), 9)
-        placed = {}  # a chain so far -> where it ends and how it is turned there (the chains share their beginnings)
-
-        def end(chain):
-            if chain not in placed:
-                joint = chain[-1]
-                step = rig["translate"][joint] + offsets[:, joint, :3]
-                turned = rig["orient"][joint] @ rotations(offsets[:, joint, 3:6])
-                if len(chain) == 1:
-                    placed[chain] = step, turned
-                else:
-                    place, turn = end(chain[:-1])
-                    placed[chain] = place + np.einsum("nij,nj->ni", turn, step), turn @ turned
-            return placed[chain]
-
-        return [np.stack([end(chain)[0] for chain in chains], axis=1) for chains in self.chains]
+        offsets = (np.hstack([controls[:, :-1], psd]) @ self.offsets).reshape(len(controls), len(self.rig["translate"]), 6)
+        frames, used = len(controls), self.used
+        steps = rig["translate"][used] + offsets[:, used, :3]
+        turned = rig["orient"][used] @ rotations(offsets[:, used, 3:6])
+        placed = []  # per length of chain: where its beginnings end and how they are turned there
+        for joints, before in self.levels:
+            if before is None:
+                placed.append((steps[:, joints], turned[:, joints]))
+            else:
+                place, turn = placed[-1][0][:, before], placed[-1][1][:, before]
+                step = np.ascontiguousarray(steps[:, joints]).reshape(-1, 3)
+                moved = np.einsum("nij,nj->ni", np.ascontiguousarray(turn).reshape(-1, 3, 3), step)
+                placed.append((place + moved.reshape(frames, len(joints), 3), turn @ turned[:, joints]))
+        ends = [[self.ends[chain] for chain in chains] for chains in self.chains]
+        return [np.stack([placed[level][0][:, i] for level, i in lip], axis=1) for lip in ends]
 
     def lips(self, weights):
         """(gap, lift), (frames, places) each: the opening between the lips' edges, and the upper one's rise,
@@ -424,11 +438,6 @@ def load_line(npz_path):
     return np.round(np.clip(weights, 0.0, 1.0) * 255) / 255, min(speech, len(weights))
 
 
-def moving_columns(npz_path):
-    values, _ = load_line(npz_path)
-    return values.max(0) > STILL
-
-
 def thin(values):
     """Frames to keep so that linear interpolation between them stays within TOLERANCE (Douglas-Peucker)."""
     keep = {0, len(values) - 1}
@@ -459,17 +468,24 @@ def beat_bytes(beats):
 
 
 def pack_line(job):
-    """One line's data block. columns: load_line's columns that are channels of this pack, in channel order."""
-    npz_path, columns, beats = job
+    """One line, worked out once: (its frames, its frames of speech, [(a column of load_line's that moves in it,
+    that column's keys as stored)], its beats as stored). Which columns are channels of the pack is known only
+    once every line is in: line_block() numbers them then."""
+    npz_path, beats = job
     values, speech = load_line(npz_path)
-    values = values[:, columns]
-    moving = [i for i in range(len(columns)) if values[:, i].max() > STILL]
-    block = [struct.pack("<HHB", len(values), speech, len(moving))]
-    for i in moving:
-        frames = thin(values[:, i])
-        block.append(struct.pack("<BH", i, len(frames)))
-        block += [struct.pack("<HB", frame, round(values[frame, i] * 255)) for frame in frames]
-    return b"".join(block) + beat_bytes(beats)
+    curves = []
+    for column in np.flatnonzero(values.max(0) > STILL):
+        frames = thin(values[:, column])
+        curves.append((int(column), struct.pack("<H", len(frames))
+                       + b"".join(struct.pack("<HB", frame, round(values[frame, column] * 255)) for frame in frames)))
+    return len(values), speech, curves, beat_bytes(beats)
+
+
+def line_block(line, channel_of):
+    """A line's data block. channel_of: a column of load_line's -> its number among the pack's channels."""
+    frames, speech, curves, beats = line
+    return struct.pack("<HHB", frames, speech, len(curves)) + b"".join(
+        struct.pack("<B", channel_of[column]) + keys for column, keys in curves) + beats
 
 
 def short_names(names):
@@ -492,10 +508,13 @@ def pack_language(bake_dir, out_path, jobs):
     beats_path = bake_dir / "beats.json"
     beats = json.loads(beats_path.read_text()) if beats_path.exists() else {}
     with multiprocessing.Pool(jobs, initializer=use_tongue_mapping, initargs=(TONGUE_MAPPING, CLOSURES_FROM)) as pool:
-        moving_per_line = np.array(pool.map(moving_columns, paths, chunksize=64))
-        moving = moving_per_line.any(axis=0)
-        columns = [i for i in range(len(names)) if moving[i]]
-        blocks = pool.map(pack_line, [(path, columns, beats.get(key.lower(), [])) for path, key in zip(paths, keys)], chunksize=64)
+        lines = pool.map(pack_line, [(path, beats.get(key.lower(), [])) for path, key in zip(paths, keys)], chunksize=16)
+    moving_per_line = np.zeros((len(lines), len(names)), bool)
+    for i, (_, _, curves, _) in enumerate(lines):
+        moving_per_line[i, [column for column, _ in curves]] = True
+    columns = [int(i) for i in np.flatnonzero(moving_per_line.any(axis=0))]
+    channel_of = {column: i for i, column in enumerate(columns)}
+    blocks = [line_block(line, channel_of) for line in lines]
     channels = [names[i] for i in columns]
     with_tongue = int(moving_per_line[:, len(ARKIT):].any(axis=1).sum())
     curves, table = load_table(channels)
@@ -525,8 +544,7 @@ def main():
     parser.add_argument("--bake", type=pathlib.Path, default=ROOT / "bake")
     parser.add_argument("--out", type=pathlib.Path, default=ROOT / "player/BetterFacialAnimations/data")
     parser.add_argument("--lang", nargs="+", default=["en", "fr-FR"])
-    parser.add_argument("--jobs", type=int, default=min(6, os.cpu_count() or 1),
-                        help="workers; each holds about 1 GB")
+    parser.add_argument("--jobs", type=int, default=None)
     parser.add_argument("--tongue-map", type=pathlib.Path, default=tongue_map.FIT)
     parser.add_argument("--closures-from", type=pathlib.Path,
                         help="the first bake, when --bake is one of its lines baked again with other emotion: such a "
