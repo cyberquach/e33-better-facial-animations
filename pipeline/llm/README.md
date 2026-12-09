@@ -123,6 +123,21 @@ python3 -I review.py apply ../../llm/run_ds_authored_med50_fr ../../llm/run_ds_a
   departure from one is not a fault; the floor is there to compare in game.
 - llm_variant.py keeps the lines its output folder already has: bake a changed run into a new folder.
 
+The same reading was then done for the prologue in Lumière, the landing after it and Gustave's camp conversations,
+every speaker in them (working files in `llm/review/intro_gustave/`): 176 lines corrected in the conversations the
+animators posed, and 116 in the unposed ones, which keep the additive mix (so those corrections also name the
+channels Audio2Emotion mishears, as `damp_hard`). `llm-authored-review2` is `llm-authored-review-free` plus these:
+
+```bash
+L=../../llm; D=$L/review/intro_gustave
+python3 -I review.py apply $L/run_ds_authored_review_free $L/run_ds_authored_review2 $D/corrections/authored.json
+python3 -I review.py apply $L/run_ds_flash $L/run_ds_flash_review2 $D/corrections/flash.json   # then $D/damp.py; French with --other-language
+../../venv-gpu/bin/python llm_variant.py ../../bake ../../bake-llm-review2-additive $L/run_ds_flash_review2 --fr-runs $L/run_ds_flash_review2_fr \
+    --over ../../bake-llm-authored-review-free --preset balanced-cap77 --gpu --files "$(cat $D/flash_files.re)"
+../../venv-gpu/bin/python llm_variant.py ../../bake ../../bake-llm-authored-review2 $L/run_ds_authored_review2 --fr-runs $L/run_ds_authored_review2_fr \
+    --over ../../bake-llm-review2-additive --preset authored-only --gpu --files "$(cat $D/authored_files.re)"
+```
+
 ## Speed
 
 The system message (instructions, the ~100k-token script, the answer format) is identical for every request.
