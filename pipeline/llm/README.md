@@ -94,7 +94,7 @@ O=../../bake-llm-authored-med50-cap77                                # French: t
 - Preset `authored-only` is the LLM's weights as they are, with no Audio2Emotion added and no scale, for the
   conversations directed with the animators' poses. The other conversations keep the additive mix.
 
-### A second reading of one speaker (after 4.3, not in a release)
+### A second reading of one speaker (in 4.3)
 
 Verso's 772 camp and relationship lines were read again, line by line, by a stronger model with the script, the
 animators' pose, Audio2Emotion's track and his pitch and loudness in front of it; 471 were corrected. Audio2Emotion

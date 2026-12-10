@@ -7,7 +7,7 @@
 #   ./build.sh [folder for the zips]      default: build/
 #
 # BAKE: the bake to pack, if not bake/. CLOSURES_FROM: the first bake, when BAKE is some of its lines baked again
-# with other emotion (pipeline/llm). 4.3 is BAKE=bake-llm-authored-only CLOSURES_FROM=bake.
+# with other emotion (pipeline/llm). 4.3 is BAKE=bake-llm-authored-voice33-level CLOSURES_FROM=bake.
 #
 # Needs what player/build.sh names at its top, and Python with numpy and pytest (PYTHON, default python3).
 # The DLL links against UE4SS_DLL; unless that is set, it is the one in the UE4SS 4.0.0 release zip that the
