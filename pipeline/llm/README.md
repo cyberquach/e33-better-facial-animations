@@ -153,6 +153,16 @@ Over the 1,467 English lines it changes, it adds 0.04 of sadness and 0.02 of fea
 (most voices read as sadness most of the time), the mean strongest channel goes from 0.46 to 0.50, and a smile-led
 line gets 0.03 of a dark channel on average, 0.15 at most.
 
+### More of the voice, held to the authored level (llm-authored-voice33-level)
+
+`authored-voice33` is the same with 33% of Audio2Emotion's track. Added plainly it makes the lines stronger rather
+than closer to the voice: over the 637 companion lines of the relationship scenes the mean strongest channel goes
+from 0.50 (LLM alone) to 0.54 at 15% and 0.57 at 33%, and 45% of the lines end above the strongest weight the LLM
+gave them. `authored-voice33-level` adds `"ceiling": "llm"`: a frame over the line's strongest authored weight
+shrinks as a whole to it. The voice then shifts the mix (the lead channel differs from the LLM's on 8% of frames,
+13% in the level 6 and 7 scenes) and lifts quiet moments, and the strength stays that of the LLM alone (0.51).
+Bake it like voice15, with `--preset authored-voice33-level` into its own folder.
+
 ## Speed
 
 The system message (instructions, the ~100k-token script, the answer format) is identical for every request.

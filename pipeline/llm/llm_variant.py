@@ -24,6 +24,9 @@ THE MIX, per frame t and channel c (A = Audio2Emotion's track as baked, L = the 
           (additive keeps Audio2Emotion at full strength and lays the LLM on top: llm_scale lifts the LLM's soft
           prompt scale, where 0.3 is "clearly visible", to Audio2Emotion's, whose top channel is ~0.85; average
           shrinks both and mutes the face. Presets without "blend" read audio_motion_only: true = motion.)
+  ceiling "llm" (additive): a frame whose strongest channel is over the strongest weight the LLM gave anywhere in the
+          line shrinks as a whole to it. Audio2Emotion then shifts the face toward the voice and lifts the line's
+          quieter moments, and no line gets stronger than the LLM alone would have made it.
   clipped to 0..cap: each channel cut off at the cap, or with cap_keeps_shape a frame whose strongest channel is over
   the cap scaled down as a whole, so several strong channels do not all end at the same level. cap_channel
   gives a channel a lower cap of its own. A line the LLM is less than min_confidence sure of keeps A as baked.
@@ -125,6 +128,9 @@ def mix(line, audio, beats, speech_end, s):
     blend = s.get("blend") or ("motion" if s.get("audio_motion_only") else "average")
     if blend == "additive":
         out = s.get("audio_weight", 1.0) * A + s.get("llm_scale", 1.0) * L
+        if s.get("ceiling") == "llm":  # the voice moves the face within the line, not above what the LLM gave it
+            top = s.get("llm_scale", 1.0) * float(L.max())
+            out *= np.minimum(1, top / np.maximum(out.max(1, keepdims=True), 1e-6))
     elif blend == "motion":
         mean = A[first:max(last, first + 1)].mean(0, keepdims=True)
         out = L + s.get("audio_motion", 0.5) * (A - mean)

@@ -187,6 +187,45 @@
       "cap_channel": {
         "amazement": 0.7
       }
+    },
+    "authored-voice33": {
+      "_about": "authored-voice15 with 33% of Audio2Emotion's track instead of 15%.",
+      "blend": "additive",
+      "audio_weight": 0.33,
+      "llm_scale": 1.0,
+      "damp": 0.5,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 0.77,
+      "cap_keeps_shape": true,
+      "cap_channel": {
+        "amazement": 0.7
+      }
+    },
+    "authored-voice33-level": {
+      "_about": "authored-voice33 held to the LLM's own level: ceiling 'llm' keeps every frame at or under the line's strongest authored weight, so the voice moves the face without making any line stronger than authored-only did.",
+      "blend": "additive",
+      "audio_weight": 0.33,
+      "llm_scale": 1.0,
+      "damp": 0.5,
+      "intensity": 1.0,
+      "llm_gain": {},
+      "audio_gain": {},
+      "min_confidence": 0.4,
+      "phrase_blend_seconds": 0.3,
+      "snap_to_pauses": 0.35,
+      "use_after": true,
+      "cap": 0.77,
+      "cap_keeps_shape": true,
+      "cap_channel": {
+        "amazement": 0.7
+      },
+      "ceiling": "llm"
     }
   }
 }
