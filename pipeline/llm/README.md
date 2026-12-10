@@ -138,6 +138,21 @@ python3 -I review.py apply $L/run_ds_flash $L/run_ds_flash_review2 $D/correction
     --over ../../bake-llm-review2-additive --preset authored-only --gpu --files "$(cat $D/authored_files.re)"
 ```
 
+### A light layer of the voice back on top (llm-authored-voice15)
+
+The LLM alone misses what is only in the voice. Preset `authored-voice15` is `authored-only` with 15% of
+Audio2Emotion's track added (less on the channels a line damps), for every speaker of the posed conversations but
+Verso, whose low voice Audio2Emotion hears as sadness throughout:
+
+```bash
+../../venv-gpu/bin/python llm_variant.py ../../bake ../../bake-llm-authored-voice15 $L/run_ds_authored_review2 --fr-runs $L/run_ds_authored_review2_fr \
+    --over ../../bake-llm-authored-review2 --preset authored-voice15 --gpu --files '^(?!.*_Verso(_|$))'
+```
+
+Over the 1,467 English lines it changes, it adds 0.04 of sadness and 0.02 of fear on average and little else
+(most voices read as sadness most of the time), the mean strongest channel goes from 0.46 to 0.50, and a smile-led
+line gets 0.03 of a dark channel on average, 0.15 at most.
+
 ## Speed
 
 The system message (instructions, the ~100k-token script, the answer format) is identical for every request.
